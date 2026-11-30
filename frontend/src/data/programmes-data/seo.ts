@@ -13,9 +13,9 @@ export interface CourseSeoData {
 
 export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
   "certified-business-accountant": {
-    title: "Certified Business Accountant Course Kolkata | USCMA ACCA Aligned | 4-Month Paid Internship | BCom/Freshers",
+    title: "Accounting Course in Kolkata + Paid Internship - Charters’ Union",
     description:
-      "7-month Certified Business Accountant program in Kolkata. Built on AICPA, ACCA, CIMA, IMA & ICAI frameworks with Harvard-style case studies. AI-integrated curriculum. 4-month paid internship in 7 countries. AI-powered corporate English. Placement support. Apply Free Demo Class today!",
+      "7-month Certified Business Accountant (CBA™) program in Kolkata: Tally, GST, TDS, SAP and USCMA-aligned finance, plus a 4-month paid internship. Free demo class.",
     keywords: [
       "business accounting course",
       "CBA certification",
@@ -27,9 +27,9 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
     ],
   },
   "digital-growth-&-marketing": {
-    title: "100% Job-Ready AI-powerd Digital Marketing Course Kolkata | HBS Google Meta Aligned | Paid Internship | BA/BBA/BCA/BCOM/Freshers",
+    title: "Digital Marketing Course Kolkata + Paid Internship - Charters’ Union",
     description:
-      "7-month Certified Digital Growth Marketing program in Kolkata. Built on HBS, Google, Meta Blueprint, HubSpot & GrowthHackers frameworks. AI-powered tools embedded across every module. 4-month paid internship in 7 countries. Corporate English training. Placement support for BA/BBA/BCA/BCom graduates.",
+      "7-month Digital Growth & Marketing (DGM™) program in Kolkata: SEO, Google and Meta Ads, GA4, AI tools and a 4-month paid internship. Book a free demo class.",
     keywords: [
       "digital marketing course",
       "DGM certification",

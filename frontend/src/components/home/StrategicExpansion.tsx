@@ -382,7 +382,7 @@ const contentData: Record<string, ContentData> = {
             },
             secondary: [
                 {
-                    value: "+87%",
+                    value: "+97%",
                     label: "Student offer PPO offer before Internship end",
                     bgColor: "",
                 },
@@ -469,7 +469,7 @@ const contentData: Record<string, ContentData> = {
             },
             secondary: [
                 {
-                    value: "+87%",
+                    value: "+97%",
                     label: "Student earn Internship to full time offer",
                     bgColor: "",
                 },

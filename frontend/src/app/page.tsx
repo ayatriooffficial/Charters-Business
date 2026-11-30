@@ -24,15 +24,15 @@ import Script from "next/script";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Job-Oriented Courses in Kolkata with Paid Internship | Charters' Union",
+    absolute: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
   },
   description:
-    "AI-First Job-Ready Professional Training in Accountant, Digital Marketing for B.Com, BBA, BA,  BCA, BSc, Freshers. CMA/HBS/Google/Meta aligned. 100% Paid Internship",
+    "Job-ready accounting and digital marketing programs for B.Com, BBA, BA and BSc graduates in Kolkata. 3-month training + 4-month paid internship. Book a free demo class.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Charters' Union: Job-Ready Training Institute Kolkata, AI Curriculum, 100% Paid Internship 7 Countries - BCom, BSc, BBA, BA, Freshers",
+    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
       "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
     url: "https://chartersunion.com",
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
         url: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934895/chartersUnion-students-placement_ssvghc.avif",
         width: 1200,
         height: 630,
-        alt: "Charters' Union AI-Ready Training Institute Kolkata",
+        alt: "Charters' Union AI-Ready Job-Oriented Training Institute Kolkata",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Charters' Union: Job-Ready Training Institute Kolkata, AI Curriculum, Paid Internship 7 Countries - BCom, BSc, BBA, BA, Freshers",
+    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
       "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
     images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934895/chartersUnion-students-placement_ssvghc.avif"],

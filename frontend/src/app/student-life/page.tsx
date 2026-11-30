@@ -7,59 +7,59 @@ import HeroSection from "@/components/student-life/Herosection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Student Life | Charters' Union",
-  description:
-    "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
-  keywords: [
-    "Charters Union student life",
-    "campus life Kolkata",
-    "student events",
-    "student community",
-    "extracurricular activities",
-    "student experience",
-    "Kolkata institute campus",
-  ],
-  alternates: {
-    canonical: "https://chartersunion.com/student-life",
-  },
-  openGraph: {
     title: "Student Life | Charters' Union",
     description:
-      "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
-    url: "https://chartersunion.com/student-life",
-    siteName: "Charters' Union",
-    type: "website",
-    images: [
-      {
-        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp",
-        width: 1200,
-        height: 630,
-        alt: "Student Life | Charters' Union",
-      },
+        "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
+    keywords: [
+        "Charters Union student life",
+        "campus life Kolkata",
+        "student events",
+        "student community",
+        "extracurricular activities",
+        "student experience",
+        "Kolkata institute campus",
     ],
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Student Life | Charters' Union",
-    description:
-      "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
-    images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp"],
-  },
+    alternates: {
+        canonical: "https://chartersunion.com/student-life",
+    },
+    openGraph: {
+        title: "Student Life | Charters' Union",
+        description:
+            "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
+        url: "https://chartersunion.com/student-life",
+        siteName: "Charters' Union",
+        type: "website",
+        images: [
+            {
+                url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp",
+                width: 1200,
+                height: 630,
+                alt: "Student Life | Charters' Union",
+            },
+        ],
+        locale: "en_US",
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Student Life | Charters' Union",
+        description:
+            "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
+        images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp"],
+    },
 };
 
 
 
 export default function ApplyPage() {
     const consolidatedSchema = generateStandardPageSchemas({
-      path: "/student-life",
-      name: "Student Life | Charters' Union",
-      description:
-        "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
-      breadcrumbItems: [
-        { name: "Home", url: "https://chartersunion.com" },
-        { name: "Student Life", url: "https://chartersunion.com/student-life" },
-      ],
+        path: "/student-life",
+        name: "Student Life | Charters' Union",
+        description:
+            "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
+        breadcrumbItems: [
+            { name: "Home", url: "https://chartersunion.com" },
+            { name: "Student Life", url: "https://chartersunion.com/student-life" },
+        ],
     });
 
     return (
@@ -102,7 +102,7 @@ export default function ApplyPage() {
                         <div className="md:border-x border-gray-200 w-full">
                             <div className="bg-gray-200 w-full">
                                 <div className="w-full bg-white rounded-t-xl relative z-[5] overflow-hidden">
-                                    
+
                                     <SectionWrapper hideCorners={"all"}>
                                         <Diversity />
                                     </SectionWrapper>

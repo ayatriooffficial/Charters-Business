@@ -1116,7 +1116,7 @@ export const dgm: Programme = {
             id: "dgm-vs-mba",
             question: "What is the total duration and structure of the Digital Growth & Marketing(DGM™) course?",
             answer:
-              "The program follows a 7-month structured career track: Phase 1. (3 Months) Intensive core training, practical growth labs, AI marketing tool mastery, and live ad campaign execution, phase 2. (4 Months) A 100% guaranteed paid corporate internship working on real brand campaigns and growth analytics.",
+              "The program follows a 7-month structured career track: Phase 1. (3 Months) Intensive core training, practical growth labs, AI marketing tool mastery, and live ad campaign execution. phase 2. (4 Months) A 100% guaranteed paid corporate internship working on real brand campaigns and growth analytics.",
           },
           {
             id: "certification-recognized",
@@ -1433,7 +1433,7 @@ export const dgm: Programme = {
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
       card1: "Paid Internship in 557+ Companies Across 7 Countries",
-      card2: "87% student got full time jobs offer before end Internship"
+      card2: "97% student got full time jobs offer before end Internship"
     },
 
     // Renders the EMI value, payment months, and career tracks inside PricingTabs

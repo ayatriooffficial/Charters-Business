@@ -688,7 +688,7 @@ export const cba: Programme = {
       },
       bottomLeft: {
         label: "Roshni Agarwal",
-        percentage: "95%",
+        percentage: "97%",
         subLabel: "Average Salary",
         ctcIncrease: "↗ 3.05x Salary Jump",
       },
@@ -1683,7 +1683,7 @@ export const cba: Programme = {
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
       card1: "Paid Internship in 557+ Companies Across 7 Countries",
-      card2: "87% student got full time jobs offer before end Internship"
+      card2: "97% student got full time jobs offer before end Internship"
     },
 
     // Renders the EMI value, payment months, and career tracks inside PricingTabs
