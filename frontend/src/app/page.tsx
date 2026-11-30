@@ -1,7 +1,6 @@
 import {
   combineSchemas,
   generateHomeProgrammesItemListSchema,
-  generateHomeBlogsItemListSchema,
   generateLocalBusinessSchema,
   generateSiteNavigationSchema,
   homePageSchema,
@@ -9,7 +8,6 @@ import {
   websiteSchema,
 } from "@/lib/schema";
 import { programmes } from "@/lib/server/programmes";
-import { STATIC_BLOGS } from "@/data/staticBlogs";
 import { Metadata } from "next";
 
 // Critical above-fold components — static imports so they SSR immediately
@@ -108,15 +106,6 @@ export default function Home() {
     siteNavigationSchema,
     localBusinessSchema,
     generateHomeProgrammesItemListSchema(programmes),
-    generateHomeBlogsItemListSchema(
-      STATIC_BLOGS.slice(0, 4).map((blog: any) => ({
-        title: blog.title,
-        description: blog.excerpt,
-        url: `https://chartersunion.com/blogs/${blog.id}`,
-        image: blog.image,
-        datePublished: blog.date,
-      }))
-    )
   );
 
   return (

@@ -1,12 +1,16 @@
 export const API_BASE_URL = "/api/backend/api/v1";
 
-// Public (user-facing) endpoints of the admin backend, e.g. job applications.
-export const ADMIN_PUBLIC_API_BASE = (
+// Public reads mounted alongside the admin jobs routes.
+const ADMIN_API_BASE = (
   process.env.NEXT_PUBLIC_ADMIN_API_URL ||
   "http://localhost:5001/api/internal/admin"
-)
-  .replace(/\/api\/internal\/admin\/?$/i, "/api")
-  .replace(/\/$/, "");
+).replace(/\/$/, "");
+
+// Public (user-facing) endpoints of the admin backend, e.g. job applications.
+export const ADMIN_PUBLIC_API_BASE = ADMIN_API_BASE.replace(
+  /\/api\/internal\/admin$/i,
+  "/api",
+);
 
 // TYPES
 
@@ -322,7 +326,7 @@ export const getAllJobs = async (params?: {
     if (params?.limit) queryParams.append("limit", params.limit.toString());
 
     const response = await fetch(
-      `${API_BASE_URL}/jobs?${queryParams.toString()}`,
+      `${ADMIN_API_BASE}/jobs?${queryParams.toString()}`,
     );
     const data = await response.json();
 
@@ -341,7 +345,7 @@ export const getJobById = async (
   id: string,
 ): Promise<ApiResponse<JobPosting>> => {
   try {
-    const response = await fetch(`${API_BASE_URL}/jobs/${id}`);
+    const response = await fetch(`${ADMIN_API_BASE}/jobs/${id}`);
     const data = await response.json();
 
     if (!response.ok) {
@@ -391,7 +395,7 @@ export const getAllInternships = async (params?: {
     if (params?.limit) queryParams.append("limit", params.limit.toString());
 
     const response = await fetch(
-      `${API_BASE_URL}/internships?${queryParams.toString()}`,
+      `${ADMIN_API_BASE}/internships?${queryParams.toString()}`,
     );
     const data = await response.json();
 
@@ -410,7 +414,7 @@ export const getInternshipById = async (
   id: string,
 ): Promise<ApiResponse<InternshipPosting>> => {
   try {
-    const response = await fetch(`${API_BASE_URL}/internships/${id}`);
+    const response = await fetch(`${ADMIN_API_BASE}/internships/${id}`);
     const data = await response.json();
 
     if (!response.ok) {
@@ -1061,29 +1065,31 @@ export interface Blog {
   updatedAt: string;
 }
 
-export const getClientOrServerBaseUrl = (): string => {
-  if (typeof window === "undefined") {
-    // Server-side
-    const rawUrl =
-      process.env.API_URL ||
-      process.env.NEXT_PUBLIC_API_URL ||
-      "http://localhost:5002";
-    return rawUrl.replace(/\/api\/v1\/?$/, "").replace(/\/$/, "") + "/api/v1";
-  }
-  // Client-side
-  return "/api/backend/api/v1";
-};
-
 export const getApprovedBlogs = async (): Promise<ApiResponse<Blog[]>> => {
   try {
-    const response = await fetch(`${getClientOrServerBaseUrl()}/blogs`);
-    const data = await response.json();
+    const blogs: Blog[] = [];
+    let page = 1;
+    let pages: number;
+    let message: string;
 
-    if (!response.ok) {
-      throw new Error(data.message || "Failed to fetch blogs");
-    }
+    do {
+      const response = await fetch(`${ADMIN_API_BASE}/blogs?page=${page}`, {
+        cache: "no-store",
+      });
+      const result: ApiResponse<{ blogs: Blog[]; pagination: { pages: number } }> =
+        await response.json();
 
-    return data;
+      if (!response.ok || !result.success || !result.data) {
+        throw new Error(result.message || "Failed to fetch blogs");
+      }
+
+      blogs.push(...result.data.blogs);
+      pages = result.data.pagination.pages;
+      message = result.message;
+      page += 1;
+    } while (page <= pages);
+
+    return { success: true, message, data: blogs };
   } catch (error: any) {
     console.error("Error fetching approved blogs:", error);
     throw error;
@@ -1092,7 +1098,9 @@ export const getApprovedBlogs = async (): Promise<ApiResponse<Blog[]>> => {
 
 export const getBlogById = async (id: string): Promise<ApiResponse<Blog>> => {
   try {
-    const response = await fetch(`${getClientOrServerBaseUrl()}/blogs/${id}`);
+    const response = await fetch(`${ADMIN_API_BASE}/blogs/${encodeURIComponent(id)}`, {
+      cache: "no-store",
+    });
     const data = await response.json();
 
     if (!response.ok) {
