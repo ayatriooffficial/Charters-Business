@@ -6,7 +6,6 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getBlogById } from "@/lib/api";
-import { STATIC_BLOGS, slugify } from "@/data/staticBlogs";
 import type { DisplayBlog } from "@/data/staticBlogs";
 
 export default function BlogDetailPage({
@@ -28,18 +27,6 @@ export default function BlogDetailPage({
     const fetchBlog = async () => {
       setIsLoading(true);
 
-      // 1. Check if ID matches a static blog slug
-      const matchedStatic = STATIC_BLOGS.find(
-        (sb) => slugify(sb.title) === id
-      );
-
-      if (matchedStatic) {
-        setBlog(matchedStatic);
-        setIsLoading(false);
-        return;
-      }
-
-      // 2. Fetch from DB
       try {
         const response = await getBlogById(id);
         if (response && response.success && response.data) {

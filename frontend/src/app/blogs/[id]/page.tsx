@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import BlogDetailPageClient from "./BlogDetailClient";
-import { STATIC_BLOGS, slugify, DisplayBlog } from "@/data/staticBlogs";
+import type { DisplayBlog } from "@/data/staticBlogs";
 import { getBlogById } from "@/lib/api";
 import { generateBlogPostingSchema, generateStandardPageSchemas } from "@/lib/schema";
 
@@ -11,12 +11,6 @@ interface Props {
 const SCHEMA_IMAGE = "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
 
 async function fetchFullBlog(id: string): Promise<DisplayBlog | null> {
-  // 1. Check static
-  const matchedStatic = STATIC_BLOGS.find((sb) => slugify(sb.title) === id);
-  if (matchedStatic) {
-    return matchedStatic;
-  }
-  // 2. Fetch from DB
   try {
     const response = await getBlogById(id);
     if (response && response.success && response.data) {
