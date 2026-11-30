@@ -1,9 +1,7 @@
 "use client";
 import { createPortal } from 'react-dom'
-import React, { useState, memo, useCallback, useEffect, useRef } from "react";
+import React, { useState, memo, useCallback, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { getAllJobs, type JobPosting } from "@/lib/api";
 import dynamic from "next/dynamic";
 import useInViewPlay from "@/components/micro/useInViewPlay";
 const GlobalLoginModal = dynamic(
@@ -562,29 +560,6 @@ const StrategicExpansion: React.FC = () => {
 
     const [showInterviewAI, setShowInterviewAI] = useState(false);
 
-    // Open roles strip (R1–R5): live jobs under the "AI-Powered Profile Base
-    // Job Search Engine" footer card. Fetched once on mount; on failure or
-    // zero jobs the strip simply renders nothing so the homepage never
-    // breaks. Cards link to /careers/jobs — never to a job detail URL
-    // (detail does not load while the live job has a null _id).
-    const [openRoles, setOpenRoles] = useState<JobPosting[]>([]);
-
-    useEffect(() => {
-        let cancelled = false;
-        getAllJobs({ limit: 3 })
-            .then((response) => {
-                if (cancelled) return;
-                const jobs = response.data?.jobs || response.data?.jobPostings || [];
-                setOpenRoles(jobs);
-            })
-            .catch(() => {
-                // Fail silent: no strip, homepage unchanged (R5).
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, []);
-
     return (
         <section ref={sectionRef} className="mx-[0%] pt-12 bg-white">
             {isVisible && (
@@ -791,36 +766,6 @@ const StrategicExpansion: React.FC = () => {
                                     </button>
                                 ))}
                             </div>
-
-                            {/* Open roles — live jobs under the Job Search Engine card */}
-                            {currentContent.footer.title === "AI-Powered Profile Base Job Search Engine" && openRoles.length > 0 && (
-                                <div className="mt-6">
-                                    <div className="flex items-center justify-between mb-3">
-                                        <h4 className="text-lg font-semibold text-black">Open roles</h4>
-                                        <Link href="/careers/jobs" className="text-sm font-medium text-[#B30437] hover:underline">
-                                            View all jobs →
-                                        </Link>
-                                    </div>
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                        {openRoles.map((job, index) => (
-                                            <Link
-                                                key={`${job.title}-${index}`}
-                                                href="/careers/jobs"
-                                                className="block bg-white border border-[#D5D0CA] p-4 hover:bg-gray-50 transition-colors"
-                                            >
-                                                <p className="text-base font-semibold text-black">{job.title}</p>
-                                                <p className="text-sm text-gray-600 mt-1">{job.company}</p>
-                                                <p className="text-xs text-gray-600 mt-2">
-                                                    {job.location} • {job.jobType}
-                                                </p>
-                                                <p className="text-xs text-gray-600 mt-1">
-                                                    {job.category} • {job.salary}
-                                                </p>
-                                            </Link>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
 
                             {/* Curved Dotted Lines with Avatars Section */}
                             <div className="relative min-h-[60px] hidden md:flex justify-center items-end mt-4">
