@@ -1788,7 +1788,7 @@ export const dgm: Programme = {
       programName: "Digital Growth & Marketing (DGM™)",
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
-      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/digital-growth-_-marketing-brochure_egxnfk.avif",
+      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986281/DGM_Digital_Growth_Marketing_efmume.pdf",
       downloadFilename: "charters-dgm-brochure.avif"
     },
     advisor: {
