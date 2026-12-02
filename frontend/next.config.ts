@@ -108,6 +108,23 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self';",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://cdn.jsdelivr.net;",
+              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;",
+              "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com https://i.pravatar.cc https://flagcdn.com https://randomuser.me https://files.chartersunion.link https://images.chartersunion.link https://cdn.chartersunion.org https://www.google-analytics.com https://www.googletagmanager.com;",
+              "font-src 'self' data: https://fonts.gstatic.com;",
+              "connect-src 'self' https://chartersbusiness-admin.onrender.com https://www.google-analytics.com https://www.googletagmanager.com https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com;",
+              "frame-src 'self' https://www.google.com https://www.googletagmanager.com;",
+              "media-src 'self' blob: https://res.cloudinary.com;",
+              "worker-src 'self' blob:;",
+              "object-src 'none';",
+              "base-uri 'self';",
+              "form-action 'self';",
+            ].join(" "),
+          },
         ],
       },
       {
