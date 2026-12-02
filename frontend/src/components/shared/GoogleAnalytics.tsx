@@ -2,13 +2,9 @@
 
 import Script from "next/script";
 
-export default function GoogleAnalytics() {
+export default function GoogleAnalytics({ loadScript }: { loadScript: boolean }) {
   return (
     <>
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=G-FJRWDPGWBD`}
-      />
       <Script
         id="gtag-init"
         strategy="afterInteractive"
@@ -21,6 +17,13 @@ export default function GoogleAnalytics() {
           `,
         }}
       />
+      {loadScript && (
+        <Script
+          id="gtag-script"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtag/js?id=G-FJRWDPGWBD"
+        />
+      )}
     </>
   );
 }

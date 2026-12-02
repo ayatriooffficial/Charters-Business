@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Script from "next/script";
+import GoogleAnalytics from "./GoogleAnalytics";
 
 const GTM_ID = "GTM-KJ2D3MLL";
+const LOAD_TIMEOUT_MS = 3000;
+const interactionEvents = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
 
 declare global {
   interface Window {
@@ -13,6 +16,32 @@ declare global {
 }
 
 export default function GoogleTagManager() {
+  const [loadScripts, setLoadScripts] = useState(false);
+
+  useEffect(() => {
+    const load = () => {
+      cleanup();
+      setLoadScripts(true);
+    };
+
+    const timeout = window.setTimeout(load, LOAD_TIMEOUT_MS);
+    const idleCallback = window.requestIdleCallback?.(load);
+
+    function cleanup() {
+      window.clearTimeout(timeout);
+      if (idleCallback !== undefined) window.cancelIdleCallback(idleCallback);
+      for (const event of interactionEvents) {
+        window.removeEventListener(event, load, true);
+      }
+    }
+
+    for (const event of interactionEvents) {
+      window.addEventListener(event, load, { capture: true, passive: true });
+    }
+
+    return cleanup;
+  }, []);
+
   useEffect(() => {
     const handler = () => {
       window.gtag?.("consent", "update", {
@@ -71,11 +100,14 @@ export default function GoogleTagManager() {
           `,
         }}
       />
-      <Script
-        id="gtm-script"
-        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-        strategy="afterInteractive"
-      />
+      <GoogleAnalytics loadScript={loadScripts} />
+      {loadScripts && (
+        <Script
+          id="gtm-script"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+          strategy="afterInteractive"
+        />
+      )}
       <noscript>
         <iframe
           src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}

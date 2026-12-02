@@ -152,7 +152,8 @@ const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
                     height={400}
                     className="object-cover w-full"
                     sizes="(max-width: 768px) 100vw, 600px"
-                    priority
+                    preload
+                    fetchPriority="high"
                   />
                 )}
 
