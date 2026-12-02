@@ -84,7 +84,6 @@ const nextConfig: NextConfig = {
     removeConsole: process.env.NODE_ENV === "production",
   },
 
-  // Cache static assets aggressively (images, fonts, icons)
   async headers() {
     return [
       {
@@ -103,6 +102,15 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
         // Only fonts/icons get immutable long cache (they truly never change)
         source: "/:all*(woff2|ico)",
         headers: [
@@ -113,55 +121,43 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Content images: short cache, MUST revalidate on reload
+        // Unhashed public images
         source: "/:all*(svg|jpg|jpeg|png|webp|avif)",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=3600, must-revalidate",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },
       {
-        // Next.js optimized images: always revalidate
+        // Match the image optimizer minimum cache TTL
         source: "/_next/image",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=3600, must-revalidate",
+            value: "public, max-age=2592000",
           },
         ],
       },
       {
-        // Cache hashed CSS/JS chunks — but NOT immutable so new deploys take effect
-        // on refresh (not just hard refresh). Service worker is the primary cache layer.
+        // Hashed build assets
         source: "/_next/static/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, must-revalidate",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
-      {
-        // Disable bfcache + HTTP cache for HTML pages — forces fresh load every time
-        // Prevents Chrome from restoring frozen stale tabs with old SW/scroll state
-        source: "/((?!_next/static|favicon|.*\\.(?:svg|jpg|jpeg|png|webp|avif|ico|woff2)).*)",
+      ...["/dashboard/:path*", "/login", "/signup"].map((source) => ({
+        source,
         headers: [
-          {
-            key: "Cache-Control",
-            value: "no-store, no-cache, must-revalidate, proxy-revalidate",
-          },
-          {
-            key: "Pragma",
-            value: "no-cache",
-          },
-          {
-            key: "Expires",
-            value: "0",
-          },
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate" },
+          { key: "Pragma", value: "no-cache" },
+          { key: "Expires", value: "0" },
         ],
-      },
+      })),
     ];
   },
 

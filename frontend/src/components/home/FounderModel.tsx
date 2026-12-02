@@ -132,7 +132,7 @@ function FacultyModel() {
       <section
         className="relative z-[5] bg-white text-black pb-8 overflow-x-hidden"
         role="region"
-        aria-labelledby="faculty-heading"
+        aria-labelledby="founder-heading"
       >
         <div className="max-w-[85rem] w-full mx-auto px-4 pt-8 sm:px-6 lg:px-8">
           {/* Section Header */}
@@ -142,7 +142,7 @@ function FacultyModel() {
             </p>
 
             <h2
-              id="faculty-heading"
+              id="founder-heading"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
             >
               Meet our{" "}

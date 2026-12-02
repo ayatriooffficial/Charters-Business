@@ -48,9 +48,15 @@ const NewsSliderComponent = dynamic(
   () => import("@/components/NewsSliderComponent"),
   { ssr: false, loading: () => <SectionSkeleton height="h-80" /> }
 );
+const ProgrammesPlaceholder = () => (
+  <div id="programmes" className="scroll-mt-24">
+    <SectionSkeleton />
+  </div>
+);
+
 const OurProgrammesSection = dynamic(
   () => import("@/components/home/OurProgrammesSection"),
-  { ssr: false }
+  { ssr: false, loading: ProgrammesPlaceholder }
 );
 const BuiltByHarvard = dynamic(
   () => import("@/components/home/BuiltByHarvard"),
@@ -73,7 +79,7 @@ export default function BelowFoldSections() {
         </SectionWrapper>
       </LazyMount>
 
-      <LazyMount fallback={<SectionSkeleton />}>
+      <LazyMount fallback={<ProgrammesPlaceholder />}>
         <SectionWrapper hideCorners={"all"}>
           <OurProgrammesSection />
         </SectionWrapper>

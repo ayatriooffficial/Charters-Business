@@ -267,7 +267,7 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                               )}
                             </div>
                           </div>
-                          <img loading="lazy" decoding="async" src="/Charters-icon/joint-icon.svg" alt="icon" width={20} height={20}
+                          <img loading="lazy" decoding="async" src="/Charters-icon/joint-icon.svg" alt="" width={20} height={20}
                             className={`w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-200 flex-shrink-0 ${expandedItems[item.id] ? "rotate-45" : ""}`}
                             aria-hidden="true"
                           />
@@ -626,7 +626,7 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                         className="flex items-center gap-3 py-4 px-4 bg-red-50 border border-red-100"
                         role="complementary"
                       >
-                        <img loading="lazy" decoding="async" src="/Charters-icon/AI-icon.svg" alt="icon" width={20} height={20}
+                        <img loading="lazy" decoding="async" src="/Charters-icon/AI-icon.svg" alt="" width={20} height={20}
                           className="w-5 h-5 flex-shrink-0"
                           aria-hidden="true"
                         />

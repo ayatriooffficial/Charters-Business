@@ -418,7 +418,7 @@ export default function FirstStepSuccessComponent() {
                 className="w-16 h-16 sm:w-20 sm:h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-lg hover:bg-white hover:scale-110 transition-all duration-300"
                 aria-label="Play video"
               >
-                <img src="/Charters-icon/Cancel.svg" alt="icon" width={12} height={12} className="w-6 h-6 sm:w-8 sm:h-8 text-[#B30437] ml-1" />
+                <img src="/Charters-icon/Cancel.svg" alt="" width={12} height={12} className="w-6 h-6 sm:w-8 sm:h-8 text-[#B30437] ml-1" />
               </button>
             </div>
           </div>

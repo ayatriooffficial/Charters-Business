@@ -37,7 +37,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cookie-title"
-      className="fixed z-[9999] left-8 bottom-8 w-[360px] sm:w-[400px] bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-6"
+      className="fixed z-[9999] left-4 right-4 bottom-4 sm:left-8 sm:right-auto sm:bottom-8 sm:w-[400px] bg-white border border-black/10 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-6"
     >
       <button
         type="button"

@@ -38,8 +38,10 @@ function ChartersUnionHero() {
         </h1>
 
         {/* Banner */}
-        <div
-          className="absolute top-[10%] md:top-[20%] left-1/2 -translate-x-1/2 z-10 w-max max-w-[95%] cursor-pointer transition-transform hover:scale-[1.02]"
+        <button
+          type="button"
+          aria-label="Book free 1:1 career counselling"
+          className="absolute top-[10%] md:top-[20%] left-1/2 -translate-x-1/2 z-10 w-max max-w-[95%] cursor-pointer transition-transform hover:scale-[1.02] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B30437] focus-visible:ring-offset-2"
           onClick={() => {
             setIsLoginModalOpen(true);
             document.body.style.overflow = 'hidden';
@@ -56,7 +58,7 @@ function ChartersUnionHero() {
 
             </div>
           </div>
-        </div>
+        </button>
 
         <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] max-h-[85vh] overflow-hidden">
           <picture>
@@ -94,12 +96,11 @@ function ChartersUnionHero() {
             </button>
 
             {/* TRACK CAREER BUTTON */}
-            <Link href="/career-path" className="w-full">
-              <button
-                className="w-full bg-white hover:bg-[#efefef] cursor-pointer text-black py-3 px-2 border border-black text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
-              >
-                Track Your Career Path
-              </button>
+            <Link
+              href="/career-path"
+              className="inline-flex items-center justify-center w-full bg-white hover:bg-[#efefef] cursor-pointer text-black py-3 px-2 border border-black text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
+            >
+              Track Your Career Path
             </Link>
 
           </div>
@@ -119,12 +120,11 @@ function ChartersUnionHero() {
             </button>
 
             {/* TRACK CAREER BUTTON */}
-            <Link href="/career-path">
-              <button
-                className="bg-white hover:bg-[#F6F4F2] cursor-pointer text-black py-1.5 px-8 border border-black text-sm font-medium transition-all duration-300 hover:scale-105"
-              >
-                Track Your Career Path
-              </button>
+            <Link
+              href="/career-path"
+              className="inline-flex items-center justify-center bg-white hover:bg-[#F6F4F2] cursor-pointer text-black py-1.5 px-8 border border-black text-sm font-medium transition-all duration-300 hover:scale-105"
+            >
+              Track Your Career Path
             </Link>
 
           </div>

@@ -84,7 +84,7 @@ export default function SectionWrapper({
                     src="/joint-angle-icon.svg"
                     width={LINE_SIZE}
                     height={LINE_SIZE}
-                    alt="icon"
+                    alt=""
                     aria-hidden="true"
                     style={{
                         position: "absolute",
@@ -107,7 +107,7 @@ export default function SectionWrapper({
                     decoding="async"
                     width={ICON_SIZE}
                     height={ICON_SIZE}
-                    alt="icon"
+                    alt=""
                     aria-hidden="true"
                     style={{
                         position: "absolute",

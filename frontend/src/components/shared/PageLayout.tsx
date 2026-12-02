@@ -13,16 +13,14 @@ export default function PageLayout({ children }: { children: React.ReactNode }) 
   const isadmin = pathname?.startsWith("/admin/");
   const hideNavFooter = isDashboard || isAuthPage || iscareers || isadmin;
 
+  const Content = hideNavFooter ? "div" : "main";
+
   return (
     <>
       {!hideNavFooter && <Navbar />}
-      {hideNavFooter ? (
-        children
-      ) : (
-        <main className="flex-grow">
-          {children}
-        </main>
-      )}
+      <Content id="main-content" tabIndex={-1} className={hideNavFooter ? undefined : "flex-grow"}>
+        {children}
+      </Content>
       {!hideNavFooter && <Footer />}
     </>
   );

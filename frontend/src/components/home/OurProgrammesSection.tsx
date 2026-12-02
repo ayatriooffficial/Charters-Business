@@ -7,7 +7,8 @@ import BrochureDownloadButton from "./BrochureDownloadButton";
 export default function OurProgrammesSection() {
   return (
     <section
-      className="mx-[0%]  bg-white text-black relative overflow-hidden"
+      id="programmes"
+      className="mx-[0%]  bg-white text-black relative overflow-hidden scroll-mt-24"
       role="region"
       aria-labelledby="programmes-heading"
     >
@@ -22,7 +23,7 @@ export default function OurProgrammesSection() {
               ELEVATE. EXECUTE. EVOLVE.
             </p>
             <h2
-              id="programs-heading"
+              id="programmes-heading"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
             >
               {" "}

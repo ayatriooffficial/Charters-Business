@@ -81,7 +81,7 @@ export default function Home() {
     },
     {
       name: "About",
-      url: "https://chartersunion.com/#about",
+      url: "https://chartersunion.com/about",
       description: "Learn more about Charters' Union",
     },
     {

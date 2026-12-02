@@ -507,7 +507,7 @@ function Handson() {
       <section className="mx-[0%] text-black bg-white">
         <div
           className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 min-h-screen pt-8 sm:pt-12 md:pt-14"
-          aria-labelledby="programs-heading"
+          aria-labelledby="handson-programs-heading"
         >
           <div className="relative w-full mx-auto">
             <div className="h-screen overflow-hidden">
@@ -515,7 +515,7 @@ function Handson() {
                 <p className="text-xs sm:text-sm font-semibold text-[#B30437] tracking-wider mb-2 sm:mb-3" role="text">
                   EXPERIENTIAL EDUCATION
                 </p>
-                <h2 id="programs-heading" className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+                <h2 id="handson-programs-heading" className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
                   <span className="bg-[#B30437] text-[#ffffff] px-1" style={{ fontWeight: 700 }}>
                     &apos;Global Carrululam&apos;
                   </span>
@@ -531,7 +531,7 @@ function Handson() {
 
   return (
     <section className="mx-[0%] text-black bg-white">
-      <div className="max-w-[85rem] mx-auto pt-12 sm:pt-16 md:pt-18" aria-labelledby="programs-heading">
+      <div className="max-w-[85rem] mx-auto pt-12 sm:pt-16 md:pt-18" aria-labelledby="handson-programs-heading-alt">
         <div
           ref={scrollerRef}
           className="relative w-full mx-auto"
@@ -546,7 +546,7 @@ function Handson() {
             </p>
 
             <h2
-              id="programs-heading"
+              id="handson-programs-heading-alt"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
             >
               AI-Ready{" "}

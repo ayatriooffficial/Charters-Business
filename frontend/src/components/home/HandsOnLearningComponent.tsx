@@ -264,7 +264,7 @@ const ContentCard = memo<{
                                 src="/Charters-icon/group-r-dot.svg"
                                 width={12}
                                 height={12}
-                                alt="icon"
+                                alt=""
                                 className="w-3 h-3 mt-[3px] object-cover flex-shrink-0"
                               />
 
@@ -288,7 +288,7 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
-                                              alt="icon"
+                                              alt=""
                                               className="w-full h-full object-cover"
                                               style={{ objectPosition: "top", transform: "scale(1.4)", transformOrigin: "top center" }}
                                             />
@@ -299,7 +299,7 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
-                                              alt="icon"
+                                              alt=""
                                               className="w-full h-full object-contain"
                                             />
                                           </div>

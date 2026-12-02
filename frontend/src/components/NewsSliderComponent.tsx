@@ -148,7 +148,7 @@ const NewsSliderComponent: React.FC<NewsSliderComponentProps> = ({
         <div className="w-full mx-auto text-center">
           <div>
             <h2
-              id="programmes-heading"
+              id="news-slider-heading"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
             >
               Charter&apos;s in the News

@@ -23,7 +23,7 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
   return (
     <section
       className="bg-white"
-      aria-labelledby="degree-program-heading"
+      aria-labelledby="ai-degree-heading"
     >
       <div className="max-w-[85rem] pt-12 sm:pt-16 md:pt-18">
         {/* Header */}
@@ -36,7 +36,7 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
           </p>
 
           <h2
-            id="track-record-heading"
+            id="ai-degree-heading"
             className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
           >
 
@@ -91,9 +91,9 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
                   </span>
                   <div className="flex-shrink-0">
                     {openAccordion === accordion.id ? (
-                      <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="icon" width={20} height={20} className=" opacity-0.5 w-4 h-4 sm:w-4 sm:h-4" />
+                      <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="" width={20} height={20} className=" opacity-0.5 w-4 h-4 sm:w-4 sm:h-4" />
                     ) : (
-                      <img loading="lazy" decoding="async" src="/Charters-icon/Dropdown.svg" alt="icon" width={20} height={20} className="w-4 h-4 sm:w-4 sm:h-4" />
+                      <img loading="lazy" decoding="async" src="/Charters-icon/Dropdown.svg" alt="" width={20} height={20} className="w-4 h-4 sm:w-4 sm:h-4" />
                     )}
                   </div>
                 </button>

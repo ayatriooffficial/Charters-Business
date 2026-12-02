@@ -211,14 +211,14 @@ export default function CommunitySection() {
       {/* NEW STATIC SINGLE IMAGE SECTION */}
       <div className="relative w-full mt-8 md:mt-4">
         <div className="relative h-full flex items-start sm:items-center py-4 sm:py-8 lg:py-16">
-          <section className="bg-white py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 w-full" role="region" aria-labelledby="community-heading">
+          <section className="bg-white py-4 sm:py-6 lg:py-8 px-4 sm:px-6 lg:px-8 w-full" role="region" aria-labelledby="community-heading-alt">
             <div className="max-w-7xl mx-auto">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center">
                 {/* Left Content */}
                 <div className="space-y-4 sm:space-y-6 md:space-y-8">
                   <div>
                     <p className="text-xs sm:text-sm font-semibold text-[#B30437] tracking-wider mb-2 sm:mb-3" role="text">CHARTERS UNION COMMUNITY</p>
-                    <h1 id="community-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-black leading-tight mb-4 sm:mb-6 md:mb-8">
+                    <h1 id="community-heading-alt" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-light text-black leading-tight mb-4 sm:mb-6 md:mb-8">
                       A ready-made<br />
                       <span className="italic font-serif text-[#B30437]">community</span> for life.
                     </h1>

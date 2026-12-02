@@ -135,6 +135,12 @@ export default function RootLayout({
       </head>
 
       <body className={`${inter.className} font-sans antialiased`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[10000] focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:outline-none focus:ring-2 focus:ring-[#B30437]"
+        >
+          Skip to content
+        </a>
         <Providers>
           <GoogleTagManager />
           <ClientOnlyComponents />

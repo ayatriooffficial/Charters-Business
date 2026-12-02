@@ -38,7 +38,7 @@ const PlacementReportDashboard = () => {
               PROVEN PLACEMENT REPORT
             </p>
             <h2
-              id="programs-heading"
+              id="placement-report-heading"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
             >
               Charters'{" "}
@@ -61,7 +61,7 @@ const PlacementReportDashboard = () => {
                     src="/dot-icon.svg"
                     width={16}
                     height={16}
-                    alt="icon"
+                    alt=""
                     className="w-4 h-4 opacity-[0.5] flex-shrink-0"
                     aria-hidden="true"
                   />

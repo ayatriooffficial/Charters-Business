@@ -79,14 +79,15 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
   return (
     <>
       <a
-        href="#main-content"
+        href="#learn-apply-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white text-black py-2 rounded z-50 focus:outline-none focus:ring-2 focus:ring-[#B30437]"
       >
         Skip to main content
       </a>
 
       <section
-        id="main-content"
+        id="learn-apply-content"
+        tabIndex={-1}
         className="bg-white text-black pt-4 sm:pt-6 md:pt-8"
         aria-labelledby="main-heading"
       >
