@@ -82,6 +82,8 @@ export default function SectionWrapper({
                 <img
                     key={key}
                     src="/joint-angle-icon.svg"
+                    width={LINE_SIZE}
+                    height={LINE_SIZE}
                     alt="icon"
                     aria-hidden="true"
                     style={{
@@ -101,6 +103,8 @@ export default function SectionWrapper({
                 <img
                     key={key}
                     src={src ?? "/joint-icon.svg"}
+                    width={ICON_SIZE}
+                    height={ICON_SIZE}
                     alt="icon"
                     aria-hidden="true"
                     style={{

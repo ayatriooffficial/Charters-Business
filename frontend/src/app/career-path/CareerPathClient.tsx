@@ -1,5 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -72,8 +73,12 @@ export default function CareerPathPage() {
         {/* LEFT SIDE PANEL */}
         <aside className="w-[350px] shrink-0 text-black flex flex-col justify-between px-4 py-8">
           <div>
-            <img
+            <Image
               src="/Chaters_Union.avif"
+              width={698}
+              height={160}
+              loading="eager"
+              unoptimized
               alt="Charters' Union"
               className="h-10 w-auto object-contain"
             />

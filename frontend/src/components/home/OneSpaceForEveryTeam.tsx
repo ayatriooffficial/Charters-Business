@@ -5,16 +5,11 @@ import Image from "next/image";
 import HighlightText from "../shared/HighlightObserver";
 import testimonials from "@/data/testimonials.json";
 
-interface Testimonial {
-  id: string;
-  company: string;
-  logo: string;
-  quote: string;
-  author: string;
-  role: string;
-  image: string;
-  category: string;
-}
+const logoDimensions: Partial<Record<string, { width: number; height: number }>> = {
+  "/logos/student-at-reliance.avif": { width: 658, height: 237 },
+  "/logos/student-at-tcs.avif": { width: 1117, height: 319 },
+  "/logos/student-at-genpact.avif": { width: 1200, height: 444 },
+};
 
 interface TeamCategory {
   id: string;
@@ -200,7 +195,12 @@ const OneSpaceForEveryTeam = () => {
                 >
                   <div className="font-semibold text-black text-sm flex items-center h-8">
                     {testimonial.logo.startsWith('/') || testimonial.logo.startsWith('http') ? (
-                      <img src={testimonial.logo} alt={`${testimonial.company} logo`} className="h-6 object-contain" />
+                      <img
+                        src={testimonial.logo}
+                        alt={`${testimonial.company} logo`}
+                        {...logoDimensions[testimonial.logo]}
+                        className="h-6 w-auto object-contain"
+                      />
                     ) : (
                       testimonial.logo
                     )}

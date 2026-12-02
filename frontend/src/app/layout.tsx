@@ -3,10 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
 import Script from "next/script";
-const CookieConsent = dynamic(
-  () => import("@/components/shared/CookieConsent"),
-  { ssr: true }
-);
+import CookieConsent from "@/components/client/LazyCookieConsent";
 
 const GoogleTagManager = dynamic(
   () => import("@/components/shared/GoogleTagManager"),

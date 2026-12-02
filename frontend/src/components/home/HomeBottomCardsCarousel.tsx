@@ -6,7 +6,7 @@ type PartnershipCard = {
   id: number;
   title: string;
   description: string;
-  logos: { name: string; src: string }[];
+  logos: { name: string; src: string; width?: number; height?: number }[];
 };
 
 const partnershipCards: PartnershipCard[] = [
@@ -19,18 +19,26 @@ const partnershipCards: PartnershipCard[] = [
       {
         name: 'Reliance',
         src: '/logos/student-at-reliance.avif',
+        width: 658,
+        height: 237,
       },
       {
         name: 'TCS',
         src: '/logos/student-at-tcs.avif',
+        width: 1117,
+        height: 319,
       },
       {
         name: 'Aditya Birla',
-        src: '/logos/student-at-aditya-birla.avif'
+        src: '/logos/student-at-aditya-birla.avif',
+        width: 391,
+        height: 195,
       },
       {
         name: 'Genpact',
         src: '/logos/student-at-genpact.avif',
+        width: 1200,
+        height: 444,
       },
     ],
   },
@@ -91,6 +99,8 @@ export default function HomeBottomCardsCarousel() {
                       className="px-2 flex items-center justify-center min-w-[80px] h-[40px]"      >
                       <img
                         src={logo.src}
+                        width={logo.width}
+                        height={logo.height}
                         alt={logo.name}
                         className="h-8 w-auto object-contain"
                       />

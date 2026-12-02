@@ -58,6 +58,8 @@ const PlacementReportDashboard = () => {
                 <div key={index} className="flex items-center gap-2 flex-shrink-0">
                   <img
                     src="/dot-icon.svg"
+                    width={16}
+                    height={16}
                     alt="icon"
                     className="w-4 h-4 opacity-[0.5] flex-shrink-0"
                     aria-hidden="true"

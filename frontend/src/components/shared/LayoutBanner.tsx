@@ -182,6 +182,8 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
                   <span>{currentBanner.buttonText}</span>
                   <img
                     src="/Charters-icon/download.svg"
+                    width={16}
+                    height={16}
                     alt="Download Icon"
                     className="w-4 h-4 object-contain"
                   />
@@ -201,6 +203,8 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
                   <span>{currentBanner.buttonText}</span>
                   <img
                     src="/Charters-icon/download.svg"
+                    width={16}
+                    height={16}
                     alt="Download Icon"
                     className="w-4 h-4 object-contain"
                   />
