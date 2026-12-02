@@ -110,11 +110,12 @@ export default function ContactPage() {
       <section className="mt-12 sm:mt-16" aria-labelledby="contact-map">
         <h2 id="contact-map" className="mb-4 text-2xl font-semibold tracking-tight">Find our Kolkata office</h2>
         <iframe
-          src="https://www.google.com/maps?q=8+Camac+Street+Kolkata+700017&output=embed"
-          title="Map of the Kolkata office at 8 Camac Street"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3032.4048305328783!2d88.3518572!3d22.543633999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277fd1b0e1209%3A0x31809316a7d333f2!2sCharters%20Union!5e1!3m2!1sen!2sin!4v1796217465943!5m2!1sen!2sin"
+          title="Map of the Charters Union Kolkata office"
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
-          className="h-72 w-full rounded-2xl bg-neutral-100 sm:h-96"
+          allowFullScreen
+          className="h-72 w-full rounded-2xl border-0 bg-neutral-100 sm:h-96"
         />
       </section>
     </div>
