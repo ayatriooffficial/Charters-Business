@@ -468,6 +468,7 @@ export default function CareersListingClient({
         // Fetch without location/category filters — let backend handle search only
         const queryParams = {
           search: searchQuery || undefined,
+          limit: 100,
         };
 
         const response = isJob

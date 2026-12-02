@@ -42,9 +42,29 @@ async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
   }
 }
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const blogEntries = getBlogEntries();
+async function getCareerEntries(type: "job" | "internship"): Promise<MetadataRoute.Sitemap> {
+  try {
+    const res = await fetch(`${API_BASE_URL}/careers?type=${type}&status=active`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return [];
 
+    const entries = await res.json();
+    return (Array.isArray(entries) ? entries : [])
+      .filter((entry: { _id?: string }) => typeof entry?._id === "string")
+      .map((entry: { _id: string; updatedAt?: string }) => ({
+        url: buildSiteUrl(`/careers/${type}s/${entry._id}`),
+        lastModified: getLastModified(entry.updatedAt),
+        changeFrequency: "daily" as const,
+        priority: 0.7,
+      }));
+  } catch {
+    // Keep serving the sitemap when this careers request fails.
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: buildSiteUrl(route.path),
     changeFrequency: route.changeFrequency,
@@ -59,51 +79,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
   );
 
-  let jobEntries: MetadataRoute.Sitemap = [];
-  try {
-    const res = await fetch(`${API_BASE_URL}/careers?type=job&status=active`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (res.ok) {
-      const jobs = await res.json();
-      jobEntries = (Array.isArray(jobs) ? jobs : [])
-        .filter((job: { _id?: string }) => typeof job?._id === "string")
-        .map((job: { _id: string; updatedAt?: string }) => ({
-          url: buildSiteUrl(`/careers/jobs/${job._id}`),
-          lastModified: getLastModified(job.updatedAt),
-          changeFrequency: "daily" as const,
-          priority: 0.7,
-        }));
-    }
-  } catch {
-    // Backend unreachable — skip job entries
-  }
-
-  let internshipEntries: MetadataRoute.Sitemap = [];
-  try {
-    const res = await fetch(
-      `${API_BASE_URL}/careers?type=internship&status=active`,
-      { signal: AbortSignal.timeout(5000) },
-    );
-    if (res.ok) {
-      const internships = await res.json();
-      internshipEntries = (Array.isArray(internships) ? internships : [])
-        .filter((internship: { _id?: string }) => typeof internship?._id === "string")
-        .map((internship: { _id: string; updatedAt?: string }) => ({
-          url: buildSiteUrl(`/careers/internships/${internship._id}`),
-          lastModified: getLastModified(internship.updatedAt),
-          changeFrequency: "daily" as const,
-          priority: 0.7,
-        }));
-    }
-  } catch {
-    // Backend unreachable — skip internship entries
-  }
+  const [blogEntries, jobEntries, internshipEntries] = await Promise.all([
+    getBlogEntries(),
+    getCareerEntries("job"),
+    getCareerEntries("internship"),
+  ]);
 
   return [
     ...staticEntries,
     ...programmeEntries,
-    ...(await blogEntries),
+    ...blogEntries,
     ...jobEntries,
     ...internshipEntries,
   ];
