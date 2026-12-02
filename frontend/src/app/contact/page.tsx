@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import ContactForm from "@/components/contact/ContactForm";
+import { admissions, formatIndianPhone, formatOfficeAddress, officeEmail, offices } from "@/lib/contact";
 import { generateStandardPageSchemas } from "@/lib/schema";
 
 const pageTitle = "Contact Admissions & Partnerships";
@@ -31,20 +32,6 @@ export const metadata: Metadata = {
     images: [socialImage],
   },
 };
-
-const offices = [
-  {
-    city: "Kolkata",
-    address: "8 Camac Street, Circus Avenue, Kolkata-700017",
-    phone: "8910204292",
-  },
-  {
-    city: "Bangalore",
-    address:
-      "1st Floor, No 1, 4th Cross Road off Sarjapur Road, Kasavanahalli Village, Marathahalli, Bangalore, India 560035",
-    phone: "9836465083",
-  },
-];
 
 const contactLink = "underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B30437]";
 
@@ -84,24 +71,24 @@ export default function ContactPage() {
               Talk with our team
             </h2>
             <div className="mt-3 flex flex-col items-start gap-2 text-lg font-semibold text-[#B30437]">
-              <a href="tel:+919810204292" className={contactLink}>+91 9810204292</a>
-              <a href="mailto:admission@chartersunion.com" className={`${contactLink} max-w-full wrap-break-word`}>
-                admission@chartersunion.com
+              <a href={`tel:${admissions.telephone}`} className={contactLink}>{formatIndianPhone(admissions.telephone)}</a>
+              <a href={`mailto:${admissions.email}`} className={`${contactLink} max-w-full wrap-break-word`}>
+                {admissions.email}
               </a>
             </div>
 
             <div className="mt-8 space-y-6">
-              {offices.map(({ city, address, phone }) => (
-                <div key={city}>
-                  <h3 className="font-semibold text-neutral-950">Charters&apos; Union - {city}</h3>
+              {Object.entries(offices).map(([id, office]) => (
+                <div key={id} id={id} className="scroll-mt-24">
+                  <h3 className="font-semibold text-neutral-950">Charters&apos; Union - {office.city}</h3>
                   <address className="mt-1 max-w-md space-y-1 text-sm leading-relaxed text-neutral-700 not-italic">
-                    <p>{address}</p>
-                    <p>Call Us: <a href={`tel:+91${phone}`} className={contactLink}>{phone}</a></p>
-                    <p>Email Us: <a href="mailto:info@chartersunion.com" className={contactLink}>info@chartersunion.com</a></p>
+                    <p>{formatOfficeAddress(office)}</p>
+                    <p>Call Us: <a href={`tel:${office.telephone}`} className={contactLink}>{formatIndianPhone(office.telephone)}</a></p>
+                    <p>Email Us: <a href={`mailto:${officeEmail}`} className={contactLink}>{officeEmail}</a></p>
                   </address>
                   <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-                    aria-label={`Direction to the ${city} office`}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formatOfficeAddress(office))}`}
+                    aria-label={`Direction to the ${office.city} office`}
                     className={`${contactLink} mt-2 inline-block text-sm font-semibold text-[#B30437]`}
                   >
                     Direction

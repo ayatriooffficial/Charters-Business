@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { formatIndianPhone, formatOfficeAddress, offices } from "@/lib/contact";
 
 const Footer = () => {
   const footerSections: { title: string; links: { label: string; href?: string }[] }[] = [
@@ -64,9 +65,20 @@ const Footer = () => {
                 className="w-[150px] h-auto"
               />
             </div>
-            <p className="text-sm text-[#222222] leading-relaxed max-w-xs">
-              Shantiniketan Building, 8 Camac St, Elgin, {" "} Kolkata, West Bengal 700017.
-            </p>
+            <div className="max-w-xs space-y-2 text-sm leading-relaxed text-[#222222]">
+              {Object.entries(offices).map(([id, office]) => (
+                <address key={id} className="not-italic">
+                  <p>{formatOfficeAddress(office)}</p>
+                  <a
+                    href={`tel:${office.telephone}`}
+                    aria-label={`Call the ${office.city} office at ${formatIndianPhone(office.telephone)}`}
+                    className="underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2"
+                  >
+                    {formatIndianPhone(office.telephone)}
+                  </a>
+                </address>
+              ))}
+            </div>
             <Link
               href="/contact"
               className="my-3 inline-flex rounded-full bg-[#B30437] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#90032d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437]"

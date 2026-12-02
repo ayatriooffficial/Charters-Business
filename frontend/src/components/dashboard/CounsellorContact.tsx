@@ -1,6 +1,7 @@
 'use client';
 
 /*
+import { admissions } from "@/lib/contact";
 import React from 'react';
 import Link from 'next/link';
 import { counsellors } from '@/data/applyPageData';
@@ -68,10 +69,10 @@ export function OriginalCounsellorContact() {
         <p className="text-sm text-[#5f6368]">
           <span className="font-semibold">General Inquiries:</span>{' '}
           <a
-            href="mailto:admissions@chartersunion.com"
+            href={`mailto:${admissions.email}`}
             className="text-green-700 font-semibold hover:underline"
           >
-            admissions@chartersunion.com
+            {admissions.email}
           </a>
         </p>
         <p className="text-xs text-gray-600 mt-2">

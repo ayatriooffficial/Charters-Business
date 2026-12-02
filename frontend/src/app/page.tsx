@@ -1,7 +1,7 @@
 import {
   combineSchemas,
   generateHomeProgrammesItemListSchema,
-  generateLocalBusinessSchema,
+  generateLocalBusinessSchemas,
   generateSiteNavigationSchema,
   homePageSchema,
   organizationSchema,
@@ -91,24 +91,13 @@ export default function Home() {
     },
   ]);
 
-  const localBusinessSchema = generateLocalBusinessSchema({
-    name: "Charters' Union",
-    address: {
-      street: "Shantiniketan Building, 8 Camac St, Elgin",
-      city: "Kolkata",
-      state: "West Bengal",
-      postalCode: "700017",
-      country: "IN",
-    },
-  });
-
   // Combine all JSON-LD schemas into one graph script tag
   const consolidatedSchema = combineSchemas(
     organizationSchema,
     websiteSchema,
     homePageSchema,
     siteNavigationSchema,
-    localBusinessSchema,
+    generateLocalBusinessSchemas(),
     generateHomeProgrammesItemListSchema(programmes),
   );
 

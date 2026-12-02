@@ -1,3 +1,4 @@
+import { admissions, officeEmail, offices } from "@/lib/contact";
 import { Programme } from "@/lib/server/programmes";
 
 export const SITE_URL = (
@@ -10,10 +11,10 @@ export const DEFAULT_LANGUAGE = "en-IN";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const HOME_PAGE_ID = `${SITE_URL}/#homepage`;
-export const SITE_PHONE_NUMBER = "+919836465083";
+export const SITE_PHONE_NUMBER = admissions.telephone;
 
 const DEFAULT_LOGO_URL = `${SITE_URL}/Chaters_Union.avif`;
-const DEFAULT_EMAIL = "admissions@chartersunion.com";
+const DEFAULT_EMAIL = admissions.email;
 const DEFAULT_PHONE = SITE_PHONE_NUMBER;
 
 export const buildSiteUrl = (path = "") => {
@@ -95,6 +96,15 @@ export const organizationReferenceSchema = {
 };
 
 // Base Organization Schema (full — used on homepage only)
+const officePostalAddress = (office: (typeof offices)[keyof typeof offices]) => ({
+  "@type": "PostalAddress",
+  streetAddress: office.street,
+  addressLocality: office.city,
+  addressRegion: office.region,
+  postalCode: office.postalCode,
+  addressCountry: "IN",
+});
+
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -164,14 +174,7 @@ export const organizationSchema = {
     "Portfolio Building",
     "Industry Certification",
   ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Shantiniketan Building, 8 Camac St, Elgin",
-    addressLocality: "Kolkata",
-    addressRegion: "WB",
-    postalCode: "700017",
-    addressCountry: "IN",
-  },
+  address: officePostalAddress(offices.kolkata),
   contactPoint: [
     {
       "@type": "ContactPoint",
@@ -741,74 +744,19 @@ export const generateVideoSchema = (video: {
   return schema;
 };
 
-// Local Business Schema (if you have physical locations)
-export const generateLocalBusinessSchema = (location: {
-  name: string;
-  address: {
-    street: string;
-    city: string;
-    state: string;
-    postalCode: string;
-    country: string;
-  };
-  phone?: string;
-  geo?: {
-    latitude: number;
-    longitude: number;
-  };
-  openingHours?: string[];
-}) => {
-  const schema: any = {
-    "@context": "https://schema.org",
+// Each office is a separate branch of the same organization.
+export const generateLocalBusinessSchemas = () =>
+  Object.entries(offices).map(([id, office]) => ({
     "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#localbusiness`,
-    name: location.name,
-    url: SITE_URL,
+    "@id": `${SITE_URL}/#localbusiness-${id}`,
+    name: `${SITE_NAME} - ${office.city}`,
+    url: buildSiteUrl(`/contact#${id}`),
     image: DEFAULT_LOGO_URL,
-    priceRange: "$$",
-    parentOrganization: {
-      "@id": ORGANIZATION_ID,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: location.address.street,
-      addressLocality: location.address.city,
-      addressRegion: location.address.state,
-      postalCode: location.address.postalCode,
-      addressCountry: location.address.country,
-    },
-  };
-
-  if (location.phone) {
-    schema.telephone = location.phone;
-  }
-
-  if (location.geo) {
-    schema.geo = {
-      "@type": "GeoCoordinates",
-      latitude: location.geo.latitude,
-      longitude: location.geo.longitude,
-    };
-  }
-
-  if (location.openingHours) {
-    schema.openingHoursSpecification = location.openingHours.map((hours) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday"
-      ],
-      opens: hours.split("-")[0]?.trim() || "09:00",
-      closes: hours.split("-")[1]?.trim() || "18:00",
-    }));
-  }
-
-  return schema;
-};
+    telephone: office.telephone,
+    email: officeEmail,
+    parentOrganization: { "@id": ORGANIZATION_ID },
+    address: officePostalAddress(office),
+  }));
 
 // BlogPosting Schema Generator (for blog detail pages)
 export const generateBlogPostingSchema = (blog: {
