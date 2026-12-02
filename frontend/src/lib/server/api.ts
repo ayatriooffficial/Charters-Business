@@ -311,7 +311,15 @@ export const logout = async (token: string): Promise<ApiResponse<any>> => {
 
 // JOB POSTING API
 
-export interface JobPosting {
+interface PostingDeadline {
+  validThrough?: string | null;
+  deadline?: string | null;
+  applicationDeadline?: string | null;
+  expiresAt?: string | null;
+  closingDate?: string | null;
+}
+
+export interface JobPosting extends PostingDeadline {
   _id: string;
   title: string;
   company: string;
@@ -380,7 +388,7 @@ export const getJobById = async (
 
 // INTERNSHIP POSTING API
 
-export interface InternshipPosting {
+export interface InternshipPosting extends PostingDeadline {
   _id: string;
   title: string;
   company: string;

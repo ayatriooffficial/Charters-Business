@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CareerDetailPageClient from './CareerDetailClient';
 import { getJobById, getInternshipById } from '@/lib/server/api';
-import { generateJobPostingSchema, generateStandardPageSchemas } from '@/lib/schema';
+import { generateStandardPageSchemas } from '@/lib/schema';
+import { getCareerPostingSchema } from './posting-schema';
 
 interface Props {
   params: Promise<{ type: string; id: string }>;
@@ -30,17 +31,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const item = await getItemData(type, id);
   const isJobs = type === 'jobs';
+  const company = item?.company?.trim() || "Charters' Union";
 
   const cleanDescription = item?.description
     ? item.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().substring(0, 150) + "..."
-    : `Apply for the ${item?.title || 'position'} position at Charters' Union.`;
+    : `Apply for the ${item?.title || 'position'} position at ${company}.`;
 
   const title = item
-    ? `${item.title} - ${isJobs ? 'Jobs' : 'Internships'} at Charters' Union`
-    : `Career Opportunity - ${isJobs ? 'Jobs' : 'Internships'} at Charters' Union`;
+    ? `${item.title} - ${isJobs ? 'Jobs' : 'Internships'} at ${company}`
+    : `Career Opportunity - ${isJobs ? 'Jobs' : 'Internships'} at ${company}`;
 
-  const description = `Apply for the ${item?.title || 'role'} ${isJobs ? 'job' : 'internship'} at Charters' Union. ${cleanDescription}`;
-  const canonicalUrl = `https://chartersunion.com/careers/${type}/${id}`;
+  const description = `Apply for the ${item?.title || 'role'} ${isJobs ? 'job' : 'internship'} at ${company}. ${cleanDescription}`;
+  const canonicalUrl = `https://chartersunion.com/careers/${type}/${encodeURIComponent(id)}`;
   const imageUrl =
     "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif";
 
@@ -100,27 +102,22 @@ export default async function CareerDetailPage({ params }: Props) {
     notFound();
   }
 
-  const jobSchema = generateJobPostingSchema({
-    title: item.title,
-    description: item.description,
-    location: item.location,
-    employmentType: type === 'jobs' ? 'FULL_TIME' : 'INTERNSHIP',
-    datePosted: item.createdAt,
-    skills: Array.isArray(item.skills) ? item.skills.join(', ') : (item.skills || undefined),
-    educationRequirements: item.requirements || undefined,
-  });
+  const path = `/careers/${type}/${encodeURIComponent(id)}`;
+  const url = `https://chartersunion.com${path}`;
+  const jobSchema = getCareerPostingSchema(item, url, type === 'jobs');
+  const company = item.company?.trim() || "Charters' Union";
 
   const consolidatedSchema = generateStandardPageSchemas({
-    path: `/careers/${type}/${id}`,
-    name: `${item.title} | ${type === 'jobs' ? 'Jobs' : 'Internships'} at Charters' Union`,
+    path,
+    name: `${item.title} | ${type === 'jobs' ? 'Jobs' : 'Internships'} at ${company}`,
     description:
       item.description?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().substring(0, 155) ||
-      `Apply for the ${item.title} ${type === 'jobs' ? 'job' : 'internship'} at Charters' Union.`,
+      `Apply for the ${item.title} ${type === 'jobs' ? 'job' : 'internship'} at ${company}.`,
     breadcrumbItems: [
       { name: 'Home', url: 'https://chartersunion.com' },
       { name: 'Careers', url: 'https://chartersunion.com/careers' },
       { name: type === 'jobs' ? 'Jobs' : 'Internships', url: `https://chartersunion.com/careers/${type}` },
-      { name: item.title, url: `https://chartersunion.com/careers/${type}/${id}` },
+      { name: item.title, url },
     ],
     additionalSchemas: [jobSchema],
   });
@@ -131,7 +128,7 @@ export default async function CareerDetailPage({ params }: Props) {
       <script
         id={`career-detail-page-schema-${id}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, '\\u003c') }}
       />
 
       <CareerDetailPageClient type={type} id={id} initialItem={item} />

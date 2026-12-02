@@ -509,74 +509,41 @@ export const generateFAQSchema = (
 
 // Job Posting Schema Generator
 export const generateJobPostingSchema = (job: {
+  url: string;
   title: string;
   description: string;
-  location: string;
+  company?: string;
   employmentType: string;
   datePosted: string;
+  jobLocation?: object;
   validThrough?: string;
-  salary?: {
-    min: number;
-    max: number;
-    currency: string;
-  };
+  baseSalary?: object;
   skills?: string;
-  educationRequirements?: string;
-}) => {
-  const schema: any = {
-    "@context": "https://schema.org",
-    "@type": "JobPosting",
-    title: job.title,
-    description: normalizeText(job.description),
-    datePosted: job.datePosted,
-    hiringOrganization: {
-      "@id": ORGANIZATION_ID,
-      "@type": "EducationalOrganization",
-      name: SITE_NAME,
-      sameAs: SITE_URL,
-      logo: DEFAULT_LOGO_URL,
-    },
-    jobLocation: {
-      "@type": "Place",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: job.location,
-        addressCountry: "IN",
+  qualifications?: string;
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "JobPosting",
+  "@id": `${job.url}#job`,
+  url: job.url,
+  title: job.title,
+  description: job.description,
+  datePosted: job.datePosted,
+  hiringOrganization: job.company?.trim()
+    ? { "@type": "Organization", name: job.company.trim() }
+    : {
+        "@id": ORGANIZATION_ID,
+        "@type": "EducationalOrganization",
+        name: SITE_NAME,
+        sameAs: SITE_URL,
+        logo: DEFAULT_LOGO_URL,
       },
-    },
-    employmentType: job.employmentType,
-  };
-
-  if (job.skills) {
-    schema.skills = job.skills;
-  }
-
-  if (job.educationRequirements) {
-    schema.educationRequirements = {
-      "@type": "EducationalOccupationalCredential",
-      credentialCategory: job.educationRequirements,
-    };
-  }
-
-  if (job.validThrough) {
-    schema.validThrough = job.validThrough;
-  }
-
-  if (job.salary) {
-    schema.baseSalary = {
-      "@type": "MonetaryAmount",
-      currency: job.salary.currency,
-      value: {
-        "@type": "QuantitativeValue",
-        minValue: job.salary.min,
-        maxValue: job.salary.max,
-        unitText: "YEAR",
-      },
-    };
-  }
-
-  return schema;
-};
+  jobLocation: job.jobLocation,
+  employmentType: job.employmentType,
+  skills: job.skills,
+  qualifications: job.qualifications,
+  validThrough: job.validThrough,
+  baseSalary: job.baseSalary,
+});
 
 // Article/Blog Post Schema Generator
 export const generateArticleSchema = (article: {

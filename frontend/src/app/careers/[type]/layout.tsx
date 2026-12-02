@@ -1,114 +1,10 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getAllJobs, getAllInternships } from '@/lib/server/api';
-import {
-  generateBreadcrumbSchema,
-  combineSchemas,
-  websiteReferenceSchema,
-  generateWebPageSchema,
-} from '@/lib/schema';
 
 type LayoutProps = {
   children: React.ReactNode;
   params: Promise<{ type: string }>;
 };
-
-const SITE_URL = 'https://chartersunion.com';
-
-async function getListingSchema(type: string) {
-  const isJobs = type === 'jobs';
-
-  let items: {
-    _id: string;
-    title: string;
-    location: string;
-    description?: string;
-  }[] = [];
-
-  try {
-    const res = isJobs
-      ? await getAllJobs({ limit: 100 })
-      : await getAllInternships({ limit: 100 });
-    const data = res?.data;
-    items = isJobs
-      ? (data?.jobs || data?.jobPostings || [])
-      : (data?.internships || data?.internshipPostings || []);
-  } catch {
-    items = [];
-  }
-
-  const cleanText = (value?: string) =>
-    value
-      ?.replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .substring(0, 150) + '...';
-
-  const collectionWebPageSchema = generateWebPageSchema({
-    path: `/careers/${type}`,
-    type: 'CollectionPage',
-    name: isJobs
-      ? "Job Openings at Charters' Union"
-      : "Internship Opportunities at Charters' Union",
-    description: isJobs
-      ? "Browse all available job positions at Charters' Union"
-      : "Explore internship opportunities at Charters' Union",
-  });
-  const collectionSchema = {
-    ...collectionWebPageSchema,
-    mainEntity: { '@id': `${SITE_URL}/careers/${type}#listing` },
-  };
-  delete (collectionSchema as Record<string, unknown>)["@context"];
-
-  const itemListSchema = {
-    '@type': 'ItemList',
-    '@id': `${SITE_URL}/careers/${type}#listing`,
-    name: isJobs
-      ? 'Job Openings at Charters’ Union'
-      : 'Internship Opportunities at Charters’ Union',
-    numberOfItems: items.length,
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'JobPosting',
-        '@id': `${SITE_URL}/careers/${type}/${item._id}#job`,
-        title: item.title,
-        description: cleanText(item.description),
-        hiringOrganization: {
-          '@type': 'EducationalOrganization',
-          '@id': `${SITE_URL}/#organization`,
-          name: "Charters' Union",
-        },
-        jobLocation: {
-          '@type': 'Place',
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: item.location,
-            addressCountry: 'IN',
-          },
-        },
-        employmentType: isJobs ? 'FULL_TIME' : 'INTERNSHIP',
-      },
-    })),
-  };
-
-  const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: 'Home', url: SITE_URL },
-    { name: 'Careers', url: `${SITE_URL}/careers` },
-    {
-      name: isJobs ? 'Jobs' : 'Internships',
-      url: `${SITE_URL}/careers/${type}`,
-    },
-  ]);
-
-  return combineSchemas(
-    websiteReferenceSchema,
-    breadcrumbSchema,
-    collectionSchema,
-    itemListSchema,
-  );
-}
 
 export async function generateMetadata({ params }: LayoutProps): Promise<Metadata> {
   const { type } = await params;
@@ -185,21 +81,8 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
 
 export default async function CareersTypeLayout({ children, params }: LayoutProps) {
   const { type } = await params;
-
   if (type !== 'jobs' && type !== 'internships') {
     notFound();
   }
-
-  const listingSchema = await getListingSchema(type);
-
-  return (
-    <>
-      <script
-        id={`careers-${type}-listing-schema`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema) }}
-      />
-      {children}
-    </>
-  );
+  return children;
 }
