@@ -121,22 +121,24 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Match the image optimizer minimum cache TTL.
+        // Must precede the image-extension rule: first matching Cache-Control wins,
+        // and optimizer URLs carry the source extension in the query string.
+        source: "/_next/image",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000",
+          },
+        ],
+      },
+      {
         // Unhashed public images
         source: "/:all*(svg|jpg|jpeg|png|webp|avif)",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=86400, stale-while-revalidate=604800",
-          },
-        ],
-      },
-      {
-        // Match the image optimizer minimum cache TTL
-        source: "/_next/image",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=2592000",
           },
         ],
       },
