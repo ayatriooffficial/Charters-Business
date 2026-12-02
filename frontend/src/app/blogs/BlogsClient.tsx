@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { slugify } from "@/data/staticBlogs";
 import type { BlogCardData } from "./page";
 
 const PAGE_SIZE = 9;
@@ -17,7 +16,7 @@ function excerptFromContent(content?: string): string {
 }
 
 function BlogCard({ blog }: { blog: BlogCardData }) {
-  const href = blog._id ? `/blogs/${blog._id}` : `/blogs/${slugify(blog.title)}`;
+  const href = `/blogs/${blog.slug}`;
   const excerpt =
     blog.description ||
     excerptFromContent(blog.content) ||
@@ -82,8 +81,8 @@ export default function BlogsClient({
         {visibleBlogs.length > 0 ? (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {visibleBlogs.map((blog, idx) => (
-                <BlogCard key={blog._id || slugify(blog.title) || idx} blog={blog} />
+              {visibleBlogs.map((blog) => (
+                <BlogCard key={blog._id} blog={blog} />
               ))}
             </div>
 

@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 
 import { getApprovedBlogs } from "@/lib/api";
+import { withBlogSlugs } from "@/lib/blog-slugs";
 import { buildSiteUrl } from "@/lib/schema";
 import { getAllProgrammeSlugs } from "@/lib/server/programmes";
 import { API_BASE_URL } from "@/lib/server/api";
@@ -31,12 +32,10 @@ function getLastModified(...dates: (string | undefined)[]): string | undefined {
 async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
   try {
     const { data } = await getApprovedBlogs(AbortSignal.timeout(5000));
-    return (data ?? [])
-      .filter((blog) => typeof blog?._id === "string" && blog._id.trim())
-      .map((blog) => ({
-        url: buildSiteUrl(`/blogs/${encodeURIComponent(blog._id)}`),
-        lastModified: getLastModified(blog.updatedAt, blog.releasedAt),
-      }));
+    return withBlogSlugs(data ?? []).map((blog) => ({
+      url: buildSiteUrl(`/blogs/${blog.slug}`),
+      lastModified: getLastModified(blog.updatedAt, blog.releasedAt, blog.createdAt),
+    }));
   } catch {
     // Keep serving the sitemap when the blog API is unavailable.
     return [];

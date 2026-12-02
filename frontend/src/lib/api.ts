@@ -1099,10 +1099,11 @@ export const getApprovedBlogs = async (
   }
 };
 
-export const getBlogById = async (id: string): Promise<ApiResponse<Blog>> => {
+export const getBlogById = async (id: string, signal?: AbortSignal): Promise<ApiResponse<Blog>> => {
   try {
     const response = await fetch(`${ADMIN_API_BASE}/blogs/${encodeURIComponent(id)}`, {
       cache: "no-store",
+      signal,
     });
     const data = await response.json();
 

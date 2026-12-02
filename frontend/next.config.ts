@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyBlogSlugs } from "./src/lib/blog-slugs";
 import withBundleAnalyzer from "@next/bundle-analyzer";
 
 const bundleAnalyzer = withBundleAnalyzer({
@@ -171,6 +172,11 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      ...Array.from(legacyBlogSlugs, ([id, slug]) => ({
+        source: `/blogs/${id}`,
+        destination: `/blogs/${slug}`,
+        statusCode: 301,
+      })),
       {
         source: "/apply",
         destination: "/signup",

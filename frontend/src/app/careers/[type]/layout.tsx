@@ -121,13 +121,13 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
 
   const metadataConfig = {
     jobs: {
-      title: "Jobs at Charters' Union - Full-Time Career Opportunities",
-      description: "Explore exciting full-time job openings at Charters' Union and build your career in a dynamic educational environment.",
+      title: "Full-Time Jobs",
+      description: "Explore full-time jobs at Charters' Union. Browse current openings, review role requirements and apply for opportunities in an education-focused workplace.",
       canonical: 'https://chartersunion.com/careers/jobs',
     },
     internships: {
-      title: "Internships at Charters' Union - Start Your Career Journey",
-      description: "Launch your career with paid internships at Charters' Union and gain real-world industry experience.",
+      title: "Paid Internships",
+      description: "Explore paid internships at Charters' Union. Browse current openings, review role requirements and apply to gain practical experience as you start your career.",
       canonical: 'https://chartersunion.com/careers/internships',
     },
   };
@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif";
 
   return {
-    title: isJobs ? "Full-Time Career Opportunities" : "Internship Opportunities",
+    title: content.title,
     description: content.description,
     keywords: isJobs
       ? [
@@ -159,7 +159,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       canonical: content.canonical,
     },
     openGraph: {
-      title: content.title,
+      title: `${content.title} - Charters' Union`,
       description: content.description,
       url: content.canonical,
       siteName: "Charters' Union",
@@ -176,7 +176,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     },
     twitter: {
       card: "summary_large_image",
-      title: content.title,
+      title: `${content.title} - Charters' Union`,
       description: content.description,
       images: [ogImage],
     },

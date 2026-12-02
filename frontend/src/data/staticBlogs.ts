@@ -14,13 +14,6 @@ export interface DisplayBlog {
   };
 }
 
-export const slugify = (text: string) => {
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
-};
-
 export const STATIC_BLOG_CONTENTS: Record<string, string> = {
   "AI Agent Frameworks: What It Is & How It Works": `## The Rise of Agentic Workflows
 

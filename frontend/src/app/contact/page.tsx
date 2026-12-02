@@ -3,15 +3,16 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import { generateStandardPageSchemas } from "@/lib/schema";
 
-const title = "Contact Us - Charters' Union";
+const pageTitle = "Contact Admissions & Partnerships";
+const title = `${pageTitle} - Charters' Union`;
 const description =
-  "Contact Charters' Union for help with programmes, admissions, and corporate partnerships.";
+  "Contact Charters' Union for help choosing a programme, questions about admissions or course applications, and enquiries about corporate partnerships.";
 const canonical = "https://chartersunion.com/contact";
 const socialImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: pageTitle,
   description,
   alternates: { canonical },
   openGraph: {

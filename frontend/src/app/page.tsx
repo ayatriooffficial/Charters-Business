@@ -23,19 +23,20 @@ import { PreloadResources } from "./preload-resources";
 const homeShareImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1744989695/og-image_e73ple.jpg";
 
+const homeTitle = "Job-Ready Courses in Kolkata - Charters' Union";
+const homeDescription = "Explore job-ready accounting, digital marketing and business management courses in Kolkata with practical training, paid internships and career support.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
+    absolute: homeTitle,
   },
-  description:
-    "Job-ready accounting and digital marketing programs for B.Com, BBA, BA and BSc graduates in Kolkata. 3-month training + 4-month paid internship. Book a free demo class.",
+  description: homeDescription,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
-    description:
-      "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
+    title: homeTitle,
+    description: homeDescription,
     url: "https://chartersunion.com",
     type: "website",
     siteName: "Charters' Union",
@@ -50,9 +51,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
-    description:
-      "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
+    title: homeTitle,
+    description: homeDescription,
     images: [homeShareImage],
   },
 };

@@ -1,77 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getBlogById } from "@/lib/api";
 import type { DisplayBlog } from "@/data/staticBlogs";
 
 export default function BlogDetailPage({
-  id,
-  initialBlog,
+  initialBlog: blog,
 }: {
-  id: string;
-  initialBlog: DisplayBlog | null;
+  initialBlog: DisplayBlog;
 }) {
-  const [blog, setBlog] = useState<DisplayBlog | null>(initialBlog);
-  const [isLoading, setIsLoading] = useState(!initialBlog);
-
-  useEffect(() => {
-    if (initialBlog) {
-      setIsLoading(false);
-      return;
-    }
-
-    const fetchBlog = async () => {
-      setIsLoading(true);
-
-      try {
-        const response = await getBlogById(id);
-        if (response && response.success && response.data) {
-          setBlog({
-            _id: response.data._id,
-            title: response.data.title,
-            author: response.data.author,
-            readTime: response.data.readTime,
-            category: response.data.category,
-            content: response.data.content,
-            tags: response.data.tags,
-            releasedAt: response.data.releasedAt
-              ? String(response.data.releasedAt)
-              : undefined,
-          });
-        } else {
-          // Fallback if success isn't true or data is empty
-          setBlog(null);
-        }
-      } catch (error) {
-        console.error("Failed to load blog from database:", error);
-        setBlog(null);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchBlog();
-  }, [id, initialBlog]);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="text-center">
-          <div className="inline-block h-12 w-12 animate-spin rounded-full border-4 border-solid border-[#B30437] border-r-transparent"></div>
-          <p className="mt-4 text-gray-600 font-medium">Loading Article...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!blog) {
-    notFound();
-  }
-
   const BlogPromoSection = ({ data }: { data: NonNullable<typeof blog.promoData> }) => (
     <div className="my-10">
       <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 mt-10">Program Highlights</h3>

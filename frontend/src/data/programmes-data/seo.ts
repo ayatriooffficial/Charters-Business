@@ -41,9 +41,9 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
     ],
   },
   "technology-&-business-management": {
-    title: "PGP in Technology & Business Management Kolkata | HBS IIMA Aligned | 6-Month Global Internship | AI-Integrated",
+    title: "PGP in Technology & Business Management in Kolkata",
     description:
-      "12-month PGP in Technology & Business Management in Kolkata. Built on HBS, IIMA & Masters Union benchmark curriculum with Harvard-style case studies. AI-integrated across all modules. 6-month paid global internship in 7 countries. Corporate leadership and communication training. For BA/BBA/BCom graduates targeting business and technology leadership careers.",
+      "Study technology and business management in Kolkata through AI-integrated coursework, Harvard-style case studies and a six-month paid global internship.",
     keywords: [
       "technology management course",
       "TBM certification",

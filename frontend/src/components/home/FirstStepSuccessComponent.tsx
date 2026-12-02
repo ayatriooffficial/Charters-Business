@@ -4,9 +4,8 @@ import { useState, useRef, useEffect } from 'react';
 import Image from 'next/image';
 import HighlightText from '../shared/HighlightObserver';
 import Link from "next/link";
-import { getApprovedBlogs, Blog } from '../../lib/api';
-import { slugify } from '../../data/staticBlogs';
-import type { DisplayBlog } from '../../data/staticBlogs';
+import { getApprovedBlogs, type Blog } from '../../lib/api';
+import { withBlogSlugs } from '../../lib/blog-slugs';
 // Company tabs data
 const companyTabs = [
   { id: 'google', name: 'Google', logo: '/logos/google.svg' },
@@ -264,14 +263,13 @@ const universityLogos = [
   { name: 'IIT Bombay', logo: '/logos/iit_bombay.svg' },
 ];
 
-// Static blogs and slugify function are imported from src/data/staticBlogs
 
 export default function FirstStepSuccessComponent() {
   const blogSliderRef = useRef<HTMLDivElement>(null);
 
   // Full agent blog list (fetched), and how many of them are rendered so far.
   // New blogs lazy-load at the RIGHT end as the user scrolls right-to-left.
-  const [allBlogs, setAllBlogs] = useState<DisplayBlog[]>([]);
+  const [allBlogs, setAllBlogs] = useState<(Blog & { slug: string; description?: string })[]>([]);
   const [visibleCount, setVisibleCount] = useState(8);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
 
@@ -288,17 +286,7 @@ export default function FirstStepSuccessComponent() {
       try {
         const response = await getApprovedBlogs();
         if (response && response.success && Array.isArray(response.data) && response.data.length > 0) {
-          const dbBlogsMapped: DisplayBlog[] = response.data.map(b => ({
-            _id: b._id,
-            title: b.title,
-            author: b.author,
-            readTime: b.readTime,
-            category: b.category,
-            content: b.content,
-            tags: b.tags,
-            releasedAt: b.releasedAt ? String(b.releasedAt) : undefined
-          }));
-          setAllBlogs(dbBlogsMapped);
+          setAllBlogs(withBlogSlugs(response.data));
           setVisibleCount(8);
         } else {
           setAllBlogs([]);
@@ -541,7 +529,7 @@ export default function FirstStepSuccessComponent() {
           {blogsList.map((blog) => (
             <Link
               key={blog.title}
-              href={`/blogs/${blog._id || slugify(blog.title)}`}
+              href={`/blogs/${blog.slug}`}
               className="text-left flex-none w-[85vw] sm:w-[380px] lg:w-[420px] snap-start border-t border-r border-gray-200 border-l-0 bg-white p-6 min-h-[170px] flex flex-col justify-between hover:bg-gray-50 transition-colors duration-200"
             >
               <div>

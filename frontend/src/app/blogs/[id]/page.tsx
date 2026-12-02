@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import BlogDetailPageClient from "./BlogDetailClient";
-import type { DisplayBlog } from "@/data/staticBlogs";
-import { getBlogById } from "@/lib/api";
-import { generateBlogPostingSchema, generateStandardPageSchemas } from "@/lib/schema";
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import { STATIC_BLOGS, type DisplayBlog } from "@/data/staticBlogs";
+import { getApprovedBlogs, getBlogById } from "@/lib/api";
+import { getBlogDescription } from "@/lib/blog-description";
+import { isBlogObjectId, slugify, withBlogSlugs } from "@/lib/blog-slugs";
+import { buildSiteUrl, generateBlogPostingSchema, generateStandardPageSchemas } from "@/lib/schema";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -10,35 +14,49 @@ interface Props {
 
 const SCHEMA_IMAGE = "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
 
-async function fetchFullBlog(id: string): Promise<DisplayBlog | null> {
+const resolveBlog = cache(async (slug: string): Promise<{
+  blog: DisplayBlog;
+  updatedAt?: string;
+}> => {
+  if (isBlogObjectId(slug)) notFound();
+
+  const staticBlog = STATIC_BLOGS.find((blog) => slugify(blog.title) === slug);
+  let approvedBlogs;
   try {
-    const response = await getBlogById(id);
-    if (response && response.success && response.data) {
-      return {
-        _id: response.data._id,
-        title: response.data.title,
-        author: response.data.author,
-        readTime: response.data.readTime,
-        category: response.data.category,
-        content: response.data.content,
-        tags: response.data.tags || [],
-        releasedAt: response.data.releasedAt ? String(response.data.releasedAt) : response.data.createdAt,
-      };
-    }
+    approvedBlogs = (await getApprovedBlogs(AbortSignal.timeout(5000))).data ?? [];
   } catch (error) {
-    console.error("Error getting full blog data:", error);
+    if (staticBlog) return { blog: staticBlog };
+    throw error;
   }
-  return null;
+
+  const listedBlog = withBlogSlugs(approvedBlogs).find((blog) => blog.slug === slug);
+  if (!listedBlog) {
+    if (staticBlog) return { blog: staticBlog };
+    notFound();
+  }
+
+  const fullBlog = listedBlog.content
+    ? listedBlog
+    : (await getBlogById(listedBlog._id, AbortSignal.timeout(5000))).data;
+  if (!fullBlog?.content) throw new Error("Blog content is temporarily unavailable");
+
+  return {
+    blog: { ...fullBlog, releasedAt: fullBlog.releasedAt || fullBlog.createdAt },
+    updatedAt: fullBlog.updatedAt,
+  };
+});
+
+function describeBlog(blog: DisplayBlog): string {
+  return getBlogDescription(blog.content) || getBlogDescription(blog.title);
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const blog = await fetchFullBlog(id);
+  const { blog } = await resolveBlog(id);
 
-  const title = blog?.title || "Blog Article";
-  const description = blog ? blog.content.substring(0, 155).replace(/[\r\n\t]+/g, " ").trim() + "..." : "Read the latest insights and updates from Charters' Union.";
-  const canonicalUrl = `https://chartersunion.com/blogs/${id}`;
-  const imageUrl = "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
+  const title = blog.title;
+  const description = describeBlog(blog);
+  const canonicalUrl = buildSiteUrl(`/blogs/${id}`);
 
   return {
     title,
@@ -54,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Charters' Union",
       images: [
         {
-          url: imageUrl,
+          url: SCHEMA_IMAGE,
           width: 1200,
           height: 630,
           alt: title,
@@ -66,36 +84,38 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [imageUrl],
+      images: [SCHEMA_IMAGE],
     },
   };
 }
 
 export default async function BlogDetailPage({ params }: Props) {
   const { id } = await params;
-  const blog = await fetchFullBlog(id);
+  const { blog, updatedAt } = await resolveBlog(id);
+  const path = `/blogs/${id}`;
+  const url = buildSiteUrl(path);
+  const description = describeBlog(blog);
 
-  const blogSchema = blog && blog.releasedAt
+  const blogSchema = blog.releasedAt
     ? generateBlogPostingSchema({
       title: blog.title,
-      description: blog.content.substring(0, 155).replace(/[\r\n\t]+/g, " ").trim() + "...",
-      url: `https://chartersunion.com/blogs/${id}`,
+      description,
+      url,
       image: SCHEMA_IMAGE,
       datePublished: blog.releasedAt,
-      dateModified: blog.releasedAt,
+      dateModified: updatedAt || blog.releasedAt,
       author: blog.author,
     })
     : null;
 
   const consolidatedSchema = generateStandardPageSchemas({
-    path: `/blogs/${id}`,
-    name: blog ? `${blog.title} - Charters' Union Blog` : "Blog Article - Charters' Union Blog",
-    description: blog
-      ? blog.content.substring(0, 155).replace(/[\r\n\t]+/g, " ").trim() + "..."
-      : "Read the latest insights and updates from Charters' Union.",
+    path,
+    name: `${blog.title} - Charters' Union Blog`,
+    description,
     breadcrumbItems: [
-      { name: "Home", url: "https://chartersunion.com" },
-      { name: blog ? blog.title : "Blog Article", url: `https://chartersunion.com/blogs/${id}` },
+      { name: "Home", url: buildSiteUrl("/") },
+      { name: "Blogs", url: buildSiteUrl("/blogs") },
+      { name: blog.title, url },
     ],
     additionalSchemas: blogSchema ? [blogSchema] : [],
   });
@@ -106,10 +126,10 @@ export default async function BlogDetailPage({ params }: Props) {
       <script
         id={`blog-page-schema-${id}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
 
-      <BlogDetailPageClient id={id} initialBlog={blog} />
+      <BlogDetailPageClient initialBlog={blog} />
     </>
   );
 }
