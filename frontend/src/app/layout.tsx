@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
 import Script from "next/script";
-import { PreloadResources } from "./preload-resources";
 const CookieConsent = dynamic(
   () => import("@/components/shared/CookieConsent"),
   { ssr: true }
@@ -134,7 +133,6 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
     >
       <head>
-        <PreloadResources />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />

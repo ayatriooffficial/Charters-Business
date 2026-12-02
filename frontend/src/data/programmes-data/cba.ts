@@ -678,7 +678,7 @@ export const cba: Programme = {
       }
     },
     heroImage:
-      "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784641527/CBA_aritra-_sanjay-place-top-company_j4g2li.avif",
+      "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784641527/CBA_aritra-_sanjay-place-top-company_j4g2li.avif",
     floatingCards: {
       topRight: {
         name: "Sanskar Jaiswal",
@@ -1659,7 +1659,7 @@ export const cba: Programme = {
 
     // Renders as the industrial faculty partnership logo badge in ProgramHero
     industrialFacultyLogo: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539836/charters-faculty-member_tlvkib.avif",
-    hiredCompaniesBanner: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784891907/CBA_Hired_Company_p22ehx.avif",
+    hiredCompaniesBanner: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784891907/CBA_Hired_Company_p22ehx.avif",
     campusImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840456/Sujata_recived-certified-business-accountant-certification_vkgwh5.avif",
     academicPartnerLogo: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784554664/certified_business_accountant_curriculum_partner_fmvkcd.avif",
     disclaimerText: "Every CBA™ (Certified Business Accountant) completed students who fulfil the minimum requirements will be eligible to apply for a US-CMA exam, Visa, Residence permit, allowing them to search for employment at Top 4.",

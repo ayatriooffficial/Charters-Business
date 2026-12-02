@@ -6,10 +6,6 @@ const bundleAnalyzer = withBundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
-  // Generate unique build ID each build so old cached chunks are never reused
-  generateBuildId: async () => {
-    return `build-${Date.now()}`;
-  },
   // Disable TypeScript errors during build
   typescript: {
     ignoreBuildErrors: true,
@@ -28,7 +24,7 @@ const nextConfig: NextConfig = {
   images: {
     qualities: [50, 60, 75],
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 60, // 60 seconds — dev-friendly, revalidates fast
+    minimumCacheTTL: 2592000, // 30 days
     deviceSizes: [390, 640, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],
     remotePatterns: [

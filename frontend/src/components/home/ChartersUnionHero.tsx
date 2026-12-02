@@ -6,6 +6,7 @@ import { useFileDownload } from "@/hooks/useFileDownload";
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import { desktopHeroImage, desktopHeroMedia, mobileHeroImage } from "./hero-images";
 
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
@@ -14,8 +15,6 @@ const heroData = {
   title: "AI-Ready Accounting & Digital Marketing Courses with Paid Internship in kolkata",
   description:
     "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
-  desktopBackgroundImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1785502371/ChartersUnion-faculty-alreday-placed-students_l6oqu2.avif",
-  mobileBackgroundImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1785503187/chartersUnion-mantor-placed-students-m_n49fnw.avif",
   cta: {
     buttonText: "Placement Report",
     buttonAriaLabel: "2025 Placement Report",
@@ -62,13 +61,13 @@ function ChartersUnionHero() {
         <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] max-h-[85vh] overflow-hidden">
           <picture>
             <source
-              media="(min-width: 768px)"
-              srcSet={heroData.desktopBackgroundImage}
+              media={desktopHeroMedia}
+              srcSet={desktopHeroImage}
               width={1920}
               height={940}
             />
             <img
-              src={heroData.mobileBackgroundImage}
+              src={mobileHeroImage}
               sizes="100vw"
               width={750}
               height={1334}

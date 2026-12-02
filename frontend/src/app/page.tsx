@@ -19,6 +19,7 @@ import PlacementReport from "@/components/home/PlacementReport";
 import BelowFoldSections from "@/components/home/BelowFoldSections";
 import ScrollIntentPopup from "@/components/programmes/ScrollIntentPopup";
 import Script from "next/script";
+import { PreloadResources } from "./preload-resources";
 
 export const metadata: Metadata = {
   title: {
@@ -110,6 +111,7 @@ export default function Home() {
 
   return (
     <>
+      <PreloadResources />
       {/* SEO - JSON-LD Structured Data (combined into single script) */}
       <Script
         id="all-schemas"

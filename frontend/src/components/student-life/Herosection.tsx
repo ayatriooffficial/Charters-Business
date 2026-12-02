@@ -30,7 +30,7 @@ const HERO_CTA = {
     href: "#download-report",
 };
 const HERO_IMAGE = {
-    src: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784458521/student-life-at-chartersUnion_yglfog.avif",
+    src: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784458521/student-life-at-chartersUnion_yglfog.avif",
     alt: "Young Charters are at top company",
 };
 

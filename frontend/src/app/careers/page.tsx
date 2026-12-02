@@ -71,7 +71,7 @@ const HERO_CTA = {
   href: "#download-report",
 };
 const HERO_IMAGE = {
-  src: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/chartersUnion-students-placement_ssvghc.avif",
+  src: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784840455/chartersUnion-students-placement_ssvghc.avif",
   alt: "Fireside chat about career growth",
 };
 

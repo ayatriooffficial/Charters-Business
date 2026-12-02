@@ -811,7 +811,7 @@ export const tbm: Programme = {
         ]
       }
     },
-    heroImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784641527/PGPTM_rajnish-_debjani-place-top-company_ufmnfk.avif",
+    heroImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784641527/PGPTM_rajnish-_debjani-place-top-company_ufmnfk.avif",
     floatingCards: {
       topRight: {
         badge: "Weekend Classes",
@@ -1240,7 +1240,7 @@ export const tbm: Programme = {
     industrialFacultyLogo: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539836/charters-faculty-member_tlvkib.avif",
 
     // Renders as the list of placement partner logos in TrackRecord
-    hiredCompaniesBanner: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784891196/DGM_Hired_Company_me01cr.avif",
+    hiredCompaniesBanner: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784891196/DGM_Hired_Company_me01cr.avif",
     campusImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/Sanjana-recived-digital-growth-_-marketing-certification_z2hkzv.avif",
     academicPartnerLogo: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784554663/digital_growth_marketing_curriculum_partner_x7c7y3.avif",
     disclaimerText: "Every TBM™ (Technology & Business Management) completed student who fulfils the minimum requirements will be eligible to apply for global leadership credentials, C-suite mentoring pathways, and executive placement opportunities.",

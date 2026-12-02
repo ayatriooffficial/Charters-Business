@@ -32,9 +32,8 @@ export default function GoogleTagManager() {
 
   return (
     <>
-      <Script
+      <script
         id="gtm-consent-defaults"
-        strategy="beforeInteractive"
         dangerouslySetInnerHTML={{
           __html: `
 (function() {

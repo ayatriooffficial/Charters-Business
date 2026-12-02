@@ -404,7 +404,7 @@ function Navbar() {
                   sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 160px"
                   className="object-contain object-left"
                   quality={50}
-                  priority
+                  loading="eager"
                 />
               </div>
 
