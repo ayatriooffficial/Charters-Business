@@ -97,8 +97,8 @@ function VerticalBar({ item, index, maxValue, inView, duration = 600, textSize =
 
 
 interface TrackRecordProps {
-  data: TrackRecordData;
-  assets?: ProgrammeAssetConfig;
+  data: Omit<TrackRecordData, "companyLogos">;
+  assets?: Pick<ProgrammeAssetConfig, "chartTitles" | "hiredCompaniesBanner">;
 }
 
 interface ChartCardProps {

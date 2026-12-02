@@ -12,7 +12,7 @@ interface WeekAtTetrProps {
     title?: string;
     subtitle?: string;
   };
-  assets?: ProgrammeAssetConfig;
+  assets?: Pick<ProgrammeAssetConfig, "timetableImage">;
 }
 
 const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {

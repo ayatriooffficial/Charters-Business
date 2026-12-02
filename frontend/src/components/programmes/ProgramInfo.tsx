@@ -4,7 +4,7 @@ import React from 'react';
 import { ProgramInfoData } from '@/data/programmes';
 
 interface ProgramInfoProps {
-  data: ProgramInfoData;
+  data: { details: Pick<ProgramInfoData["details"][number], "label" | "value">[] };
 }
 
 const ProgramInfo: React.FC<ProgramInfoProps> = ({ data }) => {

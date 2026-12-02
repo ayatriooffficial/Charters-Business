@@ -1,13 +1,8 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import {
-    signInWithPhoneNumber,
-    ConfirmationResult,
-    RecaptchaVerifier,
-} from 'firebase/auth';
+import type { ConfirmationResult } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { auth, setupRecaptcha } from '@/lib/firebase';
 import { countryCodes } from '@/data/applyPageData';
 import { useAuth } from '@/context/AuthContext';
 import { COURSE_OPTIONS } from '@/data/courseOptions';
@@ -55,7 +50,6 @@ export default function PhoneOtpLogin({
     const [resendTimer, setResendTimer] = useState(0);
 
     const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
-    const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
 
     // Countdown timer for resend
     useEffect(() => {
@@ -65,37 +59,6 @@ export default function PhoneOtpLogin({
         }, 1000);
         return () => clearInterval(interval);
     }, [resendTimer]);
-
-    // Setup RecaptchaVerifier - Commented out per OTP bypass design
-    /*
-    useEffect(() => {
-        if (!recaptchaVerifierRef.current) {
-            console.log('[PhoneOtpLogin] Initializing RecaptchaVerifier...');
-            try {
-                recaptchaVerifierRef.current = setupRecaptcha();
-                console.log('[PhoneOtpLogin] RecaptchaVerifier instance created successfully.');
-            } catch (error) {
-                console.error('[PhoneOtpLogin] Failed to setup RecaptchaVerifier:', error);
-            }
-        }
-
-        // Proper cleanup handling if component unmounts
-        return () => {
-            if (recaptchaVerifierRef.current) {
-                console.log('[PhoneOtpLogin] Cleaning up RecaptchaVerifier on unmount...');
-                try {
-                    recaptchaVerifierRef.current.clear();
-                } catch (e) {
-                    console.error('Error clearing recaptcha', e);
-                }
-                recaptchaVerifierRef.current = null;
-                // Also remove the dynamically created container from body
-                const container = document.getElementById('firebase-recaptcha-root');
-                if (container) container.remove();
-            }
-        };
-    }, []);
-    */
 
     const handleSendOtp = async () => {
         console.log("[PhoneOtpLogin] handleSendOtp hit! Current user:", user ? user.email : "GUEST");
@@ -334,7 +297,6 @@ export default function PhoneOtpLogin({
 
     return (
         <div>
-            {/* reCAPTCHA container is managed dynamically on document.body by setupRecaptcha() */}
 
             {step === 'phone' ? (
                 /* ── Step 1: Phone Number Input ── */

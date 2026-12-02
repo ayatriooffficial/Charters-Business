@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/shared/LazyMount";
 import SectionWrapper from "@/components/shared/SectionWrapper";
-import { Programme } from "@/data/programmes-data/types";
+import type { Programme, ProgrammeAssetConfig } from "@/data/programmes-data/types";
 
 const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
   <div className={`${height} w-full animate-pulse bg-gray-50 rounded`} />
@@ -23,7 +23,27 @@ const CertificateOverview = dynamic(() => import("@/components/programmes/Certif
 
 import LayoutBanner from "@/components/shared/LayoutBanner";
 
-export default function ProgrammeBelowFoldSections({ programme }: { programme: Programme }) {
+type BelowFoldProgramme = Pick<
+  Programme,
+  "slug" | "curriculumSection" |
+  "weekAtUnion" | "faculty" | "learnApply" | "students" | "learningOutcomes" |
+  "faq" | "certificateOverviewData"
+> & {
+  assets?: Pick<
+    ProgrammeAssetConfig,
+    "chartTitles" | "hiredCompaniesBanner" | "campusImage" | "disclaimerText" |
+    "academicPartnerLogo" | "internshipPartnerLogo" | "timetableImage"
+  > & {
+    pricing?: Pick<ProgrammeAssetConfig["pricing"], "pricingCard" | "emiPlans">;
+  };
+  card: Pick<Programme["card"], "title">;
+  trackRecord: Omit<Programme["trackRecord"], "companyLogos">;
+  degreeProgram: Omit<Programme["degreeProgram"], "academicPartners" | "immersions">;
+  scholarships: Pick<Programme["scholarships"][number], "id" | "title">[];
+  scholarshipConfig?: { subtitle?: string };
+};
+
+export default function ProgrammeBelowFoldSections({ programme }: { programme: BelowFoldProgramme }) {
   return (
     <div className="md:border-x border-gray-200 max-w-[85rem] w-full md:w-[90%] mx-auto overflow-x-clip">
       <SectionWrapper hideCorners={"all"}>
@@ -36,7 +56,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: P
       </SectionWrapper>
 
       <SectionWrapper hideCorners={"all"}>
-        <CurriculumSection data={programme.curriculumSection} assets={programme.assets} slug={programme.slug} />
+        <CurriculumSection data={programme.curriculumSection} slug={programme.slug} />
       </SectionWrapper>
 
       <SectionWrapper hideCorners={"all"}>

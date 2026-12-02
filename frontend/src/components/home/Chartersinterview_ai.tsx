@@ -1,12 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useState, useRef, useEffect } from 'react';
-import {
-    signInWithPhoneNumber,
-    ConfirmationResult,
-    RecaptchaVerifier,
-} from 'firebase/auth';
-import { auth, setupRecaptcha } from '@/lib/firebase';
+import type { ConfirmationResult } from 'firebase/auth';
 import { useAuth } from '@/context/AuthContext';
 import { COURSE_OPTIONS } from '@/data/courseOptions';
 type AuthStep = 'phone' | 'password' | 'otp' | 'details' | 'done';
@@ -36,7 +31,6 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
     const [signupProgram, setSignupProgram] = useState('');
 
     const otpRefs = useRef<(HTMLInputElement | null)[]>([]);
-    const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
     const hasAttemptedQuickLogin = useRef(false);
     // If already logged in, mark as done immediately
     useEffect(() => {
@@ -73,39 +67,6 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
         const interval = setInterval(() => setResendTimer((p) => p - 1), 1000);
         return () => clearInterval(interval);
     }, [resendTimer]);
-
-    // Setup RecaptchaVerifier ONLY ONCE after component mounts.
-    // DO NOT call .render() here — Firebase calls it automatically inside signInWithPhoneNumber.
-    // The container is created dynamically on document.body by setupRecaptcha — outside React's tree.
-    // Setup RecaptchaVerifier - Commented out per OTP bypass design
-    /*
-    useEffect(() => {
-        if (!recaptchaVerifierRef.current) {
-            console.log('[ChartersInterviewAi] Initializing RecaptchaVerifier...');
-            try {
-                recaptchaVerifierRef.current = setupRecaptcha();
-                console.log('[ChartersInterviewAi] RecaptchaVerifier instance created successfully.');
-            } catch (err) {
-                console.error('[ChartersInterviewAi] Failed to setup RecaptchaVerifier:', err);
-            }
-        }
-        // Cleanup on unmount
-        return () => {
-            if (recaptchaVerifierRef.current) {
-                console.log('[ChartersInterviewAi] Cleaning up RecaptchaVerifier...');
-                try {
-                    recaptchaVerifierRef.current.clear();
-                } catch (e) {
-                    console.error('[ChartersInterviewAi] Error clearing RecaptchaVerifier:', e);
-                }
-                recaptchaVerifierRef.current = null;
-                // Also remove the dynamically created container from body
-                const container = document.getElementById('firebase-recaptcha-root');
-                if (container) container.remove();
-            }
-        };
-    }, []);
-    */
 
     const handleSendOtp = async () => {
         setError('');
@@ -285,7 +246,6 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
         <div
             className="w-full h-full bg-white flex flex-col"
         >
-            {/* reCAPTCHA container is managed dynamically on document.body by setupRecaptcha() */}
 
             <div className="w-full flex-1 flex flex-col sm:flex-row overflow-hidden min-h-0">
 

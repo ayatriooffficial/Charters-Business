@@ -15,12 +15,13 @@ const GlobalLoginModal = dynamic(
 
 
 interface PricingAndScholarshipSectionProps {
-    assets?: ProgrammeAssetConfig;
-    scholarships?: ScholarshipData[];
+    assets?: {
+        heroImage?: ProgrammeAssetConfig["heroImage"];
+        pricing?: Pick<ProgrammeAssetConfig["pricing"], "pricingCard" | "emiPlans">;
+    };
+    scholarships?: Pick<ScholarshipData, "id" | "title">[];
     scholarshipConfig?: {
         subtitle?: string;
-        title: { prefix: string; highlight: string; };
-        description: string;
     };
     imageSrc?: string;
     imageAlt?: string;

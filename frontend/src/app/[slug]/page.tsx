@@ -141,6 +141,50 @@ export default async function ProgrammePage({
     howToSchema,
   );
 
+  const { assets, scholarshipConfig } = programme;
+  const brochure = programme.layoutBanner?.brochure;
+  const belowFoldProgramme = {
+    slug: programme.slug,
+    card: { title: programme.card.title },
+    trackRecord: {
+      auditorText: programme.trackRecord.auditorText,
+      stats: programme.trackRecord.stats,
+      experienceData: programme.trackRecord.experienceData,
+      backgroundData: programme.trackRecord.backgroundData,
+      impactCards: programme.trackRecord.impactCards,
+    },
+    curriculumSection: programme.curriculumSection,
+    degreeProgram: {
+      badge: programme.degreeProgram.badge,
+      title: programme.degreeProgram.title,
+      auditorText: programme.degreeProgram.auditorText,
+      accordions: programme.degreeProgram.accordions,
+      campusImage: programme.degreeProgram.campusImage,
+    },
+    weekAtUnion: programme.weekAtUnion,
+    faculty: programme.faculty,
+    learnApply: programme.learnApply,
+    students: programme.students,
+    learningOutcomes: programme.learningOutcomes,
+    scholarships: programme.scholarships.slice(0, 4).map(({ id, title }) => ({ id, title })),
+    scholarshipConfig: scholarshipConfig && { subtitle: scholarshipConfig.subtitle },
+    faq: programme.faq,
+    certificateOverviewData: programme.certificateOverviewData,
+    assets: assets && {
+      chartTitles: assets.chartTitles,
+      hiredCompaniesBanner: assets.hiredCompaniesBanner,
+      campusImage: assets.campusImage,
+      disclaimerText: assets.disclaimerText,
+      academicPartnerLogo: assets.academicPartnerLogo,
+      internshipPartnerLogo: assets.internshipPartnerLogo,
+      timetableImage: assets.timetableImage,
+      pricing: assets.pricing && {
+        pricingCard: assets.pricing.pricingCard,
+        emiPlans: assets.pricing.emiPlans,
+      },
+    },
+  };
+
   return (
     <>
       {/* Consolidated Page Schema */}
@@ -150,11 +194,11 @@ export default async function ProgrammePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
       />
       {/* Hero Section */}
-      <ProgramHero data={programme.hero} assets={programme.assets} slug={programme.slug} brochure={programme.layoutBanner?.brochure} />
+      <ProgramHero data={programme.hero} assets={programme.assets} slug={programme.slug} brochure={brochure && { downloadUrl: brochure.downloadUrl, downloadFilename: brochure.downloadFilename }} />
 
       {/* Other Sections */}
-      <ProgramInfo data={programme.programInfo} />
-      <ProgrammeBelowFoldSections programme={programme} />
+      <ProgramInfo data={{ details: programme.programInfo.details.map(({ label, value }) => ({ label, value })) }} />
+      <ProgrammeBelowFoldSections programme={belowFoldProgramme} />
 
       {/* Exit-intent Scroll Popup */}
       <ScrollIntentPopup />

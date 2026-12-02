@@ -7,8 +7,8 @@ import HighlightText from "../shared/HighlightObserver";
 import { boldText } from "@/lib/boldText";
 
 interface AIDegreeComponentProps {
-  data: DegreeProgramData;
-  assets?: ProgrammeAssetConfig;
+  data: Omit<DegreeProgramData, "academicPartners" | "immersions">;
+  assets?: Pick<ProgrammeAssetConfig, "campusImage" | "disclaimerText" | "academicPartnerLogo" | "internshipPartnerLogo">;
 }
 
 const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => {
