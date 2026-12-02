@@ -414,48 +414,12 @@ export const scholarships: Scholarship[] = [
 export const counsellors: Counsellor[] = [
   {
     id: "1",
-    name: "Sarah Johnson",
-    role: "Senior Admissions Counsellor",
-    image: getCloudinaryUrl("counsellors/sarah", {
-      width: 400,
-      quality: "auto",
-      format: "auto",
-    }),
-    email: "sarah.johnson@chartersunion.com",
-    phone: "+1 (555) 123-4567",
-    availability: "Mon-Fri, 9:00 AM - 6:00 PM EST",
-    specialization: ["Undergraduate Programs", "Scholarships"],
-    languages: ["English", "Spanish"],
-  },
-  {
-    id: "2",
-    name: "Raj Patel",
+    name: "Admissions Team",
     role: "Admissions Counsellor",
-    image: getCloudinaryUrl("counsellors/raj", {
-      width: 400,
-      quality: "auto",
-      format: "auto",
-    }),
-    email: "raj.patel@chartersunion.com",
-    phone: "+91 98765 43210",
-    availability: "Mon-Sat, 10:00 AM - 7:00 PM IST",
-    specialization: ["MBA Programs", "International Students"],
-    languages: ["English", "Hindi", "Gujarati"],
-  },
-  {
-    id: "3",
-    name: "Emily Chen",
-    role: "International Admissions Counsellor",
-    image: getCloudinaryUrl("counsellors/emily", {
-      width: 400,
-      quality: "auto",
-      format: "auto",
-    }),
-    email: "emily.chen@chartersunion.com",
-    phone: "+86 138 0000 0000",
-    availability: "Mon-Fri, 8:00 AM - 5:00 PM CST",
-    specialization: ["Postgraduate Programs", "Asia-Pacific Region"],
-    languages: ["English", "Mandarin", "Cantonese"],
+    image: "",
+    email: "admission@chartersunion.com",
+    phone: "+91 9810204292",
+    availability: "Mon-Fri, 10:00 AM - 7:00 PM IST",
   },
 ];
 

@@ -113,6 +113,7 @@ export default function ContactForm() {
       course: enquiryRow.includes(courseField) ? value("course") : "",
       companyName: enquiryType === "Business" ? value("companyName") : "",
       message: value("message"),
+      website: value("website"),
     };
 
     submitPending.current = true;
@@ -218,6 +219,9 @@ export default function ContactForm() {
         ))}
 
         <div>
+          <div className="hidden" aria-hidden="true">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </div>
           <button
             type="submit"
             disabled={submitting}
