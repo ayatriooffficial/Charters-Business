@@ -177,6 +177,7 @@ export default async function ProgrammePage({
     scholarships: programme.scholarships.slice(0, 4).map(({ id, title }) => ({ id, title })),
     scholarshipConfig: scholarshipConfig && { subtitle: scholarshipConfig.subtitle },
     faq: programme.faq,
+    layoutBanner: programme.layoutBanner,
     certificateOverviewData: getCertificateSection(programme.certificateOverviewData),
     pricingCard: getPricingCard(assets?.pricing?.pricingCard),
     assets: assets && {

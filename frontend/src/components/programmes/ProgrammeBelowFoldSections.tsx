@@ -10,9 +10,9 @@ const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
   <div className={`${height} w-full animate-pulse bg-gray-50 rounded`} />
 );
 
-import TrackRecord from "@/components/programmes/TrackRecord";
-import CurriculumSection from "@/components/programmes/CurriculumSection";
-import AIDegreeProgram from "@/components/programmes/AIDegreeProgram";
+const TrackRecord = dynamic(() => import("@/components/programmes/TrackRecord"));
+const CurriculumSection = dynamic(() => import("@/components/programmes/CurriculumSection"));
+const AIDegreeProgram = dynamic(() => import("@/components/programmes/AIDegreeProgram"));
 const WeekAtTetr = dynamic(() => import("@/components/programmes/WeekAtUnion"), { ssr: false, loading: () => <SectionSkeleton /> });
 const FacultyModel = dynamic(() => import("@/components/home/FacultyModel"), { ssr: false, loading: () => <SectionSkeleton height="h-80" /> });
 const LearnApplyReflectRepeat = dynamic(() => import("@/components/programmes/LearnApplyReflectRepeat"), { ssr: false, loading: () => <SectionSkeleton /> });
@@ -22,12 +22,12 @@ const PricingAndScholarshipSection = dynamic(() => import("@/components/programm
 const FAQ = dynamic(() => import("@/components/programmes/FAQ"), { ssr: false, loading: () => <SectionSkeleton /> });
 const CertificateOverview = dynamic(() => import("@/components/programmes/CertificateOverview"), { ssr: false, loading: () => <SectionSkeleton /> });
 
-import LayoutBanner from "@/components/shared/LayoutBanner";
+const LayoutBanner = dynamic(() => import("@/components/shared/LayoutBanner"));
 
 type BelowFoldProgramme = Pick<
   Programme,
   "slug" | "curriculumSection" |
-  "weekAtUnion" | "learnApply" | "faq"
+  "weekAtUnion" | "learnApply" | "faq" | "layoutBanner"
 > & {
   assets?: Pick<
     ProgrammeAssetConfig,
@@ -57,7 +57,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
 
       {/* Banner 1: Placement Report */}
       <SectionWrapper hideCorners={"all"}>
-        <LayoutBanner type="placement" />
+        <LayoutBanner type="placement" bannerConfig={programme.layoutBanner} />
       </SectionWrapper>
 
       <SectionWrapper hideCorners={"all"}>
@@ -101,7 +101,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       {/* Banner 2: Brochure */}
       <LazyMount fallback={<SectionSkeleton height="h-32" />}>
         <SectionWrapper hideCorners={"all"}>
-          <LayoutBanner type="brochure" />
+          <LayoutBanner type="brochure" bannerConfig={programme.layoutBanner} />
         </SectionWrapper>
       </LazyMount>
 
@@ -119,7 +119,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       {/* Banner 3: Advisor */}
       <LazyMount fallback={<SectionSkeleton height="h-32" />}>
         <SectionWrapper hideCorners={"all"}>
-          <LayoutBanner type="advisor" />
+          <LayoutBanner type="advisor" bannerConfig={programme.layoutBanner} />
         </SectionWrapper>
       </LazyMount>
 

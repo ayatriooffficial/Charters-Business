@@ -10,7 +10,7 @@ import Image from "next/image";
 import BannerBlock from "./BannerBlock";
 import { useAuth } from "@/context/AuthContext";
 import dynamic from "next/dynamic";
-import { getProgrammeBySlug, ProgramKey } from "@/data/programmes-data";
+import type { LayoutBannerConfig } from "@/data/programmes-data/types";
 
 const GlobalLoginModal = dynamic(
   () => import("@/components/shared/GlobalLoginModal"),
@@ -19,9 +19,10 @@ const GlobalLoginModal = dynamic(
 
 interface LayoutBannerProps {
   type: "placement" | "brochure" | "advisor";
+  bannerConfig?: LayoutBannerConfig;
 }
 
-export default function LayoutBanner({ type }: LayoutBannerProps) {
+export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) {
   const pathname = usePathname();
   const { user } = useAuth();
 
@@ -48,14 +49,6 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
       }
     }
   }, [user]);
-
-  let programKey: ProgramKey | null = null;
-  if (isCba) programKey = "certified-business-accountant";
-  else if (isDgm) programKey = "digital-growth-and-marketing";
-  else if (isTbm) programKey = "technology-and-business-management";
-
-  const programmeData = programKey ? getProgrammeBySlug(programKey) : null;
-  const bannerConfig = programmeData?.layoutBanner;
 
   // Label shown on the paper layer of the book animation on hover
   const imageHoverLabel =

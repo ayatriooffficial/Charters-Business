@@ -9,7 +9,6 @@ import React, {
   useCallback,
 } from "react";
 import { useRouter } from "next/navigation";
-import { flushTrackingToBackend } from "@/lib/Tracking";
 import { getAuthToken, removeAuthToken, setAuthToken } from "@/lib/utils/cookies";
 
 interface User {
@@ -379,6 +378,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
 
       try {
+        const { flushTrackingToBackend } = await import("@/lib/Tracking");
         await flushTrackingToBackend("/api/backend", tokenFromApi);
       } catch (e) {
         console.warn("Tracking flush failed:", e);

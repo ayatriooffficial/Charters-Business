@@ -13,11 +13,6 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
-    optimizePackageImports: [
-      "firebase",
-      "cloudinary",
-      "next-cloudinary",
-    ],
     optimizeCss: true,
     // PPR (Partial Prerendering) keeps above-fold static, streamed below-fold
   },

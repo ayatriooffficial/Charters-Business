@@ -62,7 +62,7 @@ const HomeBottomCardsCarousel = dynamic(
 );
 
 import SectionWrapper from "@/components/shared/SectionWrapper";
-import LayoutBanner from "@/components/shared/LayoutBanner";
+const LayoutBanner = dynamic(() => import("@/components/shared/LayoutBanner"));
 
 export default function BelowFoldSections() {
   return (
