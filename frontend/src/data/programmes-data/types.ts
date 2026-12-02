@@ -3,8 +3,8 @@
 
 export type ProgramKey =
   | "certified-business-accountant"
-  | "digital-growth-&-marketing"
-  | "technology-&-business-management"
+  | "digital-growth-and-marketing"
+  | "technology-and-business-management"
 
 // BASE INTERFACES
 

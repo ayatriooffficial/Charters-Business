@@ -10,8 +10,8 @@ const Footer = () => {
       title: "Academics",
       links: [
         { label: "CBA™ (Certified Business Accountant)", href: "/certified-business-accountant" },
-        { label: "DGM™ (Digital Growth & Marketing)", href: "/digital-growth-%26-marketing" },
-        { label: "TBM™ (Technology & Business Management)", href: "/technology-%26-business-management" },
+        { label: "DGM™ (Digital Growth & Marketing)", href: "/digital-growth-and-marketing" },
+        { label: "TBM™ (Technology & Business Management)", href: "/technology-and-business-management" },
       ],
     },
     {

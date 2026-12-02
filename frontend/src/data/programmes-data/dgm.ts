@@ -350,7 +350,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
 // DGM — Digital Growth & Marketing course data
 export const dgm: Programme = {
   id: "2",
-  slug: "digital-growth-&-marketing",
+  slug: "digital-growth-and-marketing",
   // Dropdown Data
   dropdown: {
     title: "DGM™ (Digital Growth & Marketing)",
@@ -1356,7 +1356,7 @@ export const dgm: Programme = {
             id: "entrance-exams",
             question: "How do I submit an application for the DGM™ course?",
             answer:
-              "1. Visit the official page at https://chartersunion.com/digital-growth-&-marketing, 2. Fill out the application form with your academic details, 3. Schedule your 1:1 Career Assessment Test, 4. Attend the counseling call to finalize your cohort seat and financial aid",
+              "1. Visit the official page at https://chartersunion.com/digital-growth-and-marketing, 2. Fill out the application form with your academic details, 3. Schedule your 1:1 Career Assessment Test, 4. Attend the counseling call to finalize your cohort seat and financial aid",
           },
           {
             id: "application-deadline",
@@ -1399,7 +1399,7 @@ export const dgm: Programme = {
 
   // =========================================================================
   // DIGITAL GROWTH & MARKETING (DGM) LAYOUT ASSETS CONFIGURATION
-  // Renders on: /digital-growth-&-marketing
+  // Renders on: /digital-growth-and-marketing
   // =========================================================================
   assets: {
     // Renders as the main student hero cover image in ProgramHero

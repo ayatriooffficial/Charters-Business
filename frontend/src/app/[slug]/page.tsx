@@ -65,7 +65,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: programme.slug === "technology-&-business-management" ? title : { absolute: title },
+    title: programme.slug === "technology-and-business-management" ? title : { absolute: title },
     description,
     keywords: seo?.keywords || [],
     alternates: {

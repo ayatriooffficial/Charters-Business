@@ -727,7 +727,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
 
 export const tbm: Programme = {
   id: "3",
-  slug: "technology-&-business-management",
+  slug: "technology-and-business-management",
   // Dropdown Data
   dropdown: {
     title: "TBM™(Technology & Business Management)",
@@ -1227,7 +1227,7 @@ export const tbm: Programme = {
 
   // =========================================================================
   // TECHNOLOGY & BUSINESS MANAGEMENT (TBM) LAYOUT ASSETS CONFIGURATION
-  // Renders on: /technology-&-business-management
+  // Renders on: /technology-and-business-management
   // =========================================================================
   assets: {
     // Renders as the main student hero cover image in ProgramHero

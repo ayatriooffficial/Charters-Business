@@ -172,6 +172,26 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      {
+        source: "/digital-growth-&-marketing",
+        destination: "/digital-growth-and-marketing",
+        statusCode: 301,
+      },
+      {
+        source: "/digital-growth-%26-marketing",
+        destination: "/digital-growth-and-marketing",
+        statusCode: 301,
+      },
+      {
+        source: "/technology-&-business-management",
+        destination: "/technology-and-business-management",
+        statusCode: 301,
+      },
+      {
+        source: "/technology-%26-business-management",
+        destination: "/technology-and-business-management",
+        statusCode: 301,
+      },
       ...Array.from(legacyBlogSlugs, ([id, slug]) => ({
         source: `/blogs/${id}`,
         destination: `/blogs/${slug}`,

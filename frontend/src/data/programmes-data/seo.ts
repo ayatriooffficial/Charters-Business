@@ -26,7 +26,7 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
       "Charters' Union CBA",
     ],
   },
-  "digital-growth-&-marketing": {
+  "digital-growth-and-marketing": {
     title: "Digital Marketing Course Kolkata + Paid Internship - Charters’ Union",
     description:
       "7-month Digital Growth & Marketing (DGM™) program in Kolkata: SEO, Google and Meta Ads, GA4, AI tools and a 4-month paid internship. Book a free demo class.",
@@ -40,7 +40,7 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
       "Charters' Union DGM",
     ],
   },
-  "technology-&-business-management": {
+  "technology-and-business-management": {
     title: "PGP in Technology & Business Management in Kolkata",
     description:
       "Study technology and business management in Kolkata through AI-integrated coursework, Harvard-style case studies and a six-month paid global internship.",
