@@ -167,7 +167,6 @@ const OneSpaceForEveryTeam = () => {
                       width={360}
                       height={360}
                       className="object-cover w-full h-full"
-                      priority
                     />
                   </div>
                 </div>

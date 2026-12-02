@@ -97,7 +97,6 @@ export function TinyAvatars({
                 fill
                 sizes="80px"
                 className={`object-cover ${rounded}`}
-                priority={i < 4}
               />
             </div>
           ))}

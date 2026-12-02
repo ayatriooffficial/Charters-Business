@@ -72,9 +72,9 @@ const ScholarshipsSection: React.FC<ScholarshipsSectionProps> = ({
                 </h3>
                 <div className="flex-shrink-0">
                   {expandedItem === scholarship.id ? (
-                    <img src="/Charters-icon/dot-icon.svg" alt="collapse" width={20} height={20} className="w-5 h-5" />
+                    <img loading="lazy" decoding="async" src="/Charters-icon/dot-icon.svg" alt="collapse" width={20} height={20} className="w-5 h-5" />
                   ) : (
-                    <img src="/Charters-icon/joint-icon.svg" alt="expand" width={20} height={20} className="w-5 h-5" />
+                    <img loading="lazy" decoding="async" src="/Charters-icon/joint-icon.svg" alt="expand" width={20} height={20} className="w-5 h-5" />
                   )}
                 </div>
               </button>

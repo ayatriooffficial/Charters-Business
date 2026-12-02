@@ -81,7 +81,6 @@ function EditorialCard({ card }: EditorialCardProps) {
           alt={`${card.title} visual`}
           fill
           className="w-full h-full object-cover object-left-bottom"
-          priority
           quality={50}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
@@ -147,7 +146,6 @@ function EditorialCard({ card }: EditorialCardProps) {
             src={card.mediaSrc!}
             alt={`${card.title} visual`}
             fill
-            priority
             quality={45}
             sizes="(min-width: 1024px) 493px, 100vw"
             className="object-center scale-[0.99] h-auto object-contain w-full relative!"
@@ -177,7 +175,6 @@ function HealthGridCard({ card }: HealthGridCardProps) {
           alt={`${card.title} visual`}
           fill
           className="w-full h-full object-contain"
-          priority
           quality={40}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
@@ -243,7 +240,6 @@ function HealthGridCard({ card }: HealthGridCardProps) {
             src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539837/CBA-Stududent-achivement_vlf1cp.avif"
             alt="CBA Stududent Achivement"
             fill
-            priority
             quality={60}
             sizes={CARD_DESKTOP_IMAGE_SIZES}
             className="object-fill object-center"
@@ -280,7 +276,6 @@ function FlagshipCard({ card }: FlagshipCardProps) {
           alt={`${card.title} visual`}
           fill
           className="w-full h-full object-contain"
-          priority
           quality={40}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
@@ -354,7 +349,6 @@ function FlagshipCard({ card }: FlagshipCardProps) {
             src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539837/chartersunion-careerpathx_n8ntnl.avif"
             alt="Learner portrait"
             fill
-            priority
             quality={60}
             sizes={CARD_DESKTOP_IMAGE_SIZES}
             className="object-fill object-center"

@@ -181,6 +181,7 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
                 >
                   <span>{currentBanner.buttonText}</span>
                   <img
+                    loading="lazy" decoding="async"
                     src="/Charters-icon/download.svg"
                     width={16}
                     height={16}
@@ -202,6 +203,7 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
                 >
                   <span>{currentBanner.buttonText}</span>
                   <img
+                    loading="lazy" decoding="async"
                     src="/Charters-icon/download.svg"
                     width={16}
                     height={16}

@@ -299,7 +299,7 @@ function TrustedCompanies() {
         >
           View all <strong>1253</strong> companies
           <span className="inline-block">
-            <img src="/Charters-icon/top_arrow-black.svg"
+            <img loading="lazy" decoding="async" src="/Charters-icon/top_arrow-black.svg"
               alt="Format icon"
               width={15}
               height={15}

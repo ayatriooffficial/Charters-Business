@@ -45,6 +45,8 @@ const BannerBlock: React.FC<BannerBlockProps> = ({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={imageSrc}
+                    loading="lazy"
+                    decoding="async"
                     width={56}
                     height={80}
                     alt={imageAlt}

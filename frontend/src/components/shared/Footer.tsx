@@ -50,6 +50,8 @@ const Footer = () => {
             <div className="flex items-center gap-2 mb-2 lg:mb-4">
               <Image
                 src="/Chaters_Union.avif"
+                loading="lazy"
+                decoding="async"
                 alt="Chaters' Union - Business Education Excellence"
                 width={150}
                 height={80}

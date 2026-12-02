@@ -294,7 +294,7 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
                                         <div className="flex">
                                             <div className="bg-white border border-gray-300 px-3 sm:px-4 py-2 sm:py-2 flex items-center gap-1.5 text-sm sm:text-base text-gray-600 shrink-0 border-r-0">
                                                 <span>+91</span>
-                                                <img src="/Charters-icon/uparrow.svg" alt="arrow" width={14} height={14} className="opacity-55" />
+                                                <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="arrow" width={14} height={14} className="opacity-55" />
                                             </div>
                                             <input
                                                 className="bg-white flex-1 border border-gray-300 px-4 py-2.5 sm:py-3 text-sm sm:text-base text-[#5f6368] placeholder-gray-400 focus:outline-none focus:border-[#6D6DCE] transition-colors"

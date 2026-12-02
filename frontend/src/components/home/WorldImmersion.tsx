@@ -373,6 +373,7 @@ function WorldImmersion() {
                           {item.data.description.split("|").map((point: string, i: number) => (
                             <div key={i} className="flex items-start gap-2">
                               <img
+                                loading="lazy" decoding="async"
                                 src="/dot-icon.svg"
                                 width={16}
                                 height={16}

@@ -320,7 +320,7 @@ export default function OurProgrammesSection() {
                         <span className="truncate">
                           Explore {programme.card.title}
                         </span>
-                        <img src="/Charters-icon/top_arrow-black.svg"
+                        <img loading="lazy" decoding="async" src="/Charters-icon/top_arrow-black.svg"
                           alt="Format icon"
                           width={15}
                           height={15}

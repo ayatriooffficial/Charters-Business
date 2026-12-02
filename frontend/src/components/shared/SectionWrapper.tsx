@@ -103,6 +103,8 @@ export default function SectionWrapper({
                 <img
                     key={key}
                     src={src ?? "/joint-icon.svg"}
+                    loading="lazy"
+                    decoding="async"
                     width={ICON_SIZE}
                     height={ICON_SIZE}
                     alt="icon"

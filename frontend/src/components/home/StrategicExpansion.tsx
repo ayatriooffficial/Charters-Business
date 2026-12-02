@@ -591,7 +591,7 @@ const StrategicExpansion: React.FC = () => {
                                         aria-label={`${card.title} program`}
                                     >
                                         <div className="flex items-center gap-3">
-                                            <img src="/dot-icon.svg"
+                                            <img loading="lazy" decoding="async" src="/dot-icon.svg"
                                                 alt="icon"
                                                 width={20}
                                                 height={20}

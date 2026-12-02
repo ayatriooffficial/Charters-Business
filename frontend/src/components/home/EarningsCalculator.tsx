@@ -184,7 +184,7 @@ export default function EarningsCalculator() {
                   </option>
                 ))}
               </select>
-              <img src="/Charters-icon/Dropdown.svg" alt="icon" width={18} height={18} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+              <img loading="lazy" decoding="async" src="/Charters-icon/Dropdown.svg" alt="icon" width={18} height={18} className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
             </div>
           </div>
 

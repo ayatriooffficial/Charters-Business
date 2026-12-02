@@ -152,7 +152,6 @@ const ContentCard = memo<{
               width={640}
               height={160}
               className="w-full h-full object-cover object-top"
-              priority={index <= 2}
             />
           </div>
 
@@ -171,7 +170,6 @@ const ContentCard = memo<{
               width={300}
               height={400}
               className="w-full h-full object-cover"
-              priority={index <= 2}
             />
           </div>
           {/* Right Section - Content */}

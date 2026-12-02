@@ -57,6 +57,7 @@ const PlacementReportDashboard = () => {
               .map((item: string, index: number) => (
                 <div key={index} className="flex items-center gap-2 flex-shrink-0">
                   <img
+                    loading="lazy" decoding="async"
                     src="/dot-icon.svg"
                     width={16}
                     height={16}

@@ -172,7 +172,7 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
                 aria-label="Download the complete placement report"
               >
                 Placement Report
-                <img src="/Charters-icon/download.svg" alt="icon" width={12} height={12} className="w-5 h-5" />
+                <img loading="lazy" decoding="async" src="/Charters-icon/download.svg" alt="icon" width={12} height={12} className="w-5 h-5" />
               </button>
             }
           />
