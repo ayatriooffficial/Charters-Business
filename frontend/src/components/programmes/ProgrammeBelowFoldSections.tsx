@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/shared/LazyMount";
 import SectionWrapper from "@/components/shared/SectionWrapper";
@@ -26,16 +27,20 @@ import LayoutBanner from "@/components/shared/LayoutBanner";
 type BelowFoldProgramme = Pick<
   Programme,
   "slug" | "curriculumSection" |
-  "weekAtUnion" | "faculty" | "learnApply" | "students" | "learningOutcomes" |
-  "faq" | "certificateOverviewData"
+  "weekAtUnion" | "learnApply" | "faq"
 > & {
   assets?: Pick<
     ProgrammeAssetConfig,
     "chartTitles" | "hiredCompaniesBanner" | "campusImage" | "disclaimerText" |
     "academicPartnerLogo" | "internshipPartnerLogo" | "timetableImage"
-  > & {
-    pricing?: Pick<ProgrammeAssetConfig["pricing"], "pricingCard" | "emiPlans">;
+  >;
+  faculty?: ComponentProps<typeof FacultyModel>["data"];
+  students?: ComponentProps<typeof StudentModel>["data"];
+  learningOutcomes?: Omit<NonNullable<Programme["learningOutcomes"]>, "items"> & {
+    items: Omit<NonNullable<Programme["learningOutcomes"]>["items"][number], "images">[];
   };
+  certificateOverviewData?: ComponentProps<typeof CertificateOverview>["data"];
+  pricingCard?: ComponentProps<typeof PricingAndScholarshipSection>["pricingCard"];
   card: Pick<Programme["card"], "title">;
   trackRecord: Omit<Programme["trackRecord"], "companyLogos">;
   degreeProgram: Omit<Programme["degreeProgram"], "academicPartners" | "immersions">;
@@ -103,10 +108,9 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       <LazyMount fallback={<SectionSkeleton />}>
         <SectionWrapper hideCorners={"all"}>
           <PricingAndScholarshipSection
-            assets={programme.assets}
+            pricingCard={programme.pricingCard}
             scholarships={programme.scholarships}
             scholarshipConfig={programme.scholarshipConfig}
-            imageSrc="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif"
             imageAlt={`${programme.card.title} - Classroom`}
           />
         </SectionWrapper>

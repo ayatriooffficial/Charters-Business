@@ -10,14 +10,14 @@ const randomLogos = [
   "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/google.svg",
   "https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/amazon.svg",
 ];
-import { Faculty, FacultyCategory } from "@/data/faculty";
+import type { Faculty, FacultyCategory } from "@/data/faculty";
 
 interface FacultyModelProps {
   data?: {
     eyebrow?: string;
     title?: { prefix: string; highlight: string; suffix?: string };
     subtitle?: string;
-    faculty?: Faculty[];
+    faculty?: Pick<Faculty, "category" | "name" | "imageSrc">[];
     categories?: FacultyCategory[];
   };
 }

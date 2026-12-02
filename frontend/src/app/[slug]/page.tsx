@@ -5,6 +5,14 @@ import type { Viewport } from "next";
 import ProgramHero from "@/components/programmes/ProgramHero";
 import ProgramInfo from "@/components/programmes/ProgramInfo";
 import ProgrammeBelowFoldSections from "@/components/programmes/ProgrammeBelowFoldSections";
+import {
+  getCertificateSection,
+  getFacultySection,
+  getLearnApplySection,
+  getLearningOutcomesSection,
+  getPricingCard,
+  getStudentSection,
+} from "./programme-section-data";
 import ScrollIntentPopup from "@/components/programmes/ScrollIntentPopup";
 
 import {
@@ -162,14 +170,15 @@ export default async function ProgrammePage({
       campusImage: programme.degreeProgram.campusImage,
     },
     weekAtUnion: programme.weekAtUnion,
-    faculty: programme.faculty,
-    learnApply: programme.learnApply,
-    students: programme.students,
-    learningOutcomes: programme.learningOutcomes,
+    faculty: getFacultySection(programme.faculty),
+    learnApply: getLearnApplySection(programme.learnApply),
+    students: getStudentSection(programme.students),
+    learningOutcomes: getLearningOutcomesSection(programme.learningOutcomes),
     scholarships: programme.scholarships.slice(0, 4).map(({ id, title }) => ({ id, title })),
     scholarshipConfig: scholarshipConfig && { subtitle: scholarshipConfig.subtitle },
     faq: programme.faq,
-    certificateOverviewData: programme.certificateOverviewData,
+    certificateOverviewData: getCertificateSection(programme.certificateOverviewData),
+    pricingCard: getPricingCard(assets?.pricing?.pricingCard),
     assets: assets && {
       chartTitles: assets.chartTitles,
       hiredCompaniesBanner: assets.hiredCompaniesBanner,
@@ -178,10 +187,6 @@ export default async function ProgrammePage({
       academicPartnerLogo: assets.academicPartnerLogo,
       internshipPartnerLogo: assets.internshipPartnerLogo,
       timetableImage: assets.timetableImage,
-      pricing: assets.pricing && {
-        pricingCard: assets.pricing.pricingCard,
-        emiPlans: assets.pricing.emiPlans,
-      },
     },
   };
 
@@ -197,7 +202,7 @@ export default async function ProgrammePage({
       <ProgramHero data={programme.hero} assets={programme.assets} slug={programme.slug} brochure={brochure && { downloadUrl: brochure.downloadUrl, downloadFilename: brochure.downloadFilename }} />
 
       {/* Other Sections */}
-      <ProgramInfo data={{ details: programme.programInfo.details.map(({ label, value }) => ({ label, value })) }} />
+      <ProgramInfo data={programme.programInfo} />
       <ProgrammeBelowFoldSections programme={belowFoldProgramme} />
 
       {/* Exit-intent Scroll Popup */}
