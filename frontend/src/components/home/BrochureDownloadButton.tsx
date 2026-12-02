@@ -47,11 +47,13 @@ export default function BrochureDownloadButton({ programme }: BrochureDownloadBu
       </button>
 
       {downloadError}
-      <GlobalLoginModal
-        isOpen={showLoginModal}
-        stayOnPage
-        onClose={() => setShowLoginModal(false)}
-      />
+      {showLoginModal && (
+        <GlobalLoginModal
+          isOpen={showLoginModal}
+          stayOnPage
+          onClose={() => setShowLoginModal(false)}
+        />
+      )}
     </>
   );
 }

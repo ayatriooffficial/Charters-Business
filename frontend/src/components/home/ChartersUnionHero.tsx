@@ -6,7 +6,7 @@ import { useFileDownload } from "@/hooks/useFileDownload";
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { desktopHeroImage, desktopHeroMedia, mobileHeroImage } from "./hero-images";
+import { desktopHeroImage, desktopHeroMedia, mobileHeroImage, mobileHeroSrcSet } from "./hero-images";
 
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
@@ -68,6 +68,7 @@ function ChartersUnionHero() {
             />
             <img
               src={mobileHeroImage}
+              srcSet={mobileHeroSrcSet}
               sizes="100vw"
               width={750}
               height={1334}
@@ -129,13 +130,15 @@ function ChartersUnionHero() {
           </div>
         </div>
 
-        <GlobalLoginModal
-          isOpen={isLoginModalOpen}
-          onClose={() => {
-            setIsLoginModalOpen(false);
-            document.body.style.overflow = 'auto';
-          }}
-        />
+        {isLoginModalOpen && (
+          <GlobalLoginModal
+            isOpen={isLoginModalOpen}
+            onClose={() => {
+              setIsLoginModalOpen(false);
+              document.body.style.overflow = 'auto';
+            }}
+          />
+        )}
       </section>
     </>
   );

@@ -69,11 +69,13 @@ const ProgramHeroActions = ({ actions, brochure, slug }: ProgramHeroActionsProps
       </div>
 
       {downloadError}
-      <GlobalLoginModal
-        isOpen={showInterviewAI || showBrochureLogin}
-        stayOnPage={showBrochureLogin}
-        onClose={handleClose}
-      />
+      {(showInterviewAI || showBrochureLogin) && (
+        <GlobalLoginModal
+          isOpen={showInterviewAI || showBrochureLogin}
+          stayOnPage={showBrochureLogin}
+          onClose={handleClose}
+        />
+      )}
     </>
   );
 };

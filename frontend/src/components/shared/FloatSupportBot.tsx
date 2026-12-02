@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import ReactMarkdown from "react-markdown";
+
+const ChatMarkdown = lazy(() => import("./ChatMarkdown"));
 
 interface ChatMessage {
   id: number;
@@ -211,64 +212,9 @@ export default function FloatSupportBot() {
                     : "bg-[#F6F4F2] text-gray-800"
                     }`}
                 >
-                  <ReactMarkdown
-                    components={{
-                      h1: ({ children }) => (
-                        <h1 className="text-base font-semibold text-gray-900">
-                          {children}
-                        </h1>
-                      ),
-                      h2: ({ children }) => (
-                        <h2 className="text-sm font-semibold text-gray-800">
-                          {children}
-                        </h2>
-                      ),
-                      strong: ({ children }) => (
-                        <span className="font-semibold text-blue-600">
-                          {children}
-                        </span>
-                      ),
-                      ul: ({ children }) => (
-                        <ul className="mt-2 space-y-2">{children}</ul>
-                      ),
-                      li: ({ children }) => (
-                        <li className="relative pl-5">
-                          <span className="absolute left-0 top-[8px] h-1.5 w-1.5 rounded-full bg-current" />
-                          {children}
-                        </li>
-                      ),
-                      a: ({ href, children }) => {
-                        const isWhatsapp = href?.includes("wa.me");
-                        const isApply = href?.includes("apply");
-
-                        return (
-                          <a
-                            href={href}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`block w-full rounded-lg px-4 py-2.5 text-center text-sm font-medium shadow-sm transition ${isWhatsapp
-                              ? "bg-green-500 text-white hover:bg-green-600"
-                              : isApply
-                                ? "bg-[#202124] text-white hover:bg-gray-800"
-                                : "text-blue-600 underline"
-                              }`}
-                          >
-                            {children}
-                          </a>
-                        );
-                      },
-                      p: ({ children }) => (
-                        <p
-                          className={`mb-2 last:mb-0 ${msg.sender === "user" ? "text-white" : "text-black"
-                            }`}
-                        >
-                          {children}
-                        </p>
-                      ),
-                    }}
-                  >
-                    {msg.text}
-                  </ReactMarkdown>
+                  <Suspense fallback={<>{msg.text}</>}>
+                    <ChatMarkdown text={msg.text} sender={msg.sender} />
+                  </Suspense>
 
                   {index === 0 && showSuggestions && msg.sender === "bot" && (
                     <div className="mt-4 space-y-2">

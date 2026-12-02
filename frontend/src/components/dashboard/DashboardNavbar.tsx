@@ -438,10 +438,12 @@ export default function DashboardNavbar({
         </div>
       </nav>
 
-      <GlobalLoginModal 
-        isOpen={showLoginPopup} 
-        onClose={() => setShowLoginPopup(false)} 
-      />
+      {showLoginPopup && (
+        <GlobalLoginModal
+          isOpen={showLoginPopup}
+          onClose={() => setShowLoginPopup(false)}
+        />
+      )}
     </>
   );
 }

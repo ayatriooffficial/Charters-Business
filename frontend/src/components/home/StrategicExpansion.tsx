@@ -837,10 +837,12 @@ const StrategicExpansion: React.FC = () => {
                                 </div>
                             </div>
 
-                            <GlobalLoginModal
-                                isOpen={showInterviewAI}
-                                onClose={() => setShowInterviewAI(false)}
-                            />
+                            {showInterviewAI && (
+                              <GlobalLoginModal
+                                  isOpen={showInterviewAI}
+                                  onClose={() => setShowInterviewAI(false)}
+                              />
+                            )}
                         </div>
                     </div>
                 </>

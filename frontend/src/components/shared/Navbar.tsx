@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef, useCallback, memo } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
-import { getCountdownData, type CountdownData } from "@/lib/utils/timer";
+import NavbarCountdown from "./NavbarCountdown";
 import UserDropdown from "@/components/dashboard/UserDropdown";
 const AcademicsDropdown = dynamic(() => import("./AcademicsDropdown"), { ssr: false });
 import { createPortal } from "react-dom";
@@ -24,7 +24,6 @@ function Navbar() {
   const [showInterviewAI, setShowInterviewAI] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const pathname = usePathname();
-  const [countdown, setCountdown] = useState<CountdownData | null>(null);
 
 
 
@@ -94,28 +93,6 @@ function Navbar() {
   useEffect(() => {
     setIsMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (!isMounted) return;
-
-    const getActiveSlug = (path: string) => {
-      const decoded = decodeURIComponent(path);
-      if (decoded.includes("certified-business-accountant")) return "certified-business-accountant";
-      if (decoded.includes("digital-growth-and-marketing")) return "digital-growth-and-marketing";
-      if (decoded.includes("technology-and-business-management")) return "technology-and-business-management";
-      return "certified-business-accountant"; // default
-    };
-
-    const activeSlug = getActiveSlug(pathname);
-
-    const updateNavbarTimer = () => {
-      setCountdown(getCountdownData(activeSlug));
-    };
-
-    updateNavbarTimer();
-    const interval = setInterval(updateNavbarTimer, 1000);
-    return () => clearInterval(interval);
-  }, [pathname, isMounted]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -282,37 +259,7 @@ function Navbar() {
                 }}
                 className="absolute left-1/2 -translate-x-1/2 flex text-[13px] text-[#0F1419] font-semibold items-center whitespace-nowrap cursor-pointer"
               >
-                {countdown ? (
-                  <div className="flex items-center gap-1">
-                    <span>Final Deadline:</span>
-                    <span>{countdown.dateStr}</span>
-                    <span className="font-medium text-black ml-1">Ends In:</span>
-                    <div className="flex items-center gap-0.5 font-bold">
-                      <span className="text-[#ff3b30] font-bold text-[14px]">{countdown.days}</span>
-                      <span className="text-black text-[13px] font-bold mr-0.5">D</span>
-                      <span className="text-black font-light text-[11px]">:</span>
-                      <span className="text-[#ff3b30] font-bold text-[14px]">{countdown.hours}</span>
-                      <span className="text-black text-[13px] font-medium mr-0.5">H</span>
-                      <span className="text-black font-light text-[11px]">:</span>
-                      <span className="text-[#ff3b30] font-bold text-[14px]">{countdown.minutes}</span>
-                      <span className="text-black text-[13px] font-medium mr-0.5">M</span>
-                      <span className="text-black font-light text-[11px]">:</span>
-                      <span className="text-[#ff3b30] font-bold text-[14px]">{countdown.seconds}</span>
-                      <span className="text-black text-[13px] font-medium">S</span>
-                    </div>
-                    <span className="mx-1.5 text-black text-[13px] font-medium">|</span>
-                    <span>Talk to Us:</span>
-                    <a
-                      href="tel:+918910204292"
-                      className="font-bold text-[14px] text-[#222222] hover:text-black transition-colors"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      +91 8910204292
-                    </a>
-                  </div>
-                ) : (
-                  <p className="m-0">Loading Deadline...</p>
-                )}
+                <NavbarCountdown enabled={isMounted} />
               </div>
 
               {/* Right nav */}
@@ -725,7 +672,7 @@ function Navbar() {
           </div>
         </div>
       </div>
-      {isMounted && (
+      {isMounted && showInterviewAI && (
         <GlobalLoginModal
           isOpen={showInterviewAI}
           onClose={() => setShowInterviewAI(false)}

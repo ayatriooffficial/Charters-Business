@@ -9,7 +9,7 @@ export default function Loading() {
           alt="Charters Union of Business"
           fill
           className="object-contain"
-          priority
+          loading="lazy"
           unoptimized
         />
       </div>

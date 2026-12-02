@@ -689,10 +689,12 @@ function ReportPage({ score, answers }: { score: number; answers: Record<string,
       </div>
 
       {/* Login Modal */}
-      <GlobalLoginModal 
-        isOpen={showLogin} 
-        onClose={() => setShowLogin(false)} 
-      />
+      {showLogin && (
+        <GlobalLoginModal
+          isOpen={showLogin}
+          onClose={() => setShowLogin(false)}
+        />
+      )}
     </>
   );
 }

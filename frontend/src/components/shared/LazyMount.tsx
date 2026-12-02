@@ -11,7 +11,7 @@ interface LazyMountProps {
 export default function LazyMount({
   children,
   fallback = null,
-  rootMargin = "800px", // Start loading much earlier for slow networks
+  rootMargin = "250px", // Start loading shortly before entering viewport
 }: LazyMountProps) {
   const [isMounted, setIsMounted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

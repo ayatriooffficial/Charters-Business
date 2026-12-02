@@ -213,11 +213,13 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
       {downloadError}
       {brochureDownloadError}
       {/* Login Modal for Brochure Download */}
-      <GlobalLoginModal
-        isOpen={showLoginModal}
-        stayOnPage={type === "brochure"}
-        onClose={() => setShowLoginModal(false)}
-      />
+      {showLoginModal && (
+        <GlobalLoginModal
+          isOpen={showLoginModal}
+          stayOnPage={type === "brochure"}
+          onClose={() => setShowLoginModal(false)}
+        />
+      )}
     </>
   );
 }

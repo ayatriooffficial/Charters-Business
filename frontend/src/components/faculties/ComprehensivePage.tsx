@@ -584,10 +584,12 @@ export default function ComprehensivePage() {
           </div>
         </div>
       </section >
-      <GlobalLoginModal
-        isOpen={showLoginModal}
-        onClose={() => setShowLoginModal(false)}
-      />
+      {showLoginModal && (
+        <GlobalLoginModal
+          isOpen={showLoginModal}
+          onClose={() => setShowLoginModal(false)}
+        />
+      )}
     </div >
   );
 }
