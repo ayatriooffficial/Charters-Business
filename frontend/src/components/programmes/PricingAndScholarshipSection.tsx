@@ -15,15 +15,14 @@ const GlobalLoginModal = dynamic(
 
 
 interface PricingAndScholarshipSectionProps {
-    assets?: {
-        heroImage?: ProgrammeAssetConfig["heroImage"];
-        pricing?: Pick<ProgrammeAssetConfig["pricing"], "pricingCard" | "emiPlans">;
-    };
+    pricingCard?: Omit<
+        NonNullable<ProgrammeAssetConfig["pricing"]["pricingCard"]>,
+        "highlightText" | "highlightSuffix" | "viewPlansLabel"
+    >;
     scholarships?: Pick<ScholarshipData, "id" | "title">[];
     scholarshipConfig?: {
         subtitle?: string;
     };
-    imageSrc?: string;
     imageAlt?: string;
 }
 
@@ -41,18 +40,13 @@ const renderFooterWithBold = (text: string) => {
 };
 
 const PricingAndScholarshipSection: React.FC<PricingAndScholarshipSectionProps> = ({
-    assets,
+    pricingCard,
     scholarships = [],
     scholarshipConfig,
-    imageSrc,
     imageAlt = "Programme",
 }) => {
     const [showLoginModal, setShowLoginModal] = useState(false);
     const [showEmiModal, setShowEmiModal] = useState(false);
-
-    const pricingCard = assets?.pricing?.pricingCard;
-    const emiPlans = assets?.pricing?.emiPlans || [];
-    const heroSrc = imageSrc || assets?.heroImage || "/images/certified-business-accountant-student-sunitha-raj-got-jobs.png";
 
     const highlightFeatures = useMemo(
         () => (pricingCard?.highlightFeatures || []).slice(0, 4),
@@ -102,12 +96,6 @@ const PricingAndScholarshipSection: React.FC<PricingAndScholarshipSectionProps> 
                     <span className="text-sm sm:text-base text-gray-700">
                         {pricingCard.noCostEmiText}
                     </span>
-                    {/* <span
-                        className="px-4 py-1.5 bg-[#B30437] text-white text-sm font-semibold rounded select-none"
-                        aria-disabled="true"
-                    >
-                        {pricingCard.viewPlansLabel}
-                    </span> */}
                 </div>
 
                 {/* Admission Fee | Tuition Fee */}

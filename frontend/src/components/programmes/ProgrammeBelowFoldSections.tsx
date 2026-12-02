@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import dynamic from "next/dynamic";
 import LazyMount from "@/components/shared/LazyMount";
 import SectionWrapper from "@/components/shared/SectionWrapper";
@@ -9,9 +10,9 @@ const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
   <div className={`${height} w-full animate-pulse bg-gray-50 rounded`} />
 );
 
-import TrackRecord from "@/components/programmes/TrackRecord";
-import CurriculumSection from "@/components/programmes/CurriculumSection";
-import AIDegreeProgram from "@/components/programmes/AIDegreeProgram";
+const TrackRecord = dynamic(() => import("@/components/programmes/TrackRecord"));
+const CurriculumSection = dynamic(() => import("@/components/programmes/CurriculumSection"));
+const AIDegreeProgram = dynamic(() => import("@/components/programmes/AIDegreeProgram"));
 const WeekAtTetr = dynamic(() => import("@/components/programmes/WeekAtUnion"), { ssr: false, loading: () => <SectionSkeleton /> });
 const FacultyModel = dynamic(() => import("@/components/home/FacultyModel"), { ssr: false, loading: () => <SectionSkeleton height="h-80" /> });
 const LearnApplyReflectRepeat = dynamic(() => import("@/components/programmes/LearnApplyReflectRepeat"), { ssr: false, loading: () => <SectionSkeleton /> });
@@ -21,21 +22,25 @@ const PricingAndScholarshipSection = dynamic(() => import("@/components/programm
 const FAQ = dynamic(() => import("@/components/programmes/FAQ"), { ssr: false, loading: () => <SectionSkeleton /> });
 const CertificateOverview = dynamic(() => import("@/components/programmes/CertificateOverview"), { ssr: false, loading: () => <SectionSkeleton /> });
 
-import LayoutBanner from "@/components/shared/LayoutBanner";
+const LayoutBanner = dynamic(() => import("@/components/shared/LayoutBanner"));
 
 type BelowFoldProgramme = Pick<
   Programme,
   "slug" | "curriculumSection" |
-  "weekAtUnion" | "faculty" | "learnApply" | "students" | "learningOutcomes" |
-  "faq" | "certificateOverviewData"
+  "weekAtUnion" | "learnApply" | "faq" | "layoutBanner"
 > & {
   assets?: Pick<
     ProgrammeAssetConfig,
     "chartTitles" | "hiredCompaniesBanner" | "campusImage" | "disclaimerText" |
     "academicPartnerLogo" | "internshipPartnerLogo" | "timetableImage"
-  > & {
-    pricing?: Pick<ProgrammeAssetConfig["pricing"], "pricingCard" | "emiPlans">;
+  >;
+  faculty?: ComponentProps<typeof FacultyModel>["data"];
+  students?: ComponentProps<typeof StudentModel>["data"];
+  learningOutcomes?: Omit<NonNullable<Programme["learningOutcomes"]>, "items"> & {
+    items: Omit<NonNullable<Programme["learningOutcomes"]>["items"][number], "images">[];
   };
+  certificateOverviewData?: ComponentProps<typeof CertificateOverview>["data"];
+  pricingCard?: ComponentProps<typeof PricingAndScholarshipSection>["pricingCard"];
   card: Pick<Programme["card"], "title">;
   trackRecord: Omit<Programme["trackRecord"], "companyLogos">;
   degreeProgram: Omit<Programme["degreeProgram"], "academicPartners" | "immersions">;
@@ -52,7 +57,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
 
       {/* Banner 1: Placement Report */}
       <SectionWrapper hideCorners={"all"}>
-        <LayoutBanner type="placement" />
+        <LayoutBanner type="placement" bannerConfig={programme.layoutBanner} />
       </SectionWrapper>
 
       <SectionWrapper hideCorners={"all"}>
@@ -96,17 +101,16 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       {/* Banner 2: Brochure */}
       <LazyMount fallback={<SectionSkeleton height="h-32" />}>
         <SectionWrapper hideCorners={"all"}>
-          <LayoutBanner type="brochure" />
+          <LayoutBanner type="brochure" bannerConfig={programme.layoutBanner} />
         </SectionWrapper>
       </LazyMount>
 
       <LazyMount fallback={<SectionSkeleton />}>
         <SectionWrapper hideCorners={"all"}>
           <PricingAndScholarshipSection
-            assets={programme.assets}
+            pricingCard={programme.pricingCard}
             scholarships={programme.scholarships}
             scholarshipConfig={programme.scholarshipConfig}
-            imageSrc="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif"
             imageAlt={`${programme.card.title} - Classroom`}
           />
         </SectionWrapper>
@@ -115,7 +119,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       {/* Banner 3: Advisor */}
       <LazyMount fallback={<SectionSkeleton height="h-32" />}>
         <SectionWrapper hideCorners={"all"}>
-          <LayoutBanner type="advisor" />
+          <LayoutBanner type="advisor" bannerConfig={programme.layoutBanner} />
         </SectionWrapper>
       </LazyMount>
 

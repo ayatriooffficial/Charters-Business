@@ -1,13 +1,11 @@
-'use client';
-
-import React from 'react';
-import { ProgramInfoData } from '@/data/programmes';
+import type { FC } from 'react';
+import type { ProgramInfoData } from '@/data/programmes';
 
 interface ProgramInfoProps {
   data: { details: Pick<ProgramInfoData["details"][number], "label" | "value">[] };
 }
 
-const ProgramInfo: React.FC<ProgramInfoProps> = ({ data }) => {
+const ProgramInfo: FC<ProgramInfoProps> = ({ data }) => {
   return (
     <>
       <section className='w-auto mt-2 bg-white text-black relative overflow-hidden'>

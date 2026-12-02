@@ -2,18 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
-import Script from "next/script";
 import CookieConsent from "@/components/client/LazyCookieConsent";
-
-const GoogleTagManager = dynamic(
-  () => import("@/components/shared/GoogleTagManager"),
-  { ssr: true }
-);
-
-const GoogleAnalytics = dynamic(
-  () => import("@/components/shared/GoogleAnalytics"),
-  { ssr: true }
-);
+import GoogleTagManager from "@/components/shared/GoogleTagManager";
 
 const ClientOnlyComponents = dynamic(
   () => import("@/components/client/ClientOnlyComponents"),
@@ -149,7 +139,6 @@ export default function RootLayout({
       <body className={`${inter.className} font-sans antialiased`}>
         <Providers>
           <GoogleTagManager />
-          <GoogleAnalytics />
           <ClientOnlyComponents />
           <WebMCPDeclarations />
 

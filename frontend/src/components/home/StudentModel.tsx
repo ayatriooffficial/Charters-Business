@@ -4,7 +4,12 @@ import { memo, useState, useEffect } from "react";
 import Image from "next/image";
 import HighlightText from "../shared/HighlightObserver";
 
-import { Student, StudentCategory } from "@/data/students";
+import type { Student, StudentCategory } from "@/data/students";
+
+type StudentCard = Pick<Student,
+  "id" | "name" | "batch" | "city" | "internship" | "researchPaper" |
+  "caseStudies" | "imageSrc" | "linkedinUrl" | "category" | "courseCategory"
+>;
 
 interface StudentModelProps {
   data?: {
@@ -12,7 +17,7 @@ interface StudentModelProps {
     title?: { prefix: string; highlight: string; suffix?: string };
     subtitle?: string;
     categories?: StudentCategory[];
-    students?: Student[];
+    students?: StudentCard[];
   };
 }
 
@@ -43,7 +48,7 @@ function StudentModel({ data }: StudentModelProps) {
 
   const tabIds = dynamicCategories.map((c: StudentCategory) => c.id);
   const filteredStudents = studentsData.filter(
-    (s: Student) =>
+    (s) =>
       s.category === activeCategory ||
       (!tabIds.includes(s.category) && s.courseCategory === activeCategory)
   );
@@ -110,7 +115,7 @@ function StudentModel({ data }: StudentModelProps) {
 
           {/* Mobile: horizontal scroller with snap and 1:2 peek */}
           <div className="sm:hidden overflow-x-auto scrollbar-hide flex snap-x snap-mandatory">
-            {filteredStudents.map((student: Student) => (
+            {filteredStudents.map((student) => (
               <article key={student.id} className="snap-start w-[85vw] border-r border-b border-gray-200 hover:bg-[#F6F4F2] flex-shrink-0 flex flex-col">
                 <div className="w-full">
                   <Image src={student.imageSrc} alt={student.name} width={500} height={600} className="w-full h-auto object-contain" loading="lazy" />
@@ -150,7 +155,7 @@ function StudentModel({ data }: StudentModelProps) {
 
           {/* Desktop: grid layout */}
           <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 border-l border-gray-200">
-            {filteredStudents.map((student: Student) => (
+            {filteredStudents.map((student) => (
               <article key={student.id} className="w-full overflow-hidden border-r border-b border-gray-200 hover:bg-[#F6F4F2] flex flex-col">
                 <div className="w-full">
                   <Image src={student.imageSrc} alt={student.name} width={500} height={600} className="w-full h-auto object-contain" loading="lazy" />

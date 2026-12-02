@@ -4,7 +4,7 @@ import { useState } from 'react';
 import type { CertificateOverviewData } from '@/data/programmes-data/types';
 
 interface Props {
-  data: CertificateOverviewData;
+  data: Omit<CertificateOverviewData, "worthItTitle" | "worthItDescriptionParagraphs" | "worthItReasons">;
 }
 
 function CertificateOverview({ data }: Props) {
@@ -273,23 +273,6 @@ function CertificateOverview({ data }: Props) {
                 </li>
               ))}
             </ul>
-
-            {/* <h2 className="text-lg sm:text-xl font-bold text-black mt-8 mb-3">
-              {data.worthItTitle}
-            </h2>
-            {data.worthItDescriptionParagraphs.map((para, idx) => (
-              <p key={idx} className="text-sm sm:text-base text-gray-700 leading-relaxed mb-3">
-                {para}
-              </p>
-            ))} */}
-            {/* <ol className="list-decimal pl-5 space-y-1 text-sm sm:text-base text-gray-700 mb-4">
-              {data.worthItReasons.map((item) => (
-                <li key={item.label}>
-                  <span className="font-semibold text-black">{item.label}:</span>{' '}
-                  {item.text}
-                </li>
-              ))}
-            </ol> */}
 
             <p className="text-xs italic text-gray-500 mb-4">
               {data.sourcedBy}
