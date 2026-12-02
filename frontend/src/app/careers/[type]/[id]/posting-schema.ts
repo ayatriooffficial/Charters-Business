@@ -32,14 +32,23 @@ function getJobLocation(location?: string) {
   };
 }
 
+function isValidIsoDate(value: string) {
+  const date = value.match(/^\d{4}-\d{2}-\d{2}(?=$|T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?$)/)?.[0];
+  return date && Number.isFinite(Date.parse(value)) &&
+    new Date(date).toISOString().slice(0, 10) === date;
+}
+
 function getValidThrough(item: JobPosting | InternshipPosting) {
-  return [item.validThrough, item.deadline, item.applicationDeadline, item.expiresAt, item.closingDate]
+  const deadline = [item.validThrough, item.deadline, item.applicationDeadline, item.expiresAt, item.closingDate]
     .map((value) => typeof value === 'string' ? value.trim() : '')
-    .find((value) => {
-      const date = value.match(/^\d{4}-\d{2}-\d{2}(?=$|T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})?$)/)?.[0];
-      return date && Number.isFinite(Date.parse(value)) &&
-        new Date(date).toISOString().slice(0, 10) === date;
-    });
+    .find(isValidIsoDate);
+  if (deadline) return deadline;
+
+  const datePosted = typeof item.createdAt === 'string' ? item.createdAt.trim() : '';
+  if (!isValidIsoDate(datePosted)) return undefined;
+
+  // Give open-ended postings a 365-day schema fallback.
+  return new Date(Date.parse(datePosted) + 365 * 24 * 60 * 60 * 1000).toISOString();
 }
 
 const amount = String.raw`(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3}|\d+)(?:\.\d+)?`;
