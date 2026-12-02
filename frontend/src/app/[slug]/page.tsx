@@ -18,6 +18,8 @@ import {
 } from "@/lib/schema";
 
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const slugs = getAllProgrammeSlugs();
   return slugs.map((slug) => ({
