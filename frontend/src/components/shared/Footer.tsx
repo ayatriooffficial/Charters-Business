@@ -61,6 +61,12 @@ const Footer = () => {
             <p className="text-sm text-[#222222] leading-relaxed max-w-xs">
               Shantiniketan Building, 8 Camac St, Elgin, {" "} Kolkata, West Bengal 700017.
             </p>
+            <Link
+              href="/contact"
+              className="my-3 inline-flex rounded-full bg-[#B30437] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#90032d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437]"
+            >
+              Contact Us
+            </Link>
             <section aria-labelledby="partners-heading">
               <h3 id="partners-heading" className="sr-only">
                 Our Accreditation Partners

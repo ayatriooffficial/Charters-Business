@@ -7,6 +7,7 @@ import { API_BASE_URL } from "@/lib/server/api";
 const STATIC_ROUTES = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
   { path: "/about", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/careers", changeFrequency: "daily" as const, priority: 0.8 },
   { path: "/careers/jobs", changeFrequency: "daily" as const, priority: 0.7 },
   { path: "/careers/internships", changeFrequency: "daily" as const, priority: 0.7 },
