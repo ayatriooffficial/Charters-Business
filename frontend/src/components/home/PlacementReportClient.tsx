@@ -1,5 +1,7 @@
 "use client";
 
+import { useFileDownload } from "@/hooks/useFileDownload";
+
 import React, { useRef, useState, useEffect, memo } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -57,27 +59,12 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
     setIsVisible(true);
   }, [inView]);
 
-  const handleDownload = async () => {
-    try {
-      const url = "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif";
-      const filename = "charters-placement-report-2025.avif";
-      const response = await fetch(url);
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error("Download failed:", error);
-    }
-  };
+  const { download, downloadError } = useFileDownload();
+  const handleDownload = () => download("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif");
 
   return (
     <>
+      {downloadError}
       {!hideDetailedStats && (
         <div className="w-full border-t border-gray-200"></div>
       )}
@@ -182,7 +169,7 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
               <button
                 onClick={handleDownload}
                 className="bg-[#222222] cursor-pointer text-sm text-white px-8 py-2.5 font-semibold flex items-center gap-2 hover:bg-[#202124] transition-colors"
-                aria-label="Download the complete placement report PDF"
+                aria-label="Download the complete placement report"
               >
                 Placement Report
                 <img src="/Charters-icon/download.svg" alt="icon" width={12} height={12} className="w-5 h-5" />

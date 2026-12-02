@@ -6,7 +6,10 @@ import ProgramHeroActions from "./ProgramHeroActions";
 import CourseTimer from "./CourseTimer";
 import AiSkillsBadge from "./AiSkillsBadge";
 import { type ReactNode } from "react";
+import type { BrochureFile } from "@/hooks/useBrochureDownload";
+
 interface ProgramHeroProps {
+  brochure?: BrochureFile;
   data: HeroData;
   slug: string;
   assets?: ProgrammeAssetConfig;
@@ -24,7 +27,7 @@ const FloatingCard = ({ className, children }: FloatingCardProps) => (
 );
 
 
-const ProgramHero = ({ data, slug, assets }: ProgramHeroProps) => {
+const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
 
   return (
     <div
@@ -118,7 +121,7 @@ const ProgramHero = ({ data, slug, assets }: ProgramHeroProps) => {
             </div>
 
             {/* CTA Buttons */}
-            <ProgramHeroActions actions={data.actions} />
+            <ProgramHeroActions actions={data.actions} slug={slug} brochure={brochure} />
 
             {/* Enrolled Count & Timer */}
             <div className="flex flex-col gap-1 pt-2">

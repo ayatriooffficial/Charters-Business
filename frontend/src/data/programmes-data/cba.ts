@@ -2029,7 +2029,7 @@ export const cba: Programme = {
       subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
-      downloadFilename: "charters-placement-report-2025.jpg"
+      downloadFilename: "charters-placement-report-2025.avif"
     },
     brochure: {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/certified-business-accountant-brochure_r2gsyn.avif",
@@ -2038,7 +2038,7 @@ export const cba: Programme = {
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986289/CBA_Certified_Business_Accountant_xibtwf.pdf",
-      downloadFilename: "charters-cba-brochure.avif"
+      downloadFilename: "charters-cba-brochure.pdf"
     },
     advisor: {
       heading: "Ready to join ChartersUnion and take your first step towards success?",

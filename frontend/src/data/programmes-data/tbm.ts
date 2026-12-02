@@ -1608,7 +1608,7 @@ export const tbm: Programme = {
       subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
-      downloadFilename: "charters-placement-report-2025.jpg"
+      downloadFilename: "charters-placement-report-2025.avif"
     },
     brochure: {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-union-brochure_z98wkq.avif",

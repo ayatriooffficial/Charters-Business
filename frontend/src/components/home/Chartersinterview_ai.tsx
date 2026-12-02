@@ -17,7 +17,7 @@ function getAuthError(error: unknown): AuthError {
     return new Error('Unexpected error') as AuthError;
 }
 
-export default function ChartersInterviewAi() {
+export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage?: boolean }) {
     const { user, loginWithPhone, signupWithPhone, login, quickLogin, navigateToRemoteDashboard } = useAuth();
     const [authStep, setAuthStep] = useState<AuthStep>('phone');
     const [loginPhone, setLoginPhone] = useState('');
@@ -42,6 +42,7 @@ export default function ChartersInterviewAi() {
     useEffect(() => {
         if (user) {
             setAuthStep('done');
+            if (stayOnPage) return;
             // Automatically redirect to remote dashboard based on role
             if (user.role === 'admin' || user.role === 'recruiter') {
                 navigateToRemoteDashboard('/admin/dashboard');
@@ -49,7 +50,7 @@ export default function ChartersInterviewAi() {
                 navigateToRemoteDashboard('/dashboard');
             }
         }
-    }, [user, navigateToRemoteDashboard]);
+    }, [user, navigateToRemoteDashboard, stayOnPage]);
 
     // Attempt silent quick login on mount (trustedDevice cookie)
     useEffect(() => {
@@ -190,6 +191,7 @@ export default function ChartersInterviewAi() {
             const credential = await confirmationResult.confirm(otpCode);
             token = await credential.user.getIdToken();
             const role = await loginWithPhone(token);
+            if (stayOnPage) return;
             if (role === 'admin' || role === 'recruiter') {
                 await navigateToRemoteDashboard('/admin/dashboard');
             } else {
@@ -233,6 +235,7 @@ export default function ChartersInterviewAi() {
         setIsLoading(true);
         try {
             const role = await signupWithPhone(idToken, nameToSubmit, emailToSubmit, signupPassword, programToSubmit);
+            if (stayOnPage) return;
             if (role === 'admin' || role === 'recruiter') {
                 await navigateToRemoteDashboard('/admin/dashboard');
             } else {
@@ -264,6 +267,7 @@ export default function ChartersInterviewAi() {
         try {
             const fullNumber = `+91${loginPhone.replace(/\D/g, '')}`;
             const role = await login(fullNumber, loginPassword);
+            if (stayOnPage) return;
             if (role === 'admin' || role === 'recruiter') {
                 await navigateToRemoteDashboard('/admin/dashboard');
             } else {

@@ -164,14 +164,6 @@ export default function ComprehensivePage() {
     setTimeout(typeNextChar, 200);
   };
 
-  const handleDownload = () => {
-    const link = document.createElement("a");
-    link.href = "/home/Capdsdsfture.JPG";
-    link.download = "placement-report.JPG";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
   type Stat = { value: string; label: string; detail: string; gradient?: string };
   const HERO_STATS: Stat[] = [
     {

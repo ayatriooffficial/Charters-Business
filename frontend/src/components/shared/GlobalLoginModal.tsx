@@ -13,10 +13,11 @@ const ChartersInterviewAi = dynamic(
 
 interface GlobalLoginModalProps {
   isOpen: boolean;
+  stayOnPage?: boolean;
   onClose: () => void;
 }
 
-export default function GlobalLoginModal({ isOpen, onClose }: GlobalLoginModalProps) {
+export default function GlobalLoginModal({ isOpen, onClose, stayOnPage }: GlobalLoginModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export default function GlobalLoginModal({ isOpen, onClose }: GlobalLoginModalPr
           <Image src="/Charters-icon/Cancel.svg" alt="Close" width={24} height={24} className="opacity-70 hover:opacity-100 transition-opacity" />
         </button>
         <div className="w-full h-full overflow-hidden rounded-xl shadow-2xl bg-white">
-          <ChartersInterviewAi />
+          <ChartersInterviewAi stayOnPage={stayOnPage} />
         </div>
       </div>
     </div>

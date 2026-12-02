@@ -1,35 +1,14 @@
 
 "use client";
 
+import { useFileDownload } from "@/hooks/useFileDownload";
+
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
-const triggerDownload = async (url: string, filename: string) => {
-  try {
-    const response = await fetch(url);
-    const blob = await response.blob();
-    const blobUrl = window.URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = blobUrl;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(blobUrl);
-  } catch (error) {
-    console.error("Download failed:", error);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    link.target = "_blank";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-};
 const heroData = {
   availableBadge: "Available Now",
   title: "AI-Ready Accounting & Digital Marketing Courses with Paid Internship in kolkata",
@@ -44,10 +23,12 @@ const heroData = {
 };
 
 function ChartersUnionHero() {
+  const { download, downloadError } = useFileDownload();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   return (
     <>
+      {downloadError}
       <div className="h-[44px] md:h-[80px]" />
       <section
         className="relative w-full h-auto overflow-hidden"
@@ -106,7 +87,7 @@ function ChartersUnionHero() {
             {/* JOIN WEBINAR BUTTON */}
             <button
               aria-label={heroData.cta.buttonAriaLabel}
-              onClick={() => triggerDownload("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
+              onClick={() => download("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
               className="w-full bg-[#B30437] hover:bg-[#222222] text-white cursor-pointer py-3 px-3 text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
             >
               {heroData.cta.buttonText}
@@ -131,7 +112,7 @@ function ChartersUnionHero() {
             {/* JOIN WEBINAR BUTTON */}
             <button
               aria-label={heroData.cta.buttonAriaLabel}
-              onClick={() => triggerDownload("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
+              onClick={() => download("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
               className="bg-[#B30437] hover:bg-[#B30437] text-white cursor-pointer py-1.5 px-10 text-sm font-medium transition-all duration-300 hover:scale-105"
             >
               {heroData.cta.buttonText}

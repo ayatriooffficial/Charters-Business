@@ -1,5 +1,8 @@
 "use client";
 
+import { useFileDownload } from "@/hooks/useFileDownload";
+import { useBrochureDownload } from "@/hooks/useBrochureDownload";
+
 import React, { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
@@ -32,17 +35,9 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
   const isDgm = cleanPath.includes("digital-growth");
   const isTbm = cleanPath.includes("technology");
 
-  // Handle auto-download and auto-call after login
+  // Handle auto-call after login
   useEffect(() => {
     if (user) {
-      if (sessionStorage.getItem("pendingBrochureDownload") === "true") {
-        sessionStorage.removeItem("pendingBrochureDownload");
-        console.log("[LayoutBanner] User authenticated. Triggering brochure download.");
-        triggerBrochureDownload();
-        setShowLoginModal(false);
-        document.body.style.overflow = "";
-      }
-
       const pendingCall = sessionStorage.getItem("pendingAdvisorCall");
       if (pendingCall) {
         sessionStorage.removeItem("pendingAdvisorCall");
@@ -98,7 +93,7 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
     subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
     buttonText: "Placement Report",
     downloadUrl: "",
-    downloadFilename: "charters-placement-report-2025.jpg"
+    downloadFilename: "charters-placement-report-2025.avif"
   };
 
   const fallbackAdvisor = {
@@ -113,53 +108,23 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
       ? (bannerConfig?.advisor || fallbackAdvisor)
       : (bannerConfig?.brochure || fallbackBrochure);
 
-  const triggerDownload = async (url: string, filename: string) => {
-    try {
-      const response = await fetch(url);
-      const blob = await response.blob();
-      const blobUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(blobUrl);
-    } catch (error) {
-      console.error("Download failed:", error);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = filename;
-      link.target = "_blank";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-  };
-
-  const triggerBrochureDownload = () => {
-    const banner = bannerConfig?.brochure || fallbackBrochure;
-    triggerDownload(banner.downloadUrl, banner.downloadFilename);
-  };
+  const { download, downloadError } = useFileDownload();
+  const brochure = bannerConfig?.brochure || fallbackBrochure;
+  const { downloadBrochure, downloadError: brochureDownloadError } = useBrochureDownload(
+    type === "brochure" ? brochure : undefined,
+    "pendingBrochureDownload",
+    setShowLoginModal,
+  );
 
   const handleDownloadPlacementReport = (e: React.MouseEvent) => {
     e.stopPropagation();
-    console.log("[LayoutBanner] Downloading placement report");
     const banner = bannerConfig?.placement || fallbackPlacement;
-    triggerDownload(banner.downloadUrl, banner.downloadFilename);
+    void download(banner.downloadUrl, banner.downloadFilename);
   };
 
   const handleDownloadBrochure = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (user) {
-      console.log("[LayoutBanner] Logged in user downloading brochure");
-      triggerBrochureDownload();
-    } else {
-      console.log("[LayoutBanner] Anonymous user click brochure. Prompting login.");
-      sessionStorage.setItem("pendingBrochureDownload", "true");
-      setShowLoginModal(true);
-      document.body.style.overflow = "hidden";
-    }
+    downloadBrochure();
   };
 
   const handleCallAdvisor = (e: React.MouseEvent) => {
@@ -210,7 +175,7 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
             }
             actionButton={
               type === "placement" ? (
-                <button
+                "downloadUrl" in currentBanner && currentBanner.downloadUrl && <button
                   onClick={handleDownloadPlacementReport}
                   className="bg-[#222222] cursor-pointer text-sm text-white px-8 py-2.5 font-semibold flex items-center gap-2 hover:bg-[#202124] transition-colors"
                 >
@@ -229,7 +194,7 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
                   <span>{currentBanner.buttonText}</span>
                 </button>
               ) : (
-                <button
+                brochure.downloadUrl && <button
                   onClick={handleDownloadBrochure}
                   className="bg-[#222222] cursor-pointer text-sm text-white px-8 py-2.5 font-semibold flex items-center gap-2 hover:bg-[#202124] transition-colors"
                 >
@@ -246,9 +211,12 @@ export default function LayoutBanner({ type }: LayoutBannerProps) {
         </div>
       </div>
 
+      {downloadError}
+      {brochureDownloadError}
       {/* Login Modal for Brochure Download */}
       <GlobalLoginModal
         isOpen={showLoginModal}
+        stayOnPage={type === "brochure"}
         onClose={() => setShowLoginModal(false)}
       />
     </>
