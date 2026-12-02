@@ -1065,7 +1065,9 @@ export interface Blog {
   updatedAt: string;
 }
 
-export const getApprovedBlogs = async (): Promise<ApiResponse<Blog[]>> => {
+export const getApprovedBlogs = async (
+  signal?: AbortSignal,
+): Promise<ApiResponse<Blog[]>> => {
   try {
     const blogs: Blog[] = [];
     let page = 1;
@@ -1075,6 +1077,7 @@ export const getApprovedBlogs = async (): Promise<ApiResponse<Blog[]>> => {
     do {
       const response = await fetch(`${ADMIN_API_BASE}/blogs?page=${page}`, {
         cache: "no-store",
+        signal,
       });
       const result: ApiResponse<{ blogs: Blog[]; pagination: { pages: number } }> =
         await response.json();

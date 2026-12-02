@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     description:
       "Get placed in 7 months with practical accounting skills, internship experience, and placement support. 90% placement rate. ₹3.5 LPA average salary.",
     url: "/",
-    siteName: "Charter's Union",
+    siteName: "Charters' Union",
     locale: "en_US",
     type: "website",
     images: [

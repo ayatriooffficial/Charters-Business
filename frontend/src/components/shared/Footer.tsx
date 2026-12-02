@@ -3,37 +3,41 @@ import Image from "next/image";
 import Link from "next/link";
 
 const Footer = () => {
-  const footerSections = [
+  const footerSections: { title: string; links: { label: string; href?: string }[] }[] = [
 
     {
       title: "Academics",
       links: [
-        "CBA™ (Certified Business Accountant)",
-        "DGM™ (Digital Growth & Marketing)",
-        "TBM™ (Technology & Business Management)",
+        { label: "CBA™ (Certified Business Accountant)", href: "/certified-business-accountant" },
+        { label: "DGM™ (Digital Growth & Marketing)", href: "/digital-growth-%26-marketing" },
+        { label: "TBM™ (Technology & Business Management)", href: "/technology-%26-business-management" },
       ],
     },
     {
       title: "Innovation",
-      links: ["On-class internship", "i-Lab Entrepreneurship", "Student research program"],
+      links: [
+        { label: "On-class internship" },
+        { label: "i-Lab Entrepreneurship" },
+        { label: "Student research program" },
+      ],
     },
     {
       title: "About us",
       links: [
-        "About Us",
-        "For Companies",
-        "Events",
-        "Jobs",
-        "Blog",
+        { label: "About Us", href: "/about" },
+        { label: "For Companies", href: "/contact" },
+        { label: "Events", href: "/student-life" },
+        { label: "Jobs", href: "/careers/jobs" },
+        { label: "Blog", href: "/blogs" },
       ],
     },
   ];
 
-  const socialLinks = [
-    { name: "Twitter", icon: "/Charters-icon/social-icon/twitter.svg", href: "twitter" },
-    { name: "Instagram", icon: "/Charters-icon/social-icon/instagram.svg", href: "instagram" },
-    { name: "LinkedIn", icon: "/Charters-icon/social-icon/linkedln.svg", href: "linkedin" },
-    { name: "YouTube", icon: "/Charters-icon/social-icon/youtube.svg", href: "youtube" },
+  const socialLinks: { name: string; icon: string; href?: string }[] = [
+    { name: "Twitter", icon: "/Charters-icon/social-icon/twitter.svg" },
+    { name: "Instagram", icon: "/Charters-icon/social-icon/instagram.svg", href: "https://www.instagram.com/chartersunion" },
+    { name: "LinkedIn", icon: "/Charters-icon/social-icon/linkedln.svg", href: "https://www.linkedin.com/company/chartersunion" },
+    { name: "YouTube", icon: "/Charters-icon/social-icon/youtube.svg" },
   ];
 
   return (
@@ -107,14 +111,18 @@ const Footer = () => {
                     {section.title}
                   </h2>
                   <ul className="space-y-2 lg:space-y-3" role="list">
-                    {section.links.map((link, linkIndex) => (
-                      <li key={linkIndex} role="listitem">
-                        <a
-                          href="#"
-                          className="text-[#222222] hover:text-[#000000] transition-colors text-sm block"
-                        >
-                          {link}
-                        </a>
+                    {section.links.map(({ label, href }) => (
+                      <li key={label} role="listitem">
+                        {href ? (
+                          <Link
+                            href={href}
+                            className="text-[#222222] hover:text-[#000000] transition-colors text-sm block"
+                          >
+                            {label}
+                          </Link>
+                        ) : (
+                          <span className="text-[#222222] text-sm block">{label}</span>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -174,37 +182,38 @@ const Footer = () => {
                 >
                   Terms & Conditions
                 </Link>
-                <a
-                  href="#"
-                  className="text-gray-600 hover:text-[#B30437] transition-colors"
-                >
-                  Cookie Policy
-                </a>
+                <span className="text-gray-600">Cookie Policy</span>
               </nav>
 
               <nav
                 className="flex items-center gap-2 sm:gap-3"
                 aria-label="Social media links"
               >
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    className="w-7 h-7 sm:w-8 sm:h-8 bg-gray-200 hover:bg-[#B30437] rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105"
-                    aria-label={`Follow us on ${social.name}`}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
+                {socialLinks.map(({ name, icon, href }) => {
+                  const className = "w-7 h-7 sm:w-8 sm:h-8 bg-gray-200 rounded-full flex items-center justify-center";
+                  const image = (
                     <div className="relative w-4 h-4">
-                      <Image
-                        src={social.icon}
-                        alt={social.name}
-                        fill
-                        className="object-contain"
-                      />
+                      <Image src={icon} alt="" fill className="object-contain" />
                     </div>
-                  </a>
-                ))}
+                  );
+
+                  return href ? (
+                    <a
+                      key={name}
+                      href={href}
+                      className={`${className} hover:bg-[#B30437] transition-all duration-200 hover:scale-105`}
+                      aria-label={`Follow us on ${name}`}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {image}
+                    </a>
+                  ) : (
+                    <span key={name} className={className} aria-hidden="true">
+                      {image}
+                    </span>
+                  );
+                })}
               </nav>
             </div>
           </div>

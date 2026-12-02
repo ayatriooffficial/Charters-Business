@@ -2,7 +2,8 @@ import { getApprovedBlogs } from "@/lib/api";
 import BlogsClient from "./BlogsClient";
 
 export const metadata = {
-  title: "Blogs - Charters Union",
+  title: "Blogs",
+  alternates: { canonical: "https://chartersunion.com/blogs" },
   description:
     "Career insights, education guides, and industry updates from Charters Union of Business.",
 };

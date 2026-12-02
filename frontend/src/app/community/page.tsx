@@ -4,7 +4,7 @@ import { generateStandardPageSchemas } from "@/lib/schema";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Community - Charters' Union",
+  title: "Community",
   description:
     "Join the vibrant Charters' Union community. Connect with students, alumni, and industry professionals who share your passion for business excellence.",
   keywords: [

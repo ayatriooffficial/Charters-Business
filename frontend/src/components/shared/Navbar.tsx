@@ -261,7 +261,7 @@ function Navbar() {
               <nav aria-label="Secondary navigation">
                 <ul className="flex text-[13px] text-[#0F1419] font-semibold items-center space-x-3 sm:space-x-4 lg:space-x-6">
                   <li>
-                    <Link href="/for-companies"
+                    <Link href="/contact"
                       className={`cursor-pointer hover:text-[#B30437] transition-colors ${selectedSecondaryTab === "for-companies"
                         ? "border-b-3 border-[#B30437] text-[#B30437]"
                         : ""
@@ -601,7 +601,7 @@ function Navbar() {
                 <ul className="space-y-3">
                   <li>
                     <Link
-                      href="/for-you"
+                      href="/career-path"
                       className={`block py-2 text-xs text-gray-600 hover:text-[#B30437] ${selectedSecondaryTab === "for-you"
                         ? "text-[#B30437] font-medium"
                         : ""
@@ -616,7 +616,7 @@ function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/for-companies"
+                      href="/contact"
                       className={`block py-2 text-xs text-gray-600 hover:text-[#B30437] ${selectedSecondaryTab === "for-companies"
                         ? "text-[#B30437] font-medium"
                         : ""
@@ -661,7 +661,7 @@ function Navbar() {
                   </li>
                   <li>
                     <Link
-                      href="/events"
+                      href="/student-life"
                       className={`block py-2 text-xs text-gray-600 hover:text-[#B30437] ${selectedSecondaryTab === "events"
                         ? "text-[#B30437] font-medium"
                         : ""

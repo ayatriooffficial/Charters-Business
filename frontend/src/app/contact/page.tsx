@@ -11,7 +11,7 @@ const socialImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
 
 export const metadata: Metadata = {
-  title,
+  title: "Contact Us",
   description,
   alternates: { canonical },
   openGraph: {

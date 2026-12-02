@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : ["internships at Charters Union", "internship opportunities"];
 
   return {
-    title,
+    title: item?.title || (isJobs ? "Job Opportunity" : "Internship Opportunity"),
     description,
     keywords,
     alternates: {

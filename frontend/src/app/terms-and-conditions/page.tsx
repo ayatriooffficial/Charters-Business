@@ -4,7 +4,7 @@ import { generateStandardPageSchemas } from "@/lib/schema";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | Charters' Union",
+  title: "Terms and Conditions",
   description:
     "Terms and conditions for using Charters' Union website. Learn about our policies, user agreements, and legal information.",
   alternates: {

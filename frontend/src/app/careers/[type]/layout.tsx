@@ -138,7 +138,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif";
 
   return {
-    title: content.title,
+    title: isJobs ? "Full-Time Career Opportunities" : "Internship Opportunities",
     description: content.description,
     keywords: isJobs
       ? [

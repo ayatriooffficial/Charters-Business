@@ -18,8 +18,10 @@ import PlacementReport from "@/components/home/PlacementReport";
 // (ssr:false is not permitted inside Server Components)
 import BelowFoldSections from "@/components/home/BelowFoldSections";
 import ScrollIntentPopup from "@/components/programmes/ScrollIntentPopup";
-import Script from "next/script";
 import { PreloadResources } from "./preload-resources";
+
+const homeShareImage =
+  "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1744989695/og-image_e73ple.jpg";
 
 export const metadata: Metadata = {
   title: {
@@ -36,12 +38,13 @@ export const metadata: Metadata = {
       "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
     url: "https://chartersunion.com",
     type: "website",
+    siteName: "Charters' Union",
     images: [
       {
-        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934895/chartersUnion-students-placement_ssvghc.avif",
+        url: homeShareImage,
         width: 1200,
         height: 630,
-        alt: "Charters' Union AI-Ready Job-Oriented Training Institute Kolkata",
+        alt: "Charters' Union — Job-ready Accounting Course",
       },
     ],
   },
@@ -50,7 +53,7 @@ export const metadata: Metadata = {
     title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
       "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
-    images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934895/chartersUnion-students-placement_ssvghc.avif"],
+    images: [homeShareImage],
   },
 };
 
@@ -113,10 +116,10 @@ export default function Home() {
     <>
       <PreloadResources />
       {/* SEO - JSON-LD Structured Data (combined into single script) */}
-      <Script
+      <script
         id="all-schemas"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
 
       {/* Above-fold: Server-rendered immediately */}

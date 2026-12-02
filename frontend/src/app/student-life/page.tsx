@@ -7,7 +7,7 @@ import HeroSection from "@/components/student-life/Herosection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Student Life | Charters' Union",
+    title: "Student Life",
     description:
         "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
     keywords: [
