@@ -43,8 +43,8 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Subhash_Das_bwgyqn.avif", isImage: true },
-          { text: "chartersunion1", secondText: "chartersunion1", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Subhash_Das_bwgyqn.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion1", secondText: "chartersunion1", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
       {
@@ -54,9 +54,9 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
-          { text: "chartersunion1", secondText: "chartersunion1", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Subhash_Das_bwgyqn.avif", isImage: true },
-          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion1", secondText: "chartersunion1", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Subhash_Das_bwgyqn.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
     ],
@@ -117,9 +117,9 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
-          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true },
-          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
     ],
@@ -167,9 +167,9 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
-          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true },
-          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
       {
@@ -179,9 +179,9 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
-          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true },
-          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
     ],
@@ -238,9 +238,9 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true },
-          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true },
-          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true },
+          { text: "chartersunion", secondText: "chartersunion", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Sameer_Shaikh_tny6qy.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion2", secondText: "chartersunion2", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", isImage: true, iconAlt: "Faculty portrait" },
+          { text: "chartersunion3", secondText: "chartersunion3", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sushmita_Chakraborty_taedof.avif", isImage: true, iconAlt: "Faculty portrait" },
         ]
       },
     ],
@@ -292,11 +292,11 @@ export const contentData: Record<string, ProgramData> = {
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "", secondText: "", icon: "/Charters-icon/chatgtp-icon.svg", color: "" },
-          { text: "", secondText: "", icon: "/Charters-icon/claude-icon.svg", color: "" },
-          { text: "", secondText: "", icon: "/Charters-icon/copilot-icon.svg", color: "" },
-          { text: "", secondText: "", icon: "/Charters-icon/midjourney.svg", color: "" },
-          { text: "", secondText: "", icon: "/Charters-icon/Microsoft_Power_Automate.svg", color: "" },
+          { text: "", secondText: "", icon: "/Charters-icon/chatgtp-icon.svg", color: "", iconAlt: "ChatGPT" },
+          { text: "", secondText: "", icon: "/Charters-icon/claude-icon.svg", color: "", iconAlt: "Claude" },
+          { text: "", secondText: "", icon: "/Charters-icon/copilot-icon.svg", color: "", iconAlt: "Copilot" },
+          { text: "", secondText: "", icon: "/Charters-icon/midjourney.svg", color: "", iconAlt: "Midjourney" },
+          { text: "", secondText: "", icon: "/Charters-icon/Microsoft_Power_Automate.svg", color: "", iconAlt: "Microsoft Power Automate" },
         ]
       },
       {

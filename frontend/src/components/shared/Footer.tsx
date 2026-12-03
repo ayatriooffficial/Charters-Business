@@ -27,6 +27,7 @@ const Footer = () => {
       links: [
         { label: "For Companies", href: "/contact" },
         { label: "Events", href: "/student-life" },
+        { label: "Career Path", href: "/career-path" },
         { label: "Jobs", href: "/careers/jobs" },
         { label: "Blog", href: "/blogs" },
         { label: "About Us", href: "/about" },

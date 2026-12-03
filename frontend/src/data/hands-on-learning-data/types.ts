@@ -25,6 +25,7 @@ export interface ProgramData {
       text?: string;
       secondText?: string;
       icon?: string;
+      iconAlt?: string;
       color?: string;
       isImage?: boolean; // true = faculty photo (object-cover crop); default (false/undefined) = icon (object-contain, never cut)
     }>;

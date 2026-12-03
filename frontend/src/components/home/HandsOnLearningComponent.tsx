@@ -288,7 +288,7 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
-                                              alt=""
+                                              alt={chip.iconAlt ?? ""}
                                               className="w-full h-full object-cover"
                                               style={{ objectPosition: "top", transform: "scale(1.4)", transformOrigin: "top center" }}
                                             />
@@ -299,7 +299,7 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
-                                              alt=""
+                                              alt={chip.iconAlt ?? ""}
                                               className="w-full h-full object-contain"
                                             />
                                           </div>
