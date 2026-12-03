@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { useFileDownload } from "./useFileDownload";
 
 export type BrochureFile = { downloadUrl: string; downloadFilename: string };
@@ -27,6 +28,9 @@ export function useBrochureDownload(
 
   const downloadBrochure = () => {
     if (!downloadUrl || !downloadFilename) return;
+    if (/\.pdf$/i.test(downloadFilename)) {
+      trackAnalyticsEvent({ event: "brochure_download", file_name: downloadFilename });
+    }
     if (user) {
       void download(downloadUrl, downloadFilename);
       return;

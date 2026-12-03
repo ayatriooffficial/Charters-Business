@@ -3,6 +3,7 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { ADMIN_PUBLIC_API_BASE } from "@/lib/api";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 type Field = {
   name: string;
@@ -129,6 +130,7 @@ export default function ContactForm() {
       form.reset();
       setEnquiryType("");
       setSubmitted(true);
+      trackAnalyticsEvent({ event: "generate_lead", form_name: "contact_enquiry" });
     } catch {
       const subject = `Contact enquiry: ${enquiryType} — ${payload.fullName}`;
       const body = fields

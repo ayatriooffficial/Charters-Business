@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import GoogleAnalytics from "./GoogleAnalytics";
 
 const GTM_ID = "GTM-KJ2D3MLL";
@@ -40,6 +41,26 @@ export default function GoogleTagManager() {
     }
 
     return cleanup;
+  }, []);
+
+  useEffect(() => {
+    const trackLinkClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (!link) return;
+
+      if (link.protocol === "tel:") {
+        trackAnalyticsEvent({ event: "phone_click" });
+      } else if (
+        link.protocol === "https:" &&
+        (link.hostname === "wa.me" || link.hostname === "api.whatsapp.com")
+      ) {
+        trackAnalyticsEvent({ event: "whatsapp_click" });
+      }
+    };
+
+    document.addEventListener("click", trackLinkClick);
+    return () => document.removeEventListener("click", trackLinkClick);
   }, []);
 
   useEffect(() => {
