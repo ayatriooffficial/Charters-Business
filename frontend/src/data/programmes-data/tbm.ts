@@ -1616,8 +1616,8 @@ export const tbm: Programme = {
       programName: "Technology & Business Management (TBM™)",
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
-      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-union-brochure_z98wkq.avif",
-      downloadFilename: "charters-tbm-brochure.avif"
+      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986281/DGM_Digital_Growth_Marketing_efmume.pdf",
+      downloadFilename: "charters-dgm-brochure.pdf"
     },
     advisor: {
       heading: "Ready to join ChartersUnion and take your first step towards success?",
