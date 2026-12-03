@@ -275,27 +275,38 @@ function WorldImmersion() {
     <section className="bg-white text-black pt-22 isolate mx-[0%]">
       {/* Header Section */}
       <div className="max-w-[85rem] mx-auto">
-        <div className="text-center mb-8 sm:mb-12">
-          <p
-            className="text-sm font-semibold text-[#B30437] tracking-wider mb-3"
-            role="text"
-          >
-            GLOBAL INTERNSHIP . GLOBAL JOB OPPORTUNITY{" "}
-          </p>
-          <h2 className="leading-none px-[20px] text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
-            <HighlightText className=" font-bold">
-              7 International Markets.
-            </HighlightText>
-            {" "} 7 Business Culture.
-          </h2>
-          <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">
-            <strong>4 Months of your program</strong>, work you inside a real company — in <strong>India</strong> or across <strong>6 international markets</strong>. You are <strong>earning while learning</strong>, building a <strong>globally accepted portfolio</strong>.
-          </p>
+        <div className="grid items-center gap-6 px-5 mb-8 sm:mb-12 lg:grid-cols-2 lg:gap-10">
+          <div className="text-left">
+            <p
+              className="text-sm font-semibold text-[#B30437] tracking-wider mb-3"
+              role="text"
+            >
+              GLOBAL INTERNSHIP . GLOBAL JOB OPPORTUNITY{" "}
+            </p>
+            <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+              <HighlightText className=" font-bold">
+                7 International Markets.
+              </HighlightText>
+              {" "} 7 Business Culture.
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600">
+              <strong>4 Months of your program</strong>, work you inside a real company — in <strong>India</strong> or across <strong>6 international markets</strong>. You are <strong>earning while learning</strong>, building a <strong>globally accepted portfolio</strong>.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-gray-200">
+            <Image
+              src="/images/global-internship-map.svg"
+              alt="World map showing routes from India to six international markets"
+              width={960}
+              height={520}
+              className="h-auto w-full"
+            />
+          </div>
         </div>
 
         {/* Location Navigation - Horizontal at top */}
         <div aria-label="Locations">
-          <ul className="flex overflow-scroll scrollbar-hide sm:justify-center gap-1 sm:gap-3 md:gap-6">
+          <ul className="flex gap-2 overflow-x-auto scrollbar-hide px-5 py-1 sm:flex-wrap sm:justify-center">
             {immersionData.map((d, i) => {
               const isActive = i === activeIndex;
               return (
@@ -303,24 +314,21 @@ function WorldImmersion() {
                   <button
                     type="button"
                     onClick={() => handleLocationClick(i)}
-                    className={`px-3 text-nowrap sm:px-4 py-2 transition-all focus-visible:outline-none focus-visible:border-b-2 focus-visible:border-[#B30437] text-sm ${isActive
-                      ? "text-black border-b-2 border-black"
-                      : "text-[#5f6368] hover:bg-gray-50"
+                    className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] sm:px-4 ${isActive
+                      ? "border-[#B30437] bg-[#B30437] text-white"
+                      : "border-gray-200 bg-white text-[#5f6368] hover:bg-gray-50"
                       }`}
                     aria-label={`${d.location} immersion`}
                     aria-pressed={isActive}
                   >
-                    <div className="flex items-center gap-2">
-
-                      <span>{d.location}</span>
-                      <Image
-                        src={d.flag}
-                        alt={d.location}
-                        width={28}
-                        height={20}
-                        className="w-7 h-5 object-cover"
-                      />
-                    </div>
+                    <Image
+                      src={d.flag}
+                      alt={d.location}
+                      width={28}
+                      height={20}
+                      className="w-7 h-5 object-cover"
+                    />
+                    <span>{d.location}</span>
                   </button>
                 </li>
               );
@@ -336,11 +344,11 @@ function WorldImmersion() {
           >
             <div className="relative w-full">
 
-              <div className="w-full bg-gray-200 overflow-x-auto lg:overflow-x-visible scrollbar-hide snap-x snap-mandatory lg:snap-none scroll-smooth">
+              <div className="w-full overflow-x-auto lg:overflow-x-visible scrollbar-hide snap-x snap-mandatory lg:snap-none scroll-smooth">
 
                 <div
                   ref={slidesContainerRef}
-                  className="w-full flex flex-nowrap lg:flex-nowrap justify-start lg:justify-center"
+                  className="w-full flex gap-4 px-5 pt-4 pb-3 lg:gap-5"
                 >
                   {[
                     { type: "biz", data: active.business },
@@ -349,10 +357,10 @@ function WorldImmersion() {
                   ].map((item, index) => (
                     <article
                       key={`${item.type}-${activeIndex}`}
-                      className="flex flex-col shrink-0 lg:shrink bg-white border-r border-t border-gray-200 min-h-[420px] lg:min-h-[480px] w-[85vw] sm:w-[calc(50%-0.25rem)] lg:flex-1 snap-center lg:snap-align-none hover:shadow-sm transition-shadow"
+                      className="flex flex-col shrink-0 rounded-2xl border border-gray-200 bg-white shadow-sm min-h-[420px] lg:min-h-[480px] w-[85vw] sm:w-[calc(50%-0.5rem)] lg:min-w-0 lg:flex-1 snap-center lg:snap-align-none"
                     >
-                      <div className="w-full mb-4 overflow-hidden">
-                        <div className="relative w-full h-[150px] bg-gray-50">
+                      <div className="w-full p-3 pb-0">
+                        <div className="relative w-full h-[150px] overflow-hidden rounded-xl bg-gray-50">
                           <Image src={getSafeImageSrc(item.data.imageSrc)}
                             alt={`${item.data.title} — ${item.data.subtitle}`}
                             fill
@@ -367,8 +375,6 @@ function WorldImmersion() {
                         <h3 className="text-xl font-medium text-black mb-2 leading-tight">
                           {item.data.title}
                         </h3>
-                        <p className="text-[14px] text-gray-600 mb-2  leading-relaxed">Experience one-on-one mentorship, coaching and guidance from CXOs across industries.</p>
-
                         <div className="flex flex-col gap-2 mt-2">
                           {item.data.description.split("|").map((point: string, i: number) => (
                             <div key={i} className="flex items-start gap-2">
