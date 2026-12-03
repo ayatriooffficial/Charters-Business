@@ -426,7 +426,7 @@ function Navbar() {
                   APPLY
                 </button>
                 <a
-                  href="tel:+919836465083"
+                  href="tel:+918910204292"
                   className="p-1.5 rounded-md hover:bg-gray-100/60 transition-colors duration-150 flex items-center justify-center"
                   aria-label="Call us"
                 >

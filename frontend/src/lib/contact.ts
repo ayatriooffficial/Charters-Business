@@ -18,7 +18,7 @@ export const offices = {
     street: "1st Floor, No 1, 4th Cross Road off Sarjapur Road, Kasavanahalli Village, Marathahalli",
     region: "Karnataka",
     postalCode: "560035",
-    telephone: "+919836465083",
+    telephone: "+918910204292",
   },
 };
 

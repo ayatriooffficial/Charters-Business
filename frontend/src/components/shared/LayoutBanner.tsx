@@ -92,7 +92,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
   const fallbackAdvisor = {
     heading: "Ready to join ChartersUnion and take your first step towards success?",
     buttonText: "Talk to an advisor",
-    phoneNumber: "+919836465083"
+    phoneNumber: "+918910204292"
   };
 
   const currentBanner = type === "placement"
