@@ -3,11 +3,10 @@ import { getApprovedBlogs } from "@/lib/api";
 import { withBlogSlugs } from "@/lib/blog-slugs";
 import BlogsClient from "./BlogsClient";
 
-const title = "Career and Business Blog";
+const title = "Blogs - Charters Union";
 const description =
-  "Explore career advice and education guides on accounting, digital marketing and business management, plus insights on preparing for jobs and internships.";
+  "Career insights, education guides, and industry updates from Charters Union of Business.";
 const canonical = "https://chartersunion.com/blogs";
-const socialTitle = `${title} - Charters' Union`;
 const socialImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
 
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   openGraph: {
-    title: socialTitle,
+    title,
     description,
     url: canonical,
     type: "website",
@@ -24,7 +23,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: socialTitle,
+    title,
     description,
     images: [socialImage],
   },

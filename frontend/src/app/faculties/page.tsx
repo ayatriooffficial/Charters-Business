@@ -6,7 +6,7 @@ import { Metadata } from "next";
 import { facultyMembers } from "@/data/faculty";
 
 export const metadata: Metadata = {
-  title: "Our Faculty",
+  title: "Our Faculty - Charters' Union",
   description:
     "Meet our world-class faculty of industry leaders, CEOs, and experts who bring real-world experience to the classroom at Charters' Union.",
   alternates: {

@@ -4,7 +4,6 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import { STATIC_BLOGS, type DisplayBlog } from "@/data/staticBlogs";
 import { getApprovedBlogs, getBlogById } from "@/lib/api";
-import { getBlogDescription } from "@/lib/blog-description";
 import { isBlogObjectId, slugify, withBlogSlugs } from "@/lib/blog-slugs";
 import { buildSiteUrl, generateBlogPostingSchema, generateStandardPageSchemas } from "@/lib/schema";
 
@@ -46,15 +45,15 @@ const resolveBlog = cache(async (slug: string): Promise<{
   };
 });
 
-function describeBlog(blog: DisplayBlog): string {
-  return getBlogDescription(blog.content) || getBlogDescription(blog.title);
+function describeBlog(blog: DisplayBlog | null): string {
+  return blog ? blog.content.substring(0, 155).replace(/[\r\n\t]+/g, " ").trim() + "..." : "Read the latest insights and updates from Charters' Union.";
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const { blog } = await resolveBlog(id);
 
-  const title = blog.title;
+  const title = blog ? `${blog.title} - Charters' Union Blog` : "Blog Article - Charters' Union Blog";
   const description = describeBlog(blog);
   const canonicalUrl = buildSiteUrl(`/blogs/${id}`);
 
@@ -75,7 +74,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           url: SCHEMA_IMAGE,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: blog.title,
         },
       ],
       locale: "en_US",
