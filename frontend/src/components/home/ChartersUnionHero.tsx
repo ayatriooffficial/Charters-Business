@@ -11,10 +11,6 @@ import { desktopHeroImage, desktopHeroMedia, mobileHeroImage, mobileHeroSrcSet }
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
 const heroData = {
-  availableBadge: "Available Now",
-  title: "AI-Ready Accounting & Digital Marketing Courses with Paid Internship in kolkata",
-  description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
   cta: {
     buttonText: "Placement Report",
     buttonAriaLabel: "2025 Placement Report",
@@ -33,10 +29,6 @@ function ChartersUnionHero() {
         className="relative w-full h-auto overflow-hidden"
         aria-labelledby="hero-heading"
       >
-        <h1 id="hero-heading" className="sr-only">
-          {heroData.title}
-        </h1>
-
         {/* Banner */}
         <button
           type="button"
@@ -60,30 +52,52 @@ function ChartersUnionHero() {
           </div>
         </button>
 
-        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] max-h-[85vh] overflow-hidden">
-          <picture>
-            <source
-              media={desktopHeroMedia}
-              srcSet={desktopHeroImage}
-              width={1920}
-              height={940}
-            />
-            <img
-              src={mobileHeroImage}
-              srcSet={mobileHeroSrcSet}
-              sizes="100vw"
-              width={750}
-              height={1334}
-              alt="Job-Oriented Accounting & Digital Marketing Courses in Kolkata with a Paid Internship"
-              fetchPriority="high"
-              decoding="sync"
-              className="relative w-full h-full object-contain md:object-cover"
-            />
-          </picture>
+        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] max-h-[85vh] overflow-hidden [container-type:size]">
+          {/* Keep the backing aligned to the artwork as it scales and crops. */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-[515/698] w-[min(100cqw,73.782cqh)] md:aspect-[1280/525] md:w-[max(100cqw,243.81cqh)] [container-type:inline-size]">
+            <picture>
+              <source
+                media={desktopHeroMedia}
+                srcSet={desktopHeroImage}
+                width={1280}
+                height={525}
+              />
+              <img
+                src={mobileHeroImage}
+                srcSet={mobileHeroSrcSet}
+                sizes="100vw"
+                width={515}
+                height={698}
+                alt=""
+                fetchPriority="high"
+                decoding="sync"
+                className="absolute inset-0 h-full w-full"
+              />
+            </picture>
+
+            <div className="pointer-events-none absolute inset-0 text-center text-black">
+              <div aria-hidden="true" className="absolute inset-0 [&>span]:absolute [&>span]:bg-white [&>span]:shadow-[0_0_0.9cqw_0.6cqw_white]">
+                <span className="inset-x-[7%] top-[14.7%] h-[18.6%] md:inset-x-[37%] md:top-[33.2%] md:h-[4%]" />
+                <span className="hidden md:block md:inset-x-[33.7%] md:top-[41.7%] md:h-[7.3%]" />
+                <span className="hidden md:block md:inset-x-[31.9%] md:top-[50.7%] md:h-[7.1%]" />
+              </div>
+              <div className="absolute inset-x-[5%] top-[14.8%] md:inset-x-[31.5%] md:top-[33.4%]">
+                <p className="font-serif text-[clamp(0.875rem,4cqw,1.5rem)] leading-tight font-bold italic md:text-[clamp(0.875rem,1.6cqw,2rem)]">
+                  Making Accountants &amp; Marketers
+                </p>
+                <h1 id="hero-heading" className="mt-[2.5cqw] font-serif text-[clamp(1.375rem,7.5cqw,2.75rem)] leading-none font-bold italic md:mt-[1.35cqw] md:text-[clamp(1.5rem,2.9cqw,3.75rem)]">
+                  AI-Powered Job-Ready
+                </h1>
+                <p className="mx-auto mt-[2.4cqw] max-w-[83cqw] text-[clamp(0.6875rem,2.55cqw,1rem)] leading-tight md:mt-[1.05cqw] md:text-[clamp(0.6875rem,1.2cqw,1.375rem)]">
+                  The process of planning, organizing, leading, and controlling an organization's resources to achieve its goals effectively.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Mobile Buttons */}
-        <div className="md:hidden absolute bottom-[8%] left-0 right-0 flex justify-center px-4 sm:px-4 md:px4">
+        <div className="md:hidden absolute bottom-[8%] left-0 right-0 z-10 flex justify-center px-4 sm:px-4 md:px4">
           <div className="flex flex-col gap-2 sm:gap-3 items-center justify-center w-full w-full">
 
             {/* JOIN WEBINAR BUTTON */}
@@ -107,7 +121,7 @@ function ChartersUnionHero() {
         </div>
 
         {/* Desktop Buttons */}
-        <div className="hidden md:flex absolute bottom-[22%] left-0 right-0 justify-center">
+        <div className="hidden md:flex absolute bottom-[22%] left-0 right-0 z-10 justify-center">
           <div className="flex flex-row gap-4 items-center">
 
             {/* JOIN WEBINAR BUTTON */}
