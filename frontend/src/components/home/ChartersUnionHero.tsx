@@ -17,6 +17,66 @@ const heroData = {
   },
 };
 
+const placements = {
+  aqbal: {
+    name: "AQBAL H",
+    university: "Calcutta Uni",
+    role: "Associate Accountant",
+    employer: "Hub",
+    country: "United Arab Emirates",
+  },
+  susmita: {
+    name: "SUSMITA B",
+    university: "Techno India",
+    role: "Product Engineer",
+    employer: "mosaic WELLNESS",
+    country: "Singapore",
+  },
+} as const;
+
+function PlacementCard({ student, className }: {
+  student: keyof typeof placements;
+  className: string;
+}) {
+  const { name, university, role, employer, country } = placements[student];
+
+  return (
+    <div className={`pointer-events-none absolute w-[10em] rounded-[0.5em] bg-white p-[0.7em] text-left leading-tight text-black shadow-sm [text-shadow:none] ${className}`}>
+      <p className="font-bold">{name}</p>
+      <p className="mt-[0.25em] flex items-center gap-[0.4em] text-[0.68em]">
+        <span className="shrink-0">{university}</span>
+        <span aria-hidden="true">↗</span>
+        <span>{role}</span>
+      </p>
+      <p className="mt-[0.35em] flex items-center justify-between gap-[0.4em] font-bold">
+        {student === "aqbal" ? (
+          <span className="text-[1.55em] leading-none">{employer}</span>
+        ) : (
+          <span className="text-[0.95em] leading-none text-[#25604e]">
+            mosaic <span className="block text-[0.55em] tracking-wider">WELLNESS</span>
+          </span>
+        )}
+        <svg role="img" aria-label={country} viewBox="0 0 30 20" className="h-[1.1em] w-[1.65em] shrink-0">
+          {student === "aqbal" ? (
+            <>
+              <path fill="#fff" d="M0 0h30v20H0z" />
+              <path fill="#00843d" d="M0 0h30v7H0z" />
+              <path fill="#000" d="M0 13h30v7H0z" />
+              <path fill="#e4002b" d="M0 0h8v20H0z" />
+            </>
+          ) : (
+            <>
+              <path fill="#fff" d="M0 0h30v20H0z" />
+              <path fill="#ef3340" d="M0 0h30v10H0z" />
+              <path fill="#fff" d="M7 1.3a3.8 3.8 0 1 0 0 7.4 3.9 3.9 0 0 1 0-7.4ZM9 2h1v1H9zm2 2h1v1h-1zm-4 0h1v1H7zm1 3h1v1H8zm2 0h1v1h-1z" />
+            </>
+          )}
+        </svg>
+      </p>
+    </div>
+  );
+}
+
 function ChartersUnionHero() {
   const { download, downloadError } = useFileDownload();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -52,8 +112,8 @@ function ChartersUnionHero() {
           </div>
         </button>
 
-        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] max-h-[85vh] overflow-hidden [container-type:size]">
-          {/* Keep the backing aligned to the artwork as it scales and crops. */}
+        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] min-h-[min(125vw,32rem)] max-h-[85vh] overflow-hidden [container-type:size] md:min-h-0 md:max-h-[max(85vh,41.015625vw)]">
+          {/* Use the artwork as the coordinate system for its overlays. */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-[515/698] w-[min(100cqw,73.782cqh)] md:aspect-[1280/525] md:w-[max(100cqw,243.81cqh)] [container-type:inline-size]">
             <picture>
               <source
@@ -76,11 +136,6 @@ function ChartersUnionHero() {
             </picture>
 
             <div className="pointer-events-none absolute inset-0 text-center text-black">
-              <div aria-hidden="true" className="absolute inset-0 [&>span]:absolute [&>span]:bg-white [&>span]:shadow-[0_0_0.9cqw_0.6cqw_white]">
-                <span className="inset-x-[7%] top-[14.7%] h-[18.6%] md:inset-x-[37%] md:top-[33.2%] md:h-[4%]" />
-                <span className="hidden md:block md:inset-x-[33.7%] md:top-[41.7%] md:h-[7.3%]" />
-                <span className="hidden md:block md:inset-x-[31.9%] md:top-[50.7%] md:h-[7.1%]" />
-              </div>
               <div className="absolute inset-x-[5%] top-[14.8%] md:inset-x-[31.5%] md:top-[33.4%]">
                 <p className="font-serif text-[clamp(0.875rem,4cqw,1.5rem)] leading-tight font-bold italic md:text-[clamp(0.875rem,1.6cqw,2rem)]">
                   Making Accountants &amp; Marketers
@@ -92,31 +147,49 @@ function ChartersUnionHero() {
                   The process of planning, organizing, leading, and controlling an organization's resources to achieve its goals effectively.
                 </p>
               </div>
+
+              <div className="hidden md:block text-left leading-tight text-white [text-shadow:0_1px_3px_rgb(0_0_0/70%)]">
+                <div className="absolute bottom-[5.8%] left-[30.7%]">
+                  <p className="text-[1.5cqw] font-medium">Subhash Das</p>
+                  <p className="text-[1cqw]">CA, CPA(USA), CPA(AUS)</p>
+                </div>
+                <div className="absolute bottom-[6.1%] left-[58.8%]">
+                  <p className="text-[1.5cqw] font-medium">Abijiet Banerjee</p>
+                  <p className="text-[1cqw]">MBA(MIT), Ex CMO at Horizen</p>
+                </div>
+                <PlacementCard student="aqbal" className="bottom-[5.8%] left-[10.9%] text-[0.8cqw]" />
+                <PlacementCard student="susmita" className="bottom-[9.9%] right-[8.9%] text-[0.8cqw]" />
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Mobile Buttons */}
-        <div className="md:hidden absolute bottom-[8%] left-0 right-0 z-10 flex justify-center px-4 sm:px-4 md:px4">
-          <div className="flex flex-col gap-2 sm:gap-3 items-center justify-center w-full w-full">
+          {/* Mobile Buttons */}
+          <div className="md:hidden absolute bottom-[8%] left-0 right-0 z-10 flex justify-center px-4">
+            <div className="relative flex w-full flex-col items-center justify-center gap-2 sm:gap-3">
 
-            {/* JOIN WEBINAR BUTTON */}
-            <button
-              aria-label={heroData.cta.buttonAriaLabel}
-              onClick={() => download("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
-              className="w-full bg-[#B30437] hover:bg-[#222222] text-white cursor-pointer py-3 px-3 text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
-            >
-              {heroData.cta.buttonText}
-            </button>
+              <PlacementCard
+                student="susmita"
+                className="bottom-full mb-2 right-[max(0px,calc(47cqw_-_35.4cqh_-_1rem))] text-[clamp(0.625rem,min(2.3cqw,1.697cqh),0.875rem)]"
+              />
 
-            {/* TRACK CAREER BUTTON */}
-            <Link
-              href="/career-path"
-              className="inline-flex items-center justify-center w-full bg-white hover:bg-[#efefef] cursor-pointer text-black py-3 px-2 border border-black text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
-            >
-              Track Your Career Path
-            </Link>
+              {/* JOIN WEBINAR BUTTON */}
+              <button
+                aria-label={heroData.cta.buttonAriaLabel}
+                onClick={() => download("https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif", "charters-placement-report-2025.avif")}
+                className="w-full bg-[#B30437] hover:bg-[#222222] text-white cursor-pointer py-3 px-3 text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
+              >
+                {heroData.cta.buttonText}
+              </button>
 
+              {/* TRACK CAREER BUTTON */}
+              <Link
+                href="/career-path"
+                className="inline-flex items-center justify-center w-full bg-white hover:bg-[#efefef] cursor-pointer text-black py-3 px-2 border border-black text-[11px] sm:text-xs font-medium transition-all duration-300 whitespace-nowrap"
+              >
+                Track Your Career Path
+              </Link>
+
+            </div>
           </div>
         </div>
 
