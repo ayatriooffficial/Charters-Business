@@ -719,7 +719,6 @@ export const generateLocalBusinessSchemas = () =>
     name: `${SITE_NAME} - ${office.city}`,
     url: buildSiteUrl(`/contact#${id}`),
     image: DEFAULT_LOGO_URL,
-    telephone: office.telephone,
     email: officeEmail,
     parentOrganization: { "@id": ORGANIZATION_ID },
     address: officePostalAddress(office),

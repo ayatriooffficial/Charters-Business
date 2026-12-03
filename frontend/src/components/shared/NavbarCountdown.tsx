@@ -48,15 +48,6 @@ export default function NavbarCountdown({ enabled }: { enabled: boolean }) {
         <span className="text-[#ff3b30] font-bold text-[14px]">{countdown.seconds}</span>
         <span className="text-black text-[13px] font-medium">S</span>
       </div>
-      <span className="mx-1.5 text-black text-[13px] font-medium">|</span>
-      <span>Talk to Us:</span>
-      <a
-        href="tel:+918910204292"
-        className="font-bold text-[14px] text-[#222222] hover:text-black transition-colors"
-        onClick={(e) => e.stopPropagation()}
-      >
-        +91 8910204292
-      </a>
     </div>
   ) : (
     <p className="m-0">Loading Deadline...</p>

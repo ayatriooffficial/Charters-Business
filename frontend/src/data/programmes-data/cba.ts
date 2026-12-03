@@ -2042,8 +2042,6 @@ export const cba: Programme = {
     },
     advisor: {
       heading: "Ready to join ChartersUnion and take your first step towards success?",
-      buttonText: "Talk to an advisor",
-      phoneNumber: "+918910204292"
     }
   },
   certificateOverviewData: {

@@ -425,17 +425,6 @@ function Navbar() {
                 >
                   APPLY
                 </button>
-                <a
-                  href="tel:+918910204292"
-                  className="p-1.5 rounded-md hover:bg-gray-100/60 transition-colors duration-150 flex items-center justify-center"
-                  aria-label="Call us"
-                >
-                  <Image src="/Charters-icon/phone call.svg"
-                    alt="Phone Call"
-                    width={18}
-                    height={18}
-                    className="w-[18px] h-[18px]" />
-                </a>
                 <button
                   className="p-2 rounded-md hover:bg-gray-100/60 transition-colors duration-150 relative z-[9999]"
                   onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

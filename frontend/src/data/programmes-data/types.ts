@@ -391,8 +391,6 @@ export interface LayoutBannerConfig {
   };
   advisor: {
     heading: string;
-    buttonText: string;
-    phoneNumber: string;
   };
 }
 
