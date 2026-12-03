@@ -25,12 +25,13 @@ const Footer = () => {
     {
       title: "About us",
       links: [
+        { label: "About Us", href: "/about" },
         { label: "For Companies", href: "/contact" },
         { label: "Events", href: "/student-life" },
         { label: "Career Path", href: "/career-path" },
         { label: "Jobs", href: "/careers/jobs" },
         { label: "Blog", href: "/blogs" },
-        { label: "About Us", href: "/about" },
+        { label: "Contact Us", href: "/contact" },
       ],
     },
   ];
