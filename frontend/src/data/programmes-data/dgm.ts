@@ -15,7 +15,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
   ],
   skillsData: {
     previewSkills: ["Data-Driven Marketing", "SEO, GEO & AEO and ASO", "AI-Powered Content Strategy", "Growth Hack Strategy", "Social Media Strategy",
-      "Google/Meta Ads - Scale & Measure ROI", "Google My Business Profile", "Pear publishing", "Email & Whatsapp Automation",
+      "Google/Meta Ads - Scale & Measure ROI", "Google My Business Profile", "Peer publishing", "Email & Whatsapp Automation",
       "Analytics with Excel & Power BI", "Prompt Patterns", "Interviewing Skills", "Loyalty Programs", "Performance Measurement"],
     modalTitle: "Skills and tools you'll learn",
     modalSkillsGain: {
@@ -51,14 +51,14 @@ const dgmCurriculumSection: CurriculumSectionData = {
           { code: "MAST 201", title: "Understanding AI - Gen AI and Agentic AI; Assistive and Autonomous Marketing (ChatGPT, Claude and Priplexity)" },
           { code: "MAST 301", title: "Introduction of ai-driven customer understanding & journey mapping" },
           { code: "MAST 401", title: "Website UX Principles + Tools, domains, hosting, DNS, browsers - Designing Landing Pages that Convert" },
-          { code: "MAST 501", title: "AI-Powerd Graphic design for websites & social media calender (Canva, adobe)" },
+          { code: "MAST 501", title: "AI-Powered Graphic design for websites & social media calender (Canva, adobe)" },
         ],
         more: [
           { code: "SAMA 101", title: "Website plugins - Ai-chatbot, lead form, WhatsApp button" },
           { code: "SAMA 201", title: "Introduction of SEO, AEO & GEO difference with ranking factors" },
           { code: "SAMA 301", title: "On-Page SEO — Titles, Meta, Topic Clusters, internal links" },
           { code: "SAMA 401", title: "Keyword research & Search-intent mapping, Google trands analysis" },
-          { code: "FIFI 101", title: "AI-Powerd compititor Analysis, google (E-E-A-T) model & google penalizetion" },
+          { code: "FIFI 101", title: "AI-Powered competitor Analysis, google (E-E-A-T) model & google penalization" },
           { code: "PRTC 101", title: "Corporate english specking" },
           { code: "COMM 101", title: "Profesonal personal branding" },
           { code: "COMM 201", title: "Profesonal digital Networking" },
@@ -93,7 +93,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
       courses: {
         initial: [
           { code: "MAST 102", title: "Technical SEO, SERP, Keywords, On-Page SEO, Crawl engineering, Rendering,  Schema markup site speed, Core Web Vitals, sitemaps" },
-          { code: "MAST 202", title: "Off-Page SEO, SEO Analytics & Reporting, SEO-Led Growth, Knowledge graph, EEAT engineering, Topical maps, Compititor web analysis with AI" },
+          { code: "MAST 202", title: "Off-Page SEO, SEO Analytics & Reporting, SEO-Led Growth, Knowledge graph, EEAT engineering, Topical maps, Competitor web analysis with AI" },
           { code: "MAST 302", title: "Google Search Console & Tag Manager setup" },
           { code: "MAST 402", title: "Backlink building: white hat strategies" },
           { code: "MAST 502", title: "Locazation architecture & GBP domination" },
@@ -105,7 +105,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
           { code: "SAMA 402", title: "LinkedIn for personal branding & B2B" },
           { code: "FIFI 102", title: "Structure thinking" },
           { code: "PRTC 102", title: "Personal Video creator studio" },
-          { code: "COMM 102", title: "Body lunguage tranning" },
+          { code: "COMM 102", title: "Body language training" },
         ],
       },
       collaboration: [
@@ -153,7 +153,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
           { code: "SAMA 403", title: "Google Data Studio dashboards & reporting" },
           { code: "FIFI 103", title: "Mobile Marketing" },
           { code: "PRTC 103", title: "Viral Grwoth hack Gtrategy" },
-          { code: "COMM 103", title: "Leadershiph social impact tranning" },
+          { code: "COMM 103", title: "Leadership social impact training" },
           { code: "COMM 203", title: "Personal Video grwoth strategy creator studio" },
         ],
       },
@@ -241,7 +241,7 @@ const dgmCurriculumSection: CurriculumSectionData = {
           { code: "MAST 205", title: "Product listing optimization — titles, images, A+ content" },
           { code: "MAST 305", title: "Performance marketing for e-commerce (Shopping Ads)" },
           { code: "MAST 405", title: "Meta Catalog & dynamic product ads" },
-          { code: "MAST 505", title: "Influencer marketing & Pear Publishing — micro vs macro, ROI" },
+          { code: "MAST 505", title: "Influencer marketing & Peer Publishing — micro vs macro, ROI" },
         ],
         more: [
           { code: "SAMA 105", title: "AI tools — ChatGPT, Canva AI, Jasper, Copy.ai" },
@@ -458,7 +458,7 @@ export const dgm: Programme = {
     duration: "7 Month",
     details: [
       { label: "DURATION", value: "7 Month (~3 Months Foundation + 4 Months Internship)", dotColor: "bg-cyan-500" },
-      { label: "FORMAT", value: "~9 hrs/week, In-Class Tranning", dotColor: "bg-yellow-500" },
+      { label: "FORMAT", value: "~9 hrs/week, In-Class Training", dotColor: "bg-yellow-500" },
       {
         label: "ELIGIBILITY",
         value: "12th/Undergraduate(B.Tech, B.Sc, B.Com, B.A., BBA, BCA). No age limit",
@@ -1801,8 +1801,8 @@ export const dgm: Programme = {
     title: "What is the DGM™ (Digital Growth & Marketing) from ChartersUnion?",
     descriptionParagraphs: [
       "Today, brands use search engines, social media, paid advertising, email marketing, and content marketing to reach the right audience and drive business growth. Digital Marketing has changed the way businesses operate.",
-      "The Job-Ready AI-Poward Certificate in  DGM™ (Digital Growth & Marketing) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Poward English Communication, Personal Branding, Corporate Body Language and AI-poward Mock-interview, AI-ready Profile Base Jobs Search Engine.",
-      "3-month theory foundation + 4-month inclass faculty guided internship program teaches modern ai-readay marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
+      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
+      "3-month theory foundation + 4-month in-class faculty guided internship program teaches modern AI-ready marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
     ],
     whyChooseTitle: "Why Choose the Advanced Certificate in DGM™ (Digital Growth & Marketing)?",
     whyChooseDescription: "Right now, there is a huge demand for digital marketing professionals in the market. Those with the right skills can enter a dynamic marketing field. This program helps learners understand complete digital marketing skills while gaining practical experience with industry tools and live projects.",
@@ -2051,7 +2051,7 @@ export const dgm: Programme = {
         salary: "Campaign Planning"
       },
       {
-        role: "AI-Poward Content Marketing",
+        role: "AI-Powered Content Marketing",
         salary: "Business Understanding"
       },
       {

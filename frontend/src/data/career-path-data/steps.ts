@@ -17,7 +17,7 @@ export const entrySlide: CareerPathStep = {
         {
           label: "Fresher/Non-Tech",
           description:
-            "Looking to transition into AI-poward Job-Ready program from a non-technical background.",
+            "Looking to transition into AI-Powered Job-Ready program from a non-technical background.",
           score: 8,
         },
         {
