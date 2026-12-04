@@ -1,4 +1,5 @@
 import type { Programme, CurriculumSectionData } from "./types";
+import { programmeFeeFaq, sharedPricingCard } from "./pricing";
 import { cbaStudentCategories, cbaStudents } from "@/data/students";
 import { facultyMembers } from "@/data/faculty";
 
@@ -707,7 +708,7 @@ export const cba: Programme = {
         dotColor: "bg-pink-500",
       },
       { label: "INTERNSHIP", value: "Paid internship (Rs 5,000-Rs 75,000/month stipend)", dotColor: "bg-yellow-500" },
-      { label: "PROGRAM FEES", value: "Zero Cost EMI Easy Monthly Installments", dotColor: "bg-green-500" },
+      { label: "PROGRAM FEES", value: sharedPricingCard.total, dotColor: "bg-green-500" },
     ],
   },
 
@@ -1579,8 +1580,7 @@ export const cba: Programme = {
           {
             id: "fee-structure",
             question: "What is the course fee for the Certified Business Accountant (CBA™) program?",
-            answer:
-              "Tuition fees vary depending on the delivery mode. Flexible installment plans and No-Cost EMI options are available to make payments manageable.",
+            answer: programmeFeeFaq,
           },
           {
             id: "payment-options",
@@ -1686,13 +1686,7 @@ export const cba: Programme = {
       card2: "93% of students received full-time job offers before the end of their internship"
     },
 
-    // Renders the EMI value, payment months, and career tracks inside PricingTabs
     pricing: {
-      emiLabel: "Starting at",
-      primaryButton: { text: "Book a Free Demo" },
-      emiAmount: "₹3750",
-      emiMonths: "total ₹45000",
-      secondaryButton: { text: "VIEW EMI" },
       jobTracks: [
         { name: "Corporate Finance & Accounting" },
         { name: "Financial Planning & Analysis (FP&A)" },
@@ -1731,31 +1725,13 @@ export const cba: Programme = {
         scholarships: { title: "Assured Scholarships", subtitle: "After Free Trial" }
       },
       pricingCard: {
-        title: "CBA™ (Certified Business Accountant)",
-        highlightText: "₹3,750",
-        highlightSuffix: "/month",
-        startingAtLabel: "Starts at",
-        startingAtValue: "INR 3,500",
-        startingAtSuffix: "/month",
-        noCostEmiText: "Zero cost EMI options available.",
-        viewPlansLabel: "View Plans",
-        admissionFeeLabel: "Admission Fee (Non-Refundable)",
-        admissionFeeValue: "Rs. 1,000/-",
-        admissionGstText: "(Add GST) Rs. 4,500",
-        tuitionFeeLabel: "One Time Laptop Fee (Optional)",
-        tuitionFeeValue: "Rs. 6,000/-",
-        tuitionGstText: "(Add GST) Rs. 70,200",
-        totalLabel: "Total Programme Fee:",
-        totalValue: "INR 42,000/-",
+        ...sharedPricingCard,
         highlightFeatures: [
           "Live Instruction From CA/CMA & Big-4 Faculty",
           "Vibrant Community Across India, GCC & Singapore",
           "Hands-On Curriculum With Real Corporate Case Studies",
           "Official Certification In Business Accounting"
         ],
-        footerNote: "The Course Fee is payable through Net Banking and Credit/Debit Cards.",
-        ctaPrimary: "Book a Free Demo",
-        ctaSecondary: "VIEW EMI"
       }
     }
   },

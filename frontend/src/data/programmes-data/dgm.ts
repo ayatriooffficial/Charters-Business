@@ -1,4 +1,5 @@
 import type { Programme, CurriculumSectionData } from "./types";
+import { programmeFeeFaq, sharedPricingCard } from "./pricing";
 import { dgmStudentCategories, dgmStudents } from "@/data/students";
 import { facultyMembers } from "@/data/faculty";
 
@@ -462,7 +463,7 @@ export const dgm: Programme = {
         dotColor: "bg-pink-500",
       },
       { label: "INTERNSHIP", value: "Paid internship (Rs 5,000-Rs 75,000/month stipend)", dotColor: "bg-yellow-500" },
-      { label: "PROGRAM FEES", value: "Zero Cost EMI Easy Monthly Installments", dotColor: "bg-green-500" },
+      { label: "PROGRAM FEES", value: sharedPricingCard.total, dotColor: "bg-green-500" },
     ],
   },
 
@@ -1316,8 +1317,7 @@ export const dgm: Programme = {
           {
             id: "fee-structure",
             question: "What is the course fee for the Digital Growth & Marketing(DGM™) program?",
-            answer:
-              "Tuition fees vary depending on the delivery mode. Flexible installment plans and No-Cost EMI options are available to make payments manageable.",
+            answer: programmeFeeFaq,
           },
           {
             id: "payment-options",
@@ -1433,13 +1433,7 @@ export const dgm: Programme = {
       card2: "93% of students received full-time job offers before the end of their internship"
     },
 
-    // Renders the EMI value, payment months, and career tracks inside PricingTabs
     pricing: {
-      emiLabel: "Starting at",
-      primaryButton: { text: "Book a Free Demo" },
-      emiAmount: "₹3750",
-      emiMonths: "total ₹45000",
-      secondaryButton: { text: "VIEW EMI" },
       jobTracks: [
         { name: "SEO & Growth Marketing" },
         { name: "Brand & Product Management" },
@@ -1477,31 +1471,13 @@ export const dgm: Programme = {
         scholarships: { title: "Assured Scholarships", subtitle: "After Free Trial" }
       },
       pricingCard: {
-        title: "DGM™ (Digital Growth & Marketing)",
-        highlightText: "₹3,750",
-        highlightSuffix: "/month",
-        startingAtLabel: "Starts at",
-        startingAtValue: "INR 3,500",
-        startingAtSuffix: "/month",
-        noCostEmiText: "Zero cost EMI options available.",
-        viewPlansLabel: "View Plans",
-        admissionFeeLabel: "Admission Fee (Non-Refundable)",
-        admissionFeeValue: "Rs. 1,000/-",
-        admissionGstText: "(Add GST) Rs. 4,500",
-        tuitionFeeLabel: "One Time Laptop Fee (Optional)",
-        tuitionFeeValue: "Rs. 6,000/-",
-        tuitionGstText: "(Add GST) Rs. 70,200",
-        totalLabel: "Total Programme Fee:",
-        totalValue: "INR 42,000/-",
+        ...sharedPricingCard,
         highlightFeatures: [
           "Live Instruction From IIM Alumni & Ex-Flipkart/Zomato/PhonePe",
           "Vibrant Community Of Growth Marketers & Brand Builders",
           "Hands-On Curriculum With 12+ Live Marketing Campaigns",
           "Official Certification In Digital Growth & Marketing"
         ],
-        footerNote: "The Course Fee is payable through Net Banking and Credit/Debit Cards.",
-        ctaPrimary: "Book a Free Demo",
-        ctaSecondary: "VIEW EMI"
       }
     }
   },

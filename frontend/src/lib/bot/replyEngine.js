@@ -16,9 +16,11 @@ export default function replyEngine(question) {
     if (q.includes("fee") || q.includes("cost") || q.includes("emi")) {
       return `${program.name} Fees:
 
-EMI starts from ${program.fees.emi_start}
-No-cost EMI: ${program.fees.no_cost_emi}
-Success fee: ${program.fees.success_fee}
+Programme fee: ${program.fees.programme_fee}
+Total: ${program.fees.total_fee}
+Application fee: ${program.fees.application_fee}
+Installment 1: ${program.fees.seat_booking} (books your slot)
+Payment options: ${program.fees.payment_options}
 Scholarship: ${program.fees.scholarship}`;
     }
 

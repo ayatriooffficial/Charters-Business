@@ -1,4 +1,5 @@
 import type { Programme, CurriculumSectionData } from "./types";
+import { programmeFeeFaq, sharedPricingCard } from "./pricing";
 import { tbmStudentCategories, tbmStudents } from "@/data/students";
 
 // TBM — Technology & Business Management course data
@@ -1165,8 +1166,7 @@ export const tbm: Programme = {
           {
             id: "fee-structure",
             question: "What is the fee structure?",
-            answer:
-              "Executive MBA fees are higher than regular MBA reflecting the program's premium nature, experienced faculty, and executive facilities. Payment plans and corporate sponsorship options available. Many participants get employer sponsorship.",
+            answer: programmeFeeFaq,
           },
         ],
       },
@@ -1264,14 +1264,7 @@ export const tbm: Programme = {
       card2: "Industry Background of Participants"
     },
 
-    // Renders the EMI value, payment months, and career tracks inside PricingTabs
     pricing: {
-      emiLabel: "Starting at",
-      primaryButton: { text: "Book a Free Demo" },
-      emiAmount: "₹3750",
-      emiMonths: "total ₹45000",
-      secondaryButton: { text: "VIEW EMI" },
-
       jobTracks: [
         { name: "Product Management" },
         { name: "Tech Startup Scaling" },
@@ -1310,31 +1303,13 @@ export const tbm: Programme = {
         scholarships: { title: "Assured Scholarships", subtitle: "After Free Trial" }
       },
       pricingCard: {
-        title: "TBM™ (Technology & Business Management)",
-        highlightText: "₹3,750",
-        highlightSuffix: "/month",
-        startingAtLabel: "Starts at",
-        startingAtValue: "INR 22,200",
-        startingAtSuffix: "/month",
-        noCostEmiText: "No cost EMI options available.",
-        viewPlansLabel: "View Plans",
-        admissionFeeLabel: "Admission Fee (Non-Refundable)",
-        admissionFeeValue: "Rs. 30,000/-",
-        admissionGstText: "(Add GST) Rs. 5,400",
-        tuitionFeeLabel: "Tuition Fee",
-        tuitionFeeValue: "Rs. 4,90,000/-",
-        tuitionGstText: "(Add GST) Rs. 88,200",
-        totalLabel: "Total Programme Fee:",
-        totalValue: "INR 5,20,000 + GST",
+        ...sharedPricingCard,
         highlightFeatures: [
           "Live Instruction From IIM Alumni & Ex-Product Leaders",
           "Vibrant Community Of Tech Operators & Founders",
           "Hands-On Curriculum With Real Startup Builds",
           "Official Certification In Technology & Business Management"
         ],
-        footerNote: "The Course Fee is payable through Net Banking and Credit/Debit Cards.",
-        ctaPrimary: "Book a Free Demo",
-        ctaSecondary: "VIEW EMI"
       }
     }
   },

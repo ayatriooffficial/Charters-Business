@@ -153,7 +153,6 @@ export default async function ProgrammePage({
   const brochure = programme.layoutBanner?.brochure;
   const belowFoldProgramme = {
     slug: programme.slug,
-    card: { title: programme.card.title },
     trackRecord: {
       auditorText: programme.trackRecord.auditorText,
       stats: programme.trackRecord.stats,

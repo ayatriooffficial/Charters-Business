@@ -86,7 +86,5 @@ export function getCertificateSection(data: Programme["certificateOverviewData"]
 }
 
 export function getPricingCard(data: NonNullable<Programme["assets"]>["pricing"]["pricingCard"]) {
-  if (!data) return undefined;
-  const { highlightText, highlightSuffix, viewPlansLabel, highlightFeatures, ...visibleContent } = data;
-  return { ...visibleContent, highlightFeatures: (highlightFeatures ?? []).slice(0, 4) };
+  return data;
 }
