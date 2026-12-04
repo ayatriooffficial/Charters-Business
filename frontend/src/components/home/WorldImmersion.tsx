@@ -295,7 +295,7 @@ function WorldImmersion() {
             >
               {immersionData.map(({ location, flag }) => (
                 <div key={location} className="h-11 flex items-center justify-center">
-                  <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#B30437] bg-[#B30437] px-4 py-2 text-sm text-white">
+                  <span className="inline-flex items-center gap-2.5 whitespace-nowrap text-lg font-bold text-black">
                     <Image src={flag} alt="" width={28} height={20} className="h-5 w-7 object-cover" />
                     <span>{location}</span>
                   </span>
