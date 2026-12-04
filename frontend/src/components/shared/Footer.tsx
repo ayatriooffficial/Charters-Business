@@ -36,10 +36,10 @@ const Footer = () => {
   ];
 
   const socialLinks: { name: string; icon: string; href?: string }[] = [
-    { name: "Twitter", icon: "/Charters-icon/social-icon/twitter.svg" },
+    { name: "Twitter", icon: "/Charters-icon/social-icon/twitter.svg", href: "https://x.com/chartersunion" },
     { name: "Instagram", icon: "/Charters-icon/social-icon/instagram.svg", href: "https://www.instagram.com/chartersunion" },
     { name: "LinkedIn", icon: "/Charters-icon/social-icon/linkedln.svg", href: "https://www.linkedin.com/company/chartersunion" },
-    { name: "YouTube", icon: "/Charters-icon/social-icon/youtube.svg" },
+    { name: "YouTube", icon: "/Charters-icon/social-icon/youtube.svg", href: "https://www.youtube.com/@ChartersUnion" },
   ];
 
   return (

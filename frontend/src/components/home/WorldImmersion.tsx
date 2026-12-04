@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, memo, useRef, useEffect } from "react";
+import HighlightText from "../shared/HighlightObserver";
 import Image from "next/image";
 
 const immersionData = [
@@ -287,20 +288,22 @@ function WorldImmersion() {
             <span className="font-bold">
               7 International Markets.
             </span>
-            <span
-              className="inline-block h-[1.5em] overflow-hidden rounded-full bg-[#B30437] px-[0.7em] align-middle text-white text-[clamp(0.54rem,2.35vw,1.25rem)]"
-              role="img"
-              aria-label={`Internship markets: ${immersionData.map((d) => d.location).join(", ")}`}
-            >
-              <span className="wi-country-roller block" aria-hidden="true">
-                {[...immersionData, immersionData[0]].map(({ location, flag }, i) => (
-                  <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-white">
-                    <Image src={flag} alt="" width={28} height={20} className="h-[0.95em] w-[1.35em] shrink-0 object-cover" />
-                    <span>{location}</span>
-                  </span>
-                ))}
-              </span>
-            </span>
+
+            <HighlightText>
+              <span
+                className="inline-block h-[1.5em] overflow-hidden  px-[0.7em] align-middle text-black text-[clamp(0.54rem,2.35vw,1.25rem)]"
+                role="img"
+                aria-label={`Internship markets: ${immersionData.map((d) => d.location).join(", ")}`}
+              >
+                <span className="wi-country-roller block" aria-hidden="true">
+                  {[...immersionData, immersionData[0]].map(({ location, flag }, i) => (
+                    <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-black">
+                      <Image src={flag} alt="" width={28} height={20} className="h-[0.95em] w-[1.35em] shrink-0 object-cover" />
+                      <span>{location}</span>
+                    </span>
+                  ))}
+                </span>
+              </span></HighlightText>
             <span className="text-black">7 Business Culture.</span>
           </h2>
           <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">
