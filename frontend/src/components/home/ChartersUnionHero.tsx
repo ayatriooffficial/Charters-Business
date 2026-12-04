@@ -17,66 +17,6 @@ const heroData = {
   },
 };
 
-const placements = {
-  aqbal: {
-    name: "AQBAL H",
-    university: "Calcutta Uni",
-    role: "Associate Accountant",
-    employer: "Hub",
-    country: "United Arab Emirates",
-  },
-  susmita: {
-    name: "SUSMITA B",
-    university: "Techno India",
-    role: "Product Engineer",
-    employer: "mosaic WELLNESS",
-    country: "Singapore",
-  },
-} as const;
-
-function PlacementCard({ student, className }: {
-  student: keyof typeof placements;
-  className: string;
-}) {
-  const { name, university, role, employer, country } = placements[student];
-
-  return (
-    <div className={`pointer-events-none absolute w-[10em] rounded-[0.5em] bg-white p-[0.7em] text-left leading-tight text-black shadow-sm [text-shadow:none] ${className}`}>
-      <p className="font-bold">{name}</p>
-      <p className="mt-[0.25em] flex items-center gap-[0.4em] text-[0.68em]">
-        <span className="shrink-0">{university}</span>
-        <span aria-hidden="true">↗</span>
-        <span>{role}</span>
-      </p>
-      <p className="mt-[0.35em] flex items-center justify-between gap-[0.4em] font-bold">
-        {student === "aqbal" ? (
-          <span className="text-[1.55em] leading-none">{employer}</span>
-        ) : (
-          <span className="text-[0.95em] leading-none text-[#25604e]">
-            mosaic <span className="block text-[0.55em] tracking-wider">WELLNESS</span>
-          </span>
-        )}
-        <svg role="img" aria-label={country} viewBox="0 0 30 20" className="h-[1.1em] w-[1.65em] shrink-0">
-          {student === "aqbal" ? (
-            <>
-              <path fill="#fff" d="M0 0h30v20H0z" />
-              <path fill="#00843d" d="M0 0h30v7H0z" />
-              <path fill="#000" d="M0 13h30v7H0z" />
-              <path fill="#e4002b" d="M0 0h8v20H0z" />
-            </>
-          ) : (
-            <>
-              <path fill="#fff" d="M0 0h30v20H0z" />
-              <path fill="#ef3340" d="M0 0h30v10H0z" />
-              <path fill="#fff" d="M7 1.3a3.8 3.8 0 1 0 0 7.4 3.9 3.9 0 0 1 0-7.4ZM9 2h1v1H9zm2 2h1v1h-1zm-4 0h1v1H7zm1 3h1v1H8zm2 0h1v1h-1z" />
-            </>
-          )}
-        </svg>
-      </p>
-    </div>
-  );
-}
-
 function ChartersUnionHero() {
   const { download, downloadError } = useFileDownload();
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -157,21 +97,13 @@ function ChartersUnionHero() {
                   <p className="text-[1.5cqw] font-medium">Abijiet Banerjee</p>
                   <p className="text-[1cqw]">MBA(MIT), Ex CMO at Horizen</p>
                 </div>
-                <PlacementCard student="aqbal" className="bottom-[5.8%] left-[10.9%] text-[0.8cqw]" />
-                <PlacementCard student="susmita" className="bottom-[9.9%] right-[8.9%] text-[0.8cqw]" />
               </div>
             </div>
           </div>
 
           {/* Mobile Buttons */}
-          <div className="md:hidden absolute bottom-[8%] left-0 right-0 z-10 flex justify-center px-4">
+          <div className="md:hidden absolute bottom-[1%] left-0 right-0 z-10 flex justify-center px-4">
             <div className="relative flex w-full flex-col items-center justify-center gap-2 sm:gap-3">
-
-              <PlacementCard
-                student="susmita"
-                className="bottom-full mb-2 right-[max(0px,calc(47cqw_-_35.4cqh_-_1rem))] text-[clamp(0.625rem,min(2.3cqw,1.697cqh),0.875rem)]"
-              />
-
               {/* JOIN WEBINAR BUTTON */}
               <button
                 aria-label={heroData.cta.buttonAriaLabel}
