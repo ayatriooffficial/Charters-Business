@@ -426,9 +426,9 @@ function Navbar() {
                   APPLY
                 </button>
                 <a
-                  href="tel:+919810204292"
+                  href="tel:+918910204292"
                   className="p-1.5 rounded-md hover:bg-gray-100/60 transition-colors duration-150 flex items-center justify-center"
-                  aria-label="Call us at +91 9810204292"
+                  aria-label="Call us"
                 >
                   <Image src="/Charters-icon/phone call.svg"
                     alt="Phone Call"
