@@ -11,14 +11,6 @@ export const offices = {
     street: "8 Camac Street, Circus Avenue",
     region: "West Bengal",
     postalCode: "700017",
-    telephone: "+918910204292",
-  },
-  bangalore: {
-    city: "Bangalore",
-    street: "1st Floor, No 1, 4th Cross Road off Sarjapur Road, Kasavanahalli Village, Marathahalli",
-    region: "Karnataka",
-    postalCode: "560035",
-    telephone: "+918910204292",
   },
 };
 

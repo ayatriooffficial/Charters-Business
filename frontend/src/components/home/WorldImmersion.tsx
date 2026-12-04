@@ -2,7 +2,6 @@
 
 import { useState, memo, useRef, useEffect } from "react";
 import Image from "next/image";
-import HighlightText from "../shared/HighlightObserver";
 
 const immersionData = [
   {
@@ -185,26 +184,10 @@ const immersionData = [
 const FALLBACK_IMAGE = "/images/placeholder.webp";
 
 function WorldImmersion() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [offsetPercent, setOffsetPercent] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const slidesContainerRef = useRef<HTMLDivElement>(null);
-
-  const handleLocationClick = (index: number) => {
-    if (index === activeIndex) return;
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setActiveIndex(index);
-      // Reset slider when changing location
-      if (slidesContainerRef.current?.parentElement) {
-        slidesContainerRef.current.parentElement.scrollLeft = 0;
-      }
-      setIsTransitioning(false);
-    }, 300);
-  };
 
   const changeSlide = (direction: number): void => {
     if (isAnimating) return;
@@ -265,11 +248,13 @@ function WorldImmersion() {
     return () => scrollContainer.removeEventListener('scroll', handleScroll);
   }, []);
 
+
   const getSafeImageSrc = (imageSrc: string) => {
     return imageSrc && imageSrc.trim() !== "" ? imageSrc : FALLBACK_IMAGE;
   };
 
-  const active = immersionData[activeIndex] || immersionData[0];
+  // All seven markets show the same three India cards.
+  const active = immersionData[0];
 
   return (
     <section className="bg-white text-black pt-22 isolate mx-[0%]">
@@ -280,60 +265,52 @@ function WorldImmersion() {
             className="text-sm font-semibold text-[#B30437] tracking-wider mb-3"
             role="text"
           >
-            GLOBAL INTERNSHIP . GLOBAL JOB OPPORTUNITY{" "}
+            INTERNSHIP . GLOBAL JOB OPPORTUNITY
           </p>
-          <h2 className="leading-none px-[20px] text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
-            <HighlightText className=" font-bold">
+          {/* One row everywhere: heading + rolling flag/country + heading.
+              CSS animation (not JS interval / reduced-motion gate) so the
+              roll runs on desktop and phone alike. */}
+          <style>{`
+            @keyframes wi-country-roll {
+              0%, 9.52% { transform: translateY(0); }
+              14.28%, 23.8% { transform: translateY(-1.5em); }
+              28.57%, 38.09% { transform: translateY(-3em); }
+              42.85%, 52.38% { transform: translateY(-4.5em); }
+              57.14%, 66.66% { transform: translateY(-6em); }
+              71.42%, 80.95% { transform: translateY(-7.5em); }
+              85.71%, 95.23% { transform: translateY(-9em); }
+              100% { transform: translateY(-10.5em); }
+            }
+            .wi-country-roller { animation: wi-country-roll 12.6s ease-in-out infinite; will-change: transform; }
+          `}</style>
+          <h2 className="flex flex-nowrap items-center justify-center gap-[0.35em] whitespace-nowrap px-2 pb-[17px] font-bold leading-none text-black text-[clamp(0.58rem,2.65vw,2.1875rem)]">
+            <span className="font-bold">
               7 International Markets.
-            </HighlightText>
-            {" "} 7 Business Culture.
+            </span>
+            <span
+              className="inline-block h-[1.5em] overflow-hidden rounded-full bg-[#B30437] px-[0.7em] align-middle text-white text-[clamp(0.54rem,2.35vw,1.25rem)]"
+              role="img"
+              aria-label={`Internship markets: ${immersionData.map((d) => d.location).join(", ")}`}
+            >
+              <span className="wi-country-roller block" aria-hidden="true">
+                {[...immersionData, immersionData[0]].map(({ location, flag }, i) => (
+                  <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-white">
+                    <Image src={flag} alt="" width={28} height={20} className="h-[0.95em] w-[1.35em] shrink-0 object-cover" />
+                    <span>{location}</span>
+                  </span>
+                ))}
+              </span>
+            </span>
+            <span className="text-black">7 Business Culture.</span>
           </h2>
           <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">
             <strong>4 Months of your program</strong>, work you inside a real company — in <strong>India</strong> or across <strong>6 international markets</strong>. You are <strong>earning while learning</strong>, building a <strong>globally accepted portfolio</strong>.
           </p>
         </div>
 
-        {/* Location Navigation - Horizontal at top */}
-        <div aria-label="Locations">
-          <ul className="flex overflow-scroll scrollbar-hide sm:justify-center gap-1 sm:gap-3 md:gap-6">
-            {immersionData.map((d, i) => {
-              const isActive = i === activeIndex;
-              return (
-                <li key={d.location}>
-                  <button
-                    type="button"
-                    onClick={() => handleLocationClick(i)}
-                    className={`px-3 text-nowrap sm:px-4 py-2 transition-all focus-visible:outline-none focus-visible:border-b-2 focus-visible:border-[#B30437] text-sm ${isActive
-                      ? "text-black border-b-2 border-black"
-                      : "text-[#5f6368] hover:bg-gray-50"
-                      }`}
-                    aria-label={`${d.location} immersion`}
-                    aria-pressed={isActive}
-                  >
-                    <div className="flex items-center gap-2">
-
-                      <span>{d.location}</span>
-                      <Image
-                        src={d.flag}
-                        alt={d.location}
-                        width={28}
-                        height={20}
-                        className="w-7 h-5 object-cover"
-                      />
-                    </div>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
         {/* Content Section  */}
         <div className="w-full relative group">
-          <div
-            className={`transition-opacity duration-300 ${isTransitioning ? "opacity-0" : "opacity-100"
-              }`}
-          >
+          <div>
             <div className="relative w-full">
 
               <div className="w-full bg-gray-200 overflow-x-auto lg:overflow-x-visible scrollbar-hide snap-x snap-mandatory lg:snap-none scroll-smooth">
@@ -348,7 +325,7 @@ function WorldImmersion() {
                     { type: "social", data: active.social },
                   ].map((item, index) => (
                     <article
-                      key={`${item.type}-${activeIndex}`}
+                      key={item.type}
                       className="flex flex-col shrink-0 lg:shrink bg-white border-r border-t border-gray-200 min-h-[420px] lg:min-h-[480px] w-[85vw] sm:w-[calc(50%-0.25rem)] lg:flex-1 snap-center lg:snap-align-none hover:shadow-sm transition-shadow"
                     >
                       <div className="w-full mb-4 overflow-hidden">
@@ -358,7 +335,7 @@ function WorldImmersion() {
                             fill
                             sizes="160px"
                             className="object-cover"
-                            loading={activeIndex === 0 && index < 2 ? undefined : "lazy"}
+                            loading={index < 2 ? undefined : "lazy"}
                             quality={75}
                           />
                         </div>

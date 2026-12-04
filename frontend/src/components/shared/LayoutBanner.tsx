@@ -3,12 +3,11 @@
 import { useFileDownload } from "@/hooks/useFileDownload";
 import { useBrochureDownload } from "@/hooks/useBrochureDownload";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
 import BannerBlock from "./BannerBlock";
-import { useAuth } from "@/context/AuthContext";
 import dynamic from "next/dynamic";
 import type { LayoutBannerConfig } from "@/data/programmes-data/types";
 
@@ -24,7 +23,6 @@ interface LayoutBannerProps {
 
 export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) {
   const pathname = usePathname();
-  const { user } = useAuth();
 
   const [showLoginModal, setShowLoginModal] = useState(false);
 
@@ -35,20 +33,6 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
   const isCba = cleanPath.includes("certified-business-accountant");
   const isDgm = cleanPath.includes("digital-growth");
   const isTbm = cleanPath.includes("technology");
-
-  // Handle auto-call after login
-  useEffect(() => {
-    if (user) {
-      const pendingCall = sessionStorage.getItem("pendingAdvisorCall");
-      if (pendingCall) {
-        sessionStorage.removeItem("pendingAdvisorCall");
-        console.log("[LayoutBanner] User authenticated. Triggering advisor call.");
-        window.location.href = `tel:${pendingCall}`;
-        setShowLoginModal(false);
-        document.body.style.overflow = "";
-      }
-    }
-  }, [user]);
 
   // Label shown on the paper layer of the book animation on hover
   const imageHoverLabel =
@@ -76,14 +60,14 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
     imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
     imageAlt: "Charters Union Career Report 2025",
     heading: {
-      highlight1: " 97%'",
+      highlight1: " 93%'",
       text1: " of students secured full time job offer by their ",
       highlight2: "4",
       text2: "th month of Internship, with \nthe highest CTC being ",
       highlight3: " ₹12",
       text3: "lakhs/month."
     },
-    subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+    subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
     buttonText: "Placement Report",
     downloadUrl: "",
     downloadFilename: "charters-placement-report-2025.avif"
@@ -91,8 +75,6 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
 
   const fallbackAdvisor = {
     heading: "Ready to join ChartersUnion and take your first step towards success?",
-    buttonText: "Talk to an advisor",
-    phoneNumber: "+918910204292"
   };
 
   const currentBanner = type === "placement"
@@ -118,20 +100,6 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
   const handleDownloadBrochure = (e: React.MouseEvent) => {
     e.stopPropagation();
     downloadBrochure();
-  };
-
-  const handleCallAdvisor = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const phone = "phoneNumber" in currentBanner ? currentBanner.phoneNumber : "";
-    if (user) {
-      console.log("[LayoutBanner] Logged in user calling advisor");
-      window.location.href = `tel:${phone}`;
-    } else {
-      console.log("[LayoutBanner] Anonymous user click call. Prompting login.");
-      sessionStorage.setItem("pendingAdvisorCall", phone as string);
-      setShowLoginModal(true);
-      document.body.style.overflow = "hidden";
-    }
   };
 
   return (
@@ -182,19 +150,12 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
                     className="w-4 h-4 object-contain"
                   />
                 </button>
-              ) : type === "advisor" && "phoneNumber" in currentBanner ? (
-                <button
-                  onClick={handleCallAdvisor}
-                  className="bg-[#222222] cursor-pointer text-sm text-white px-8 py-2.5 font-semibold flex items-center gap-2 hover:bg-[#202124] transition-colors"
-                >
-                  <span>{currentBanner.buttonText}</span>
-                </button>
-              ) : (
+              ) : type === "brochure" ? (
                 brochure.downloadUrl && <button
                   onClick={handleDownloadBrochure}
                   className="bg-[#222222] cursor-pointer text-sm text-white px-8 py-2.5 font-semibold flex items-center gap-2 hover:bg-[#202124] transition-colors"
                 >
-                  <span>{currentBanner.buttonText}</span>
+                  <span>{brochure.buttonText}</span>
                   <img
                     loading="lazy" decoding="async"
                     src="/Charters-icon/download.svg"
@@ -204,7 +165,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
                     className="w-4 h-4 object-contain"
                   />
                 </button>
-              )
+              ) : null
             }
           />
         </div>

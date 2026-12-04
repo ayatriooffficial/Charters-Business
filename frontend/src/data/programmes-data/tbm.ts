@@ -1,4 +1,5 @@
 import type { Programme, CurriculumSectionData } from "./types";
+import { programmeFeeFaq, sharedPricingCard } from "./pricing";
 import { tbmStudentCategories, tbmStudents } from "@/data/students";
 
 // TBM — Technology & Business Management course data
@@ -785,7 +786,7 @@ export const tbm: Programme = {
       "Designed for working professionals: Weekend classes, online modules, and executive networking to accelerate your career to senior leadership roles.",
     stats: [
       { label: "Average CTC", value: "12 LPA" },
-      { label: "Placement Rate", value: "97%" },
+      { label: "Placement Rate", value: "93%" },
     ],
     alumniLabel: "Find our student at -",
     alumniCompanies: [
@@ -900,7 +901,7 @@ export const tbm: Programme = {
       highlight: "TBM™",
       suffix: "Certification",
     },
-    auditorText: "Our placement reports are audited by <strong>Zivanta Analytics</strong>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
+    auditorText: "Our placement reports are audited by <a href=\"https://zivanta-analytics.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
     accordions: [
       {
         id: "leadership",
@@ -1165,8 +1166,7 @@ export const tbm: Programme = {
           {
             id: "fee-structure",
             question: "What is the fee structure?",
-            answer:
-              "Executive MBA fees are higher than regular MBA reflecting the program's premium nature, experienced faculty, and executive facilities. Payment plans and corporate sponsorship options available. Many participants get employer sponsorship.",
+            answer: programmeFeeFaq,
           },
         ],
       },
@@ -1264,14 +1264,7 @@ export const tbm: Programme = {
       card2: "Industry Background of Participants"
     },
 
-    // Renders the EMI value, payment months, and career tracks inside PricingTabs
     pricing: {
-      emiLabel: "Starting at",
-      primaryButton: { text: "Book a Free Demo" },
-      emiAmount: "₹3750",
-      emiMonths: "total ₹45000",
-      secondaryButton: { text: "VIEW EMI" },
-
       jobTracks: [
         { name: "Product Management" },
         { name: "Tech Startup Scaling" },
@@ -1310,31 +1303,13 @@ export const tbm: Programme = {
         scholarships: { title: "Assured Scholarships", subtitle: "After Free Trial" }
       },
       pricingCard: {
-        title: "TBM™ (Technology & Business Management)",
-        highlightText: "₹3,750",
-        highlightSuffix: "/month",
-        startingAtLabel: "Starts at",
-        startingAtValue: "INR 22,200",
-        startingAtSuffix: "/month",
-        noCostEmiText: "No cost EMI options available.",
-        viewPlansLabel: "View Plans",
-        admissionFeeLabel: "Admission Fee (Non-Refundable)",
-        admissionFeeValue: "Rs. 30,000/-",
-        admissionGstText: "(Add GST) Rs. 5,400",
-        tuitionFeeLabel: "Tuition Fee",
-        tuitionFeeValue: "Rs. 4,90,000/-",
-        tuitionGstText: "(Add GST) Rs. 88,200",
-        totalLabel: "Total Programme Fee:",
-        totalValue: "INR 5,20,000 + GST",
+        ...sharedPricingCard,
         highlightFeatures: [
           "Live Instruction From IIM Alumni & Ex-Product Leaders",
           "Vibrant Community Of Tech Operators & Founders",
           "Hands-On Curriculum With Real Startup Builds",
           "Official Certification In Technology & Business Management"
         ],
-        footerNote: "The Course Fee is payable through Net Banking and Credit/Debit Cards.",
-        ctaPrimary: "Book a Free Demo",
-        ctaSecondary: "VIEW EMI"
       }
     }
   },
@@ -1598,14 +1573,14 @@ export const tbm: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       imageAlt: "Charters Union Career Report 2025",
       heading: {
-        highlight1: " 97%'",
+        highlight1: " 93%'",
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
         highlight3: " ₹12",
         text3: "lakhs/month."
       },
-      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       downloadFilename: "charters-placement-report-2025.avif"
@@ -1616,13 +1591,11 @@ export const tbm: Programme = {
       programName: "Technology & Business Management (TBM™)",
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
-      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-union-brochure_z98wkq.avif",
-      downloadFilename: "charters-tbm-brochure.avif"
+      downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986281/DGM_Digital_Growth_Marketing_efmume.pdf",
+      downloadFilename: "charters-dgm-brochure.pdf"
     },
     advisor: {
       heading: "Ready to join ChartersUnion and take your first step towards success?",
-      buttonText: "Talk to an advisor",
-      phoneNumber: "+918910204292"
     }
   }
   , certificateOverviewData: {
@@ -1640,7 +1613,7 @@ export const tbm: Programme = {
     offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
     offlineReasonsTitle: "Many learners prefer offline digital marketing classes because they offer:",
     programHighlights: [
-      "Globally recognized certificate from ChartersUnion",
+      "Certificate issued by Charters' Union",
       "Learn 70+ digital marketing tools",
       "Real brand case studies and live campaign practice",
       "Career mentorship with 1:1 guidance",
@@ -1692,12 +1665,12 @@ export const tbm: Programme = {
     ],
     careerTopJobRolesTitle: "Top Job Roles You Can Pursue:",
     certificationTitle: "Certification and Recognition",
-    certificationDescription: "When you complete the Advanced Certificate in AI-Powered Digital Marketing & Communication from ChartersUnion, you earn a respected qualification that highlights your understanding of digital marketing strategies, tools, and real-world applications.",
+    certificationDescription: "The certificate is issued by Charters' Union. The curriculum is aligned with CA/CPA/CMA/ACCA.",
     youWillReceiveTitle: "You Will Receive:",
     youWillReceive: [
       {
-        label: "Certificate of Completion from ChartersUnion",
-        text: "A globally recognized certificate that adds strong value to your resume."
+        label: "Certificate of Completion issued by Charters' Union",
+        text: "Awarded on completion of the programme."
       },
       {
         label: "Access to Career Services",

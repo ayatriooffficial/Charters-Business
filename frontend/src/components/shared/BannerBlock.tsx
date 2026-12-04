@@ -76,9 +76,11 @@ const BannerBlock: React.FC<BannerBlockProps> = ({
         </div>
       </div>
 
-      <div className="w-full md:w-auto mt-4 md:mt-0 flex justify-center md:justify-end">
-        {actionButton}
-      </div>
+      {actionButton && (
+        <div className="w-full md:w-auto mt-4 md:mt-0 flex justify-center md:justify-end">
+          {actionButton}
+        </div>
+      )}
     </div>
   );
 };

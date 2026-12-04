@@ -82,7 +82,6 @@ export default function ContactPage() {
                   <h3 className="font-semibold text-neutral-950">Charters&apos; Union - {office.city}</h3>
                   <address className="mt-1 max-w-md space-y-1 text-sm leading-relaxed text-neutral-700 not-italic">
                     <p>{formatOfficeAddress(office)}</p>
-                    <p>Call Us: <a href={`tel:${office.telephone}`} className={contactLink}>{formatIndianPhone(office.telephone)}</a></p>
                     <p>Email Us: <a href={`mailto:${officeEmail}`} className={contactLink}>{officeEmail}</a></p>
                   </address>
                   <a

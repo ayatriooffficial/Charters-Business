@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { formatIndianPhone, formatOfficeAddress, offices } from "@/lib/contact";
+import { formatOfficeAddress, offices } from "@/lib/contact";
 
 const Footer = () => {
   const footerSections: { title: string; links: { label: string; href?: string }[] }[] = [
@@ -25,12 +25,13 @@ const Footer = () => {
     {
       title: "About us",
       links: [
+        { label: "About Us", href: "/about" },
         { label: "For Companies", href: "/contact" },
         { label: "Events", href: "/student-life" },
         { label: "Career Path", href: "/career-path" },
         { label: "Jobs", href: "/careers/jobs" },
         { label: "Blog", href: "/blogs" },
-        { label: "About Us", href: "/about" },
+        { label: "Contact Us", href: "/contact" },
       ],
     },
   ];
@@ -70,13 +71,6 @@ const Footer = () => {
               {Object.entries(offices).map(([id, office]) => (
                 <address key={id} className="not-italic">
                   <p>{formatOfficeAddress(office)}</p>
-                  <a
-                    href={`tel:${office.telephone}`}
-                    aria-label={`Call the ${office.city} office at ${formatIndianPhone(office.telephone)}`}
-                    className="underline underline-offset-4 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2"
-                  >
-                    {formatIndianPhone(office.telephone)}
-                  </a>
                 </address>
               ))}
             </div>

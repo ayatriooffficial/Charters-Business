@@ -1,219 +1,132 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import Image from "next/image";
+import { useId, useState } from "react";
 import dynamic from "next/dynamic";
-import { ProgrammeAssetConfig, ScholarshipData } from "@/data/programmes";
-import Modal from "@/components/shared/Modal";
-import HighlightText from "@/components/shared/HighlightObserver";
+import type {
+  LayoutBannerConfig,
+  ProgrammePricingCard,
+  ProgrammePricingRow,
+  ScholarshipData,
+} from "@/data/programmes-data/types";
+import { useFileDownload } from "@/hooks/useFileDownload";
 
-const GlobalLoginModal = dynamic(
-    () => import("@/components/shared/GlobalLoginModal"),
-    { ssr: false, loading: () => <div /> }
-);
-
-
+const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), {
+  ssr: false,
+});
 
 interface PricingAndScholarshipSectionProps {
-    pricingCard?: Omit<
-        NonNullable<ProgrammeAssetConfig["pricing"]["pricingCard"]>,
-        "highlightText" | "highlightSuffix" | "viewPlansLabel"
-    >;
-    scholarships?: Pick<ScholarshipData, "id" | "title">[];
-    scholarshipConfig?: {
-        subtitle?: string;
-    };
-    imageAlt?: string;
+  pricingCard?: ProgrammePricingCard;
+  scholarships?: Pick<ScholarshipData, "id" | "title">[];
+  scholarshipConfig?: { subtitle?: string };
+  placementDownload?: Pick<LayoutBannerConfig["placement"], "downloadUrl" | "downloadFilename">;
 }
 
-const renderFooterWithBold = (text: string) => {
-    const parts = text.split(/(Net Banking|Credit\/Debit Cards)/g);
-    return parts.map((part, i) =>
-        /Net Banking|Credit\/Debit Cards/.test(part) ? (
-            <strong key={i} className="font-bold text-gray-900">
-                {part}
-            </strong>
-        ) : (
-            <React.Fragment key={i}>{part}</React.Fragment>
-        )
-    );
-};
+const cardHeadingClass = "text-sm font-semibold uppercase tracking-widest text-[#9b4917]";
+const buttonClass =
+  "flex-1 basis-48 cursor-pointer px-4 py-4 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b4917]";
 
-const PricingAndScholarshipSection: React.FC<PricingAndScholarshipSectionProps> = ({
-    pricingCard,
-    scholarships = [],
-    scholarshipConfig,
-    imageAlt = "Programme",
-}) => {
-    const [showLoginModal, setShowLoginModal] = useState(false);
-    const [showEmiModal, setShowEmiModal] = useState(false);
+function PricingRow({ label, value, note }: ProgrammePricingRow) {
+  return (
+    <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
+      <dt className="font-semibold">{label}</dt>
+      <dd className="text-right">
+        <span>{value}</span>
+        <p className="mt-0.5 text-sm leading-relaxed text-stone-600 sm:text-base">{note}</p>
+      </dd>
+    </div>
+  );
+}
 
-    const highlightFeatures = useMemo(
-        () => (pricingCard?.highlightFeatures || []).slice(0, 4),
-        [pricingCard]
-    );
+export default function PricingAndScholarshipSection({
+  pricingCard,
+  scholarships = [],
+  scholarshipConfig,
+  placementDownload,
+}: PricingAndScholarshipSectionProps) {
+  const titleId = useId();
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const { download, downloadError } = useFileDownload();
 
-    if (!pricingCard) {
-        return null;
-    }
+  if (!pricingCard) return null;
 
-    return (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white">
-            {/* LEFT — Hero image (50/50) */}
-            <div className="relative w-full min-h-[320px] sm:min-h-[420px] lg:min-h-[640px]">
-                <Image
-                    src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1786642832/chartersunion-student-build-ai-agent-for-scale_ifrulw.avif"
-                    alt={imageAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                />
+  return (
+    <section aria-labelledby={titleId} className="@container bg-[#f0ede7] text-stone-900">
+      <div className="p-5 sm:p-8 @5xl:p-12">
+        <div className="grid gap-8 @4xl:grid-cols-[minmax(0,1.13fr)_minmax(0,1fr)] @5xl:gap-12">
+          <div className="flex flex-col">
+            <h2 id={titleId} className="text-3xl leading-tight sm:text-4xl @5xl:text-[2.75rem]">
+              {pricingCard.title}
+            </h2>
+            <p className="mt-3 text-5xl font-bold leading-none tracking-tight @5xl:text-[4rem]">
+              {pricingCard.programmeFee}
+            </p>
+            <p className="mt-4 text-2xl font-bold sm:text-3xl">{pricingCard.total}</p>
+            <p className="mt-3 text-lg text-stone-700 sm:text-xl">{pricingCard.feeBreakdown}</p>
+            <ul role="list" className="mt-8 space-y-2.5 text-base font-semibold @5xl:mt-10 @5xl:text-lg">
+              {pricingCard.highlightFeatures.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+
+            <div className="mt-auto flex flex-wrap gap-4 pt-8">
+              <button
+                type="button"
+                onClick={() => setShowLoginModal(true)}
+                className={`${buttonClass} bg-black text-white hover:bg-stone-800`}
+              >
+                {pricingCard.ctaPrimary}
+              </button>
+              {placementDownload?.downloadUrl && (
+                <button
+                  type="button"
+                  onClick={() => void download(placementDownload.downloadUrl, placementDownload.downloadFilename)}
+                  className={`${buttonClass} bg-white text-[#9b4917] hover:bg-stone-100`}
+                >
+                  {pricingCard.ctaSecondary}
+                </button>
+              )}
             </div>
+          </div>
 
-            {/* RIGHT — Pricing card with everything inside */}
-            <div className="p-5 sm:p-6 lg:p-8 bg-white">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">
-                    {pricingCard.title}
-                </h2>
-
-                {/* Starts at + highlighted value (HighlightText sema effect) */}
-                <div className="mt-4 flex items-baseline gap-2 flex-wrap">
-                    <span className="text-base sm:text-lg font-semibold text-gray-900">
-                        {pricingCard.startingAtLabel}
-                    </span>
-                    <HighlightText className="font-bold text-xl sm:text-2xl">
-                        {pricingCard.startingAtValue}
-                    </HighlightText>
-                    {pricingCard.startingAtSuffix && (
-                        <span className="text-base sm:text-lg text-gray-900">
-                            {pricingCard.startingAtSuffix}
-                        </span>
-                    )}
-                </div>
-
-                {/* No-cost EMI + View Plans (non-clickable card for now) */}
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <span className="text-sm sm:text-base text-gray-700">
-                        {pricingCard.noCostEmiText}
-                    </span>
-                </div>
-
-                {/* Admission Fee | Tuition Fee */}
-                <div className="mt-6 grid grid-cols-2 gap-4 border-t border-dashed border-gray-300 pt-4">
-                    <div>
-                        <div className="text-sm text-gray-700">
-                            {pricingCard.admissionFeeLabel}
-                        </div>
-                        <div className="mt-1 text-lg font-bold text-gray-900">
-                            <HighlightText className="font-bold">
-                                {pricingCard.admissionFeeValue}
-                            </HighlightText>
-                        </div>
-                        {/* <div className="text-sm text-[#B30437] mt-1">
-                            {pricingCard.admissionGstText}
-                        </div> */}
-                    </div>
-                    <div className="border-l border-dashed border-gray-300 pl-4">
-                        <div className="text-sm text-gray-700">
-                            {pricingCard.tuitionFeeLabel}
-                        </div>
-                        <div className="mt-1 text-lg font-bold text-gray-900">
-                            <HighlightText className="font-bold">
-                                {pricingCard.tuitionFeeValue}
-                            </HighlightText>
-                        </div>
-                        {/* <div className="text-sm text-[#B30437] mt-1">
-                            {pricingCard.tuitionGstText}
-                        </div> */}
-                    </div>
-                </div>
-
-                {/* Total */}
-                <div className="mt-4 border-t border-dashed border-gray-300 pt-4 flex items-baseline gap-2 flex-wrap">
-                    <span className="text-base sm:text-lg font-semibold text-gray-900">
-                        {pricingCard.totalLabel}
-                    </span>
-                    <HighlightText className="font-bold text-xl sm:text-2xl">
-                        {pricingCard.totalValue}
-                    </HighlightText>
-                </div>
-
-                {/* 4 green-tick highlights */}
-                <ul className="mt-6 space-y-2">
-                    {highlightFeatures.map((line, i) => {
-                        const spaceIdx = line.indexOf(" ");
-                        const bold = spaceIdx === -1 ? line : line.slice(0, spaceIdx);
-                        const rest = spaceIdx === -1 ? "" : line.slice(spaceIdx + 1);
-                        return (
-                            <li key={i} className="flex items-start gap-2">
-
-                                <span className="text-sm sm:text-base text-gray-800">
-                                    <span className="font-semibold text-gray-900">{bold}</span>
-                                    {rest && <> {rest}</>}
-                                </span>
-                            </li>
-                        );
-                    })}
-                </ul>
-
-                {/* Optional: primary CTA + VIEW EMI */}
-                {(pricingCard.ctaPrimary || pricingCard.ctaSecondary) && (
-                    <div className="mt-6 flex flex-wrap gap-3">
-                        {pricingCard.ctaPrimary && (
-                            <button
-                                onClick={() => setShowLoginModal(true)}
-                                className="px-6 py-2 bg-[#1E8E3E] hover:bg-[#9a0330] text-white text-sm sm:text-base font-semibold cursor-pointer rounded"
-                            >
-                                {pricingCard.ctaPrimary}
-                            </button>
-                        )}
-                        {pricingCard.ctaSecondary && (
-                            <button
-                                onClick={() => setShowEmiModal(true)}
-                                className="px-6 py-2 border border-gray-900 text-gray-900 text-sm sm:text-base font-semibold cursor-pointer rounded"
-                            >
-                                {pricingCard.ctaSecondary}
-                            </button>
-                        )}
-                    </div>
-                )}
-
-                {/* Financial Aid heading */}
-                {scholarshipConfig?.subtitle && (
-                    <div className="mt-6 border-t border-dashed border-gray-300 pt-4">
-                        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight">
-                            {scholarshipConfig.subtitle}
-                        </h3>
-                    </div>
-                )}
-
-                {/* 4 static scholarship rows: green tick + title (no dropdown) */}
-                {scholarships.length > 0 && (
-                    <ul className="mt-4 space-y-2">
-                        {scholarships.slice(0, 4).map((scholarship) => (
-                            <li key={scholarship.id} className="flex items-start gap-2">
-                                <span className="text-sm sm:text-base text-gray-800">
-                                    <span >
-                                        {scholarship.title.split(" ").slice(0, 1).join(" ")}
-                                    </span>
-                                    {scholarship.title.split(" ").length > 1 && (
-                                        <>{scholarship.title.split(" ").slice(1).join(" ")}</>
-                                    )}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-
-                {/* FOOTER: dotted line + footerNote with "Net Banking" and "Credit/Debit Cards" bold */}
-                <div className="mt-6 border-t border-dashed border-gray-300 pt-4">
-                    <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
-                        {renderFooterWithBold(pricingCard.footerNote)}
-                    </p>
-                </div>
-            </div>
+          <div className="border border-stone-200 bg-white p-5 text-base sm:p-8 sm:text-lg @5xl:p-10">
+            <h3 className={cardHeadingClass}>{pricingCard.payment.title}</h3>
+            <dl className="mt-5 space-y-5 @5xl:space-y-6">
+              {pricingCard.payment.rows.map((row) => (
+                <PricingRow key={row.label} {...row} />
+              ))}
+            </dl>
+            <p className="mt-5 text-sm leading-relaxed text-stone-600 sm:text-base">
+              {pricingCard.payment.note}
+            </p>
+            <h3 className={`mt-4 border-t border-stone-200 pt-3 ${cardHeadingClass}`}>
+              {pricingCard.refund.title}
+            </h3>
+            <dl className="mt-5">
+              <PricingRow {...pricingCard.refund.row} />
+            </dl>
+          </div>
         </div>
-    );
-};
 
-export default PricingAndScholarshipSection;
+        {(scholarshipConfig?.subtitle || scholarships.length > 0) && (
+          <div className="mt-8 border-t border-stone-300 pt-6">
+            {scholarshipConfig?.subtitle && (
+              <h3 className="text-xl font-bold sm:text-2xl">{scholarshipConfig.subtitle}</h3>
+            )}
+            {scholarships.length > 0 && (
+              <ul role="list" className="mt-4 space-y-2 text-sm text-stone-800 sm:text-base">
+                {scholarships.map(({ id, title }) => (
+                  <li key={id}>{title}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+
+      {downloadError}
+      {showLoginModal && (
+        <GlobalLoginModal isOpen={showLoginModal} onClose={() => setShowLoginModal(false)} />
+      )}
+    </section>
+  );
+}

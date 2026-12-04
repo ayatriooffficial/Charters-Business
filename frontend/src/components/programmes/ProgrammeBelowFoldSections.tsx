@@ -41,7 +41,6 @@ type BelowFoldProgramme = Pick<
   };
   certificateOverviewData?: ComponentProps<typeof CertificateOverview>["data"];
   pricingCard?: ComponentProps<typeof PricingAndScholarshipSection>["pricingCard"];
-  card: Pick<Programme["card"], "title">;
   trackRecord: Omit<Programme["trackRecord"], "companyLogos">;
   degreeProgram: Omit<Programme["degreeProgram"], "academicPartners" | "immersions">;
   scholarships: Pick<Programme["scholarships"][number], "id" | "title">[];
@@ -111,7 +110,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
             pricingCard={programme.pricingCard}
             scholarships={programme.scholarships}
             scholarshipConfig={programme.scholarshipConfig}
-            imageAlt={`${programme.card.title} - Classroom`}
+            placementDownload={programme.layoutBanner?.placement}
           />
         </SectionWrapper>
       </LazyMount>

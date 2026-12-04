@@ -110,6 +110,7 @@ export const organizationSchema = {
   "@type": "EducationalOrganization",
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
+  legalName: "Charters' Union",
   alternateName: [SITE_BRAND_NAME],
   url: SITE_URL,
   logo: {
@@ -719,7 +720,6 @@ export const generateLocalBusinessSchemas = () =>
     name: `${SITE_NAME} - ${office.city}`,
     url: buildSiteUrl(`/contact#${id}`),
     image: DEFAULT_LOGO_URL,
-    telephone: office.telephone,
     email: officeEmail,
     parentOrganization: { "@id": ORGANIZATION_ID },
     address: officePostalAddress(office),

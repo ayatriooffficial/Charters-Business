@@ -29,7 +29,7 @@ export interface DropdownData {
 export interface ProgrammeCardData {
   image: string;
   hasVideo: boolean;
-  rating: {
+  rating?: {
     score: number;
     reviews: number;
   };
@@ -99,7 +99,7 @@ export interface HeroData {
       name?: string;
       badge?: string;
       students: string;
-      rating: number;
+      rating?: number;
       stars?: string;
     };
     bottomLeft: {
@@ -391,8 +391,6 @@ export interface LayoutBannerConfig {
   };
   advisor: {
     heading: string;
-    buttonText: string;
-    phoneNumber: string;
   };
 }
 
@@ -512,8 +510,6 @@ export interface ProgrammeAssetConfig {
     card2: string;
   };
   pricing: {
-    emiAmount: string;
-    emiMonths: string;
     jobTracks: {
       name: string;
       badge?: string;
@@ -543,13 +539,6 @@ export interface ProgrammeAssetConfig {
       title: string;
       linkText: string;
     };
-    emiLabel?: string;
-    primaryButton?: {
-      text: string;
-    };
-    secondaryButton?: {
-      text: string;
-    };
     seatsLeft?: {
       prefix: string;
       suffix: string;
@@ -563,27 +552,31 @@ export interface ProgrammeAssetConfig {
       totalLoanAmount: string | number;
     }[];
     scholarshipBannerIcon?: string;
-    pricingCard?: {
-      title: string;
-      highlightText: string;
-      highlightSuffix?: string;
-      startingAtLabel: string;
-      startingAtValue: string;
-      startingAtSuffix?: string;
-      noCostEmiText: string;
-      viewPlansLabel: string;
-      admissionFeeLabel: string;
-      admissionFeeValue: string;
-      admissionGstText: string;
-      tuitionFeeLabel: string;
-      tuitionFeeValue: string;
-      tuitionGstText: string;
-      totalLabel: string;
-      totalValue: string;
-      highlightFeatures: string[];
-      footerNote: string;
-      ctaPrimary?: string;
-      ctaSecondary?: string;
-    };
+    pricingCard?: ProgrammePricingCard;
+  };
+}
+
+export interface ProgrammePricingRow {
+  label: string;
+  value: string;
+  note: string;
+}
+
+export interface ProgrammePricingCard {
+  title: string;
+  programmeFee: string;
+  total: string;
+  feeBreakdown: string;
+  highlightFeatures: string[];
+  ctaPrimary: string;
+  ctaSecondary: string;
+  payment: {
+    title: string;
+    rows: ProgrammePricingRow[];
+    note: string;
+  };
+  refund: {
+    title: string;
+    row: ProgrammePricingRow;
   };
 }

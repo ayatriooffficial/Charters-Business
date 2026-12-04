@@ -113,9 +113,11 @@ const OneSpaceForEveryTeam = () => {
 
               {/* Quote Section */}
               <blockquote className="space-y-2 lg:space-y-4">
-                <p className="font-semibold text-[14px] sm:text-[22px] md:text-[22px] lg:text-[26px]text-black leading-relaxed">
-                  &ldquo;{currentTestimonial.quote}&rdquo;
-                </p>
+                {currentTestimonial.quote.trim() && (
+                  <p className="font-semibold text-[14px] sm:text-[22px] md:text-[22px] lg:text-[26px] text-black leading-relaxed">
+                    &ldquo;{currentTestimonial.quote}&rdquo;
+                  </p>
+                )}
                 <div>
                   <cite className="text-xs sm:text-sm text-gray-600">
                     &ldquo;{currentTestimonial.author}&rdquo;
@@ -180,7 +182,7 @@ const OneSpaceForEveryTeam = () => {
               Company Testimonials
             </h2>
             <div className="flex overflow-x-auto scrollbar-none sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-3 divide-x divide-gray-200 sm:divide-x-0 mx-auto snap-x snap-mandatory pb-2">
-              {filteredTestimonials.slice(0, 3).map((testimonial, index) => (
+              {filteredTestimonials.slice(0, 3).map((testimonial) => (
                 <button
                   key={testimonial.id}
                   onClick={() => setActiveTestimonial(testimonial.id)}
@@ -204,14 +206,11 @@ const OneSpaceForEveryTeam = () => {
                       testimonial.logo
                     )}
                   </div>
-                  <p className="text-xs text-gray-600 leading-relaxed">
-                    {index === 0 &&
-                      `"${testimonial.quote.substring(0, 50)}..."`}
-                    {index === 1 &&
-                      `"${testimonial.quote.substring(0, 50)}..."`}
-                    {index === 2 &&
-                      `"${testimonial.quote.substring(0, 50)}..."`}
-                  </p>
+                  {testimonial.quote.trim() && (
+                    <p className="text-xs text-gray-600 leading-relaxed">
+                      {`"${testimonial.quote.substring(0, 50)}..."`}
+                    </p>
+                  )}
                 </button>
               ))}
             </div>

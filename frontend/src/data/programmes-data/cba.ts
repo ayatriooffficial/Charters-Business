@@ -1,4 +1,5 @@
 import type { Programme, CurriculumSectionData } from "./types";
+import { programmeFeeFaq, sharedPricingCard } from "./pricing";
 import { cbaStudentCategories, cbaStudents } from "@/data/students";
 import { facultyMembers } from "@/data/faculty";
 
@@ -607,7 +608,7 @@ export const cba: Programme = {
     stats: [
       { value: "24", label: "MONTHS" },
       { value: "150+", label: "COMPANIES" },
-      { value: "97%", label: "PLACEMENT RATE" },
+      { value: "93%", label: "PLACEMENT RATE" },
     ],
     link: "/CBA™ (Certified Business Accountant)",
     imageUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784310544/class-of-CBA_Certified_Business_Accountant_v6p16o.avif",
@@ -652,7 +653,7 @@ export const cba: Programme = {
     description:
       "AI-Ready curriculum build on USCMA, ACCA, ICAI, and Harvard Case Study based Corporate Accounting. 1:1 mentorship.  Paid internship in 7 countries.",
     stats: [
-      { label: "97.7% Avg Placement", value: "93%" },
+      { label: "93% Avg Placement", value: "93%" },
       { label: "100% Paid Internship", value: "150+" },
     ],
     alumniLabel: "Find our student at -",
@@ -706,8 +707,8 @@ export const cba: Programme = {
         value: "12th/Undergraduate(B.Tech, B.Sc, B.Com, B.A., BBA, BCA). No age limit",
         dotColor: "bg-pink-500",
       },
-      { label: "INTERNSHIP", value: "100% Faculty guided internship", dotColor: "bg-yellow-500" },
-      { label: "PROGRAM FEES", value: "Zero Cost EMI Easy Monthly Installments", dotColor: "bg-green-500" },
+      { label: "INTERNSHIP", value: "Paid internship (Rs 5,000-Rs 75,000/month stipend)", dotColor: "bg-yellow-500" },
+      { label: "PROGRAM FEES", value: sharedPricingCard.total, dotColor: "bg-green-500" },
     ],
   },
 
@@ -765,13 +766,13 @@ export const cba: Programme = {
       highlight: "CBA™",
       suffix: "(Certified Business Accountant)",
     },
-    auditorText: "Our placement reports are audited by <strong>Zivanta Analytics</strong>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
+    auditorText: "Our placement reports are audited by <a href=\"https://zivanta-analytics.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
     accordions: [
       {
         id: "placement",
         title: "Outstanding Placement Record and Career Support",
         items: [
-          "**97% placement** rate with top companies across consulting, finance, and technology sectors",
+          "**93% placement** rate with top companies across consulting, finance, and technology sectors",
           "**3.05x average salary** jump post-MBA with CTC ranging from 1-3LPA",
           "Alumni at **Google, Amazon, Deloitte, McKinsey, Goldman Sachs** in leadership positions",
           "**300+ recruiting partners** including Fortune 500 companies and unicorn startups",
@@ -1502,7 +1503,7 @@ export const cba: Programme = {
             id: "internship-stipend",
             question: "Is the CBA™ internship paid, and how much stipend can I expect?",
             answer:
-              "Yes, the internship is paid. Students earn a competitive monthly stipend while working on real accounting and finance projects for corporate clients.",
+              "Yes, the internship is paid, with a stipend of Rs 5,000-Rs 75,000 per month. Company allocation is based on first-term performance: students scoring above 65% in the first term are eligible for top companies, and the top 4 students go to MNCs.",
           },
           {
             id: "international-internships",
@@ -1538,13 +1539,13 @@ export const cba: Programme = {
             id: "placement-record",
             question: "What is the placement success rate for CBA™ graduates?",
             answer:
-              "Over 97% of CBA™ students secure full-time job offers by their 4th month of internship, achieving an average salary increase of 2.35x.",
+              "93% of CBA™ students secure full-time job offers by their 4th month of internship, achieving an average salary increase of 2.35x.",
           },
           {
             id: "placement-guarantee",
             question: "Do you guarantee placements?",
             answer:
-              "While we cannot guarantee placements, our track record shows that 97% of students receive job offers with significant salary improvements. We provide extensive support and opportunities, but final placement depends on individual performance, skills, and market conditions. Students must actively participate in the placement process and maintain good academic standing.",
+              "While we cannot guarantee placements, our track record shows that 93% of students receive job offers with significant salary improvements. We provide extensive support and opportunities, but final placement depends on individual performance, skills, and market conditions. Students must actively participate in the placement process and maintain good academic standing.",
           },
           {
             id: "placement-companies",
@@ -1579,8 +1580,7 @@ export const cba: Programme = {
           {
             id: "fee-structure",
             question: "What is the course fee for the Certified Business Accountant (CBA™) program?",
-            answer:
-              "Tuition fees vary depending on the delivery mode. Flexible installment plans and No-Cost EMI options are available to make payments manageable.",
+            answer: programmeFeeFaq,
           },
           {
             id: "payment-options",
@@ -1683,16 +1683,10 @@ export const cba: Programme = {
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
       card1: "Paid Internship in 557+ Companies Across 7 Countries",
-      card2: "97% student got full time jobs offer before end Internship"
+      card2: "93% of students received full-time job offers before the end of their internship"
     },
 
-    // Renders the EMI value, payment months, and career tracks inside PricingTabs
     pricing: {
-      emiLabel: "Starting at",
-      primaryButton: { text: "Book a Free Demo" },
-      emiAmount: "₹3750",
-      emiMonths: "total ₹45000",
-      secondaryButton: { text: "VIEW EMI" },
       jobTracks: [
         { name: "Corporate Finance & Accounting" },
         { name: "Financial Planning & Analysis (FP&A)" },
@@ -1731,31 +1725,13 @@ export const cba: Programme = {
         scholarships: { title: "Assured Scholarships", subtitle: "After Free Trial" }
       },
       pricingCard: {
-        title: "CBA™ (Certified Business Accountant)",
-        highlightText: "₹3,750",
-        highlightSuffix: "/month",
-        startingAtLabel: "Starts at",
-        startingAtValue: "INR 3,500",
-        startingAtSuffix: "/month",
-        noCostEmiText: "Zero cost EMI options available.",
-        viewPlansLabel: "View Plans",
-        admissionFeeLabel: "Admission Fee (Non-Refundable)",
-        admissionFeeValue: "Rs. 1,000/-",
-        admissionGstText: "(Add GST) Rs. 4,500",
-        tuitionFeeLabel: "One Time Laptop Fee(Optional)",
-        tuitionFeeValue: "Rs. 6,000/-",
-        tuitionGstText: "(Add GST) Rs. 70,200",
-        totalLabel: "Total Programme Fee:",
-        totalValue: "INR 42,000/-",
+        ...sharedPricingCard,
         highlightFeatures: [
           "Live Instruction From CA/CMA & Big-4 Faculty",
           "Vibrant Community Across India, GCC & Singapore",
           "Hands-On Curriculum With Real Corporate Case Studies",
           "Official Certification In Business Accounting"
         ],
-        footerNote: "The Course Fee is payable through Net Banking and Credit/Debit Cards.",
-        ctaPrimary: "Book a Free Demo",
-        ctaSecondary: "VIEW EMI"
       }
     }
   },
@@ -2019,14 +1995,14 @@ export const cba: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       imageAlt: "Charters Union Career Report 2025",
       heading: {
-        highlight1: " 97%'",
+        highlight1: " 93%'",
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
         highlight3: " ₹12",
         text3: "lakhs/month."
       },
-      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       downloadFilename: "charters-placement-report-2025.avif"
@@ -2042,8 +2018,6 @@ export const cba: Programme = {
     },
     advisor: {
       heading: "Ready to join ChartersUnion and take your first step towards success?",
-      buttonText: "Talk to an advisor",
-      phoneNumber: "+918910204292"
     }
   },
   certificateOverviewData: {
@@ -2061,7 +2035,7 @@ export const cba: Programme = {
     offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
     offlineReasonsTitle: "Many learners prefer offline digital marketing classes because they offer:",
     programHighlights: [
-      "Globally recognized certificate from ChartersUnion",
+      "Certificate issued by Charters' Union",
       "Learn 70+ digital marketing tools",
       "Real brand case studies and live campaign practice",
       "Career mentorship with 1:1 guidance",
@@ -2113,12 +2087,12 @@ export const cba: Programme = {
     ],
     careerTopJobRolesTitle: "Top Job Roles You Can Pursue:",
     certificationTitle: "Certification and Recognition",
-    certificationDescription: "When you complete the Advanced Certificate in AI-Powered Digital Marketing & Communication from ChartersUnion, you earn a respected qualification that highlights your understanding of digital marketing strategies, tools, and real-world applications.",
+    certificationDescription: "The certificate is issued by Charters' Union. The curriculum is aligned with CA/CPA/CMA/ACCA.",
     youWillReceiveTitle: "You Will Receive:",
     youWillReceive: [
       {
-        label: "Certificate of Completion from ChartersUnion",
-        text: "A globally recognized certificate that adds strong value to your resume."
+        label: "Certificate of Completion issued by Charters' Union",
+        text: "Awarded on completion of the programme."
       },
       {
         label: "Access to Career Services",

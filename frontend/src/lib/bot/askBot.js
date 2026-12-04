@@ -66,9 +66,11 @@ function getFactReply(question, program) {
     return `
 ## 💰 ${program.name} — Fee Details
 
-• **EMI Starts:** ${program.fees.emi_start}  
-• **EMI Duration:** ${program.fees.emi_duration}  
-• **No-Cost EMI:** ${program.fees.no_cost_emi}  
+• **Programme fee:** ${program.fees.programme_fee}
+• **Total:** ${program.fees.total_fee}
+• **Application fee:** ${program.fees.application_fee}
+• **Installment 1:** ${program.fees.seat_booking} (books your slot)
+• **Payment options:** ${program.fees.payment_options}
 • **Scholarship:** ${program.fees.scholarship}
 
 ${admissionFooter()}
@@ -199,9 +201,9 @@ STRICT RULES:
 • If asked about availability/options, answer clearly.
 • Answer general questions (e.g. "fees", "placements", "ROI", "salary", "admission process", "eligibility") by comparing/summarizing info across ALL available programs (MBA/CBA, PGDM/DGM, and Executive/TBM) to provide a complete and informative answer. Do not say information is not available when general fees/placements/ROI are asked; extract them from the database and compare them.
 • Specifically:
-  - **ROI (Return on Investment):** If the user asks about ROI, MBA ROI, or PGDM ROI, explain it clearly using the program fee/EMI structure (EMI starts at ₹5,555/month, up to ₹16,000 scholarships, success fee, and seat booking ₹2,000) versus the outstanding placement outcomes (Average CTC: MBA/CBA is **26.5 LPA** with 3.05x average jump; PGDM/DGM is **24.5 LPA** with 2.5x hike; Executive/TBM is **38.5 LPA** with 1.8x increase). Point out the program durations: PGDM/DGM is **7 months**, MBA/CBA is **2 years**, Executive/TBM is **12 months**. Highlight that the short durations paired with high salaries yield an outstanding ROI.
-  - **Fees:** Outline the EMI structure, no-cost EMI options, seat booking, scholarships, and success fees for each program.
-  - **Placements:** Show placement rates (97% for MBA/CBA, 92% for PGDM/DGM, 98% promotion rate for Executive/TBM) and Average CTCs/Salary ranges.
+  - **ROI (Return on Investment):** If the user asks about ROI, MBA ROI, or PGDM ROI, explain it clearly using the confirmed fees and payment options from the program data versus the outstanding placement outcomes (Average CTC: MBA/CBA is **26.5 LPA** with 3.05x average jump; PGDM/DGM is **24.5 LPA** with 2.5x hike; Executive/TBM is **38.5 LPA** with 1.8x increase). Point out the program durations: PGDM/DGM is **7 months**, MBA/CBA is **2 years**, Executive/TBM is **12 months**. Highlight that the short durations paired with high salaries yield an outstanding ROI.
+  - **Fees:** Give the programme fee, all-in total, separate application fee, seat booking installment, and payment options from the program data.
+  - **Placements:** Show placement rates (93% for MBA/CBA, 93% for PGDM/DGM, 93% for Executive/TBM) and Average CTCs/Salary ranges.
 • If the information is not present in the context at all, politely state: "I can help with programs, fees, placements, or admissions."
 
 STRICT FORMAT RULES:
