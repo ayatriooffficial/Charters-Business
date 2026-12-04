@@ -186,25 +186,10 @@ const FALLBACK_IMAGE = "/images/placeholder.webp";
 
 function WorldImmersion() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [offsetPercent, setOffsetPercent] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const slidesContainerRef = useRef<HTMLDivElement>(null);
-
-  const handleLocationClick = (index: number) => {
-    if (index === activeIndex) return;
-
-    setIsTransitioning(true);
-    setTimeout(() => {
-      setActiveIndex(index);
-      // Reset slider when changing location
-      if (slidesContainerRef.current?.parentElement) {
-        slidesContainerRef.current.parentElement.scrollLeft = 0;
-      }
-      setIsTransitioning(false);
-    }, 300);
-  };
 
   const changeSlide = (direction: number): void => {
     if (isAnimating) return;
@@ -265,11 +250,22 @@ function WorldImmersion() {
     return () => scrollContainer.removeEventListener('scroll', handleScroll);
   }, []);
 
+
+  // One country pill rolls vertically between the heading lines.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % immersionData.length);
+    }, 1800);
+    return () => clearInterval(id);
+  }, []);
+
   const getSafeImageSrc = (imageSrc: string) => {
     return imageSrc && imageSrc.trim() !== "" ? imageSrc : FALLBACK_IMAGE;
   };
 
-  const active = immersionData[activeIndex] || immersionData[0];
+  // All seven markets show the same three India cards.
+  const active = immersionData[0];
 
   return (
     <section className="bg-white text-black pt-22 isolate mx-[0%]">
@@ -280,123 +276,44 @@ function WorldImmersion() {
             className="text-sm font-semibold text-[#B30437] tracking-wider mb-3"
             role="text"
           >
-            GLOBAL INTERNSHIP . GLOBAL JOB OPPORTUNITY{" "}
+            INTERNSHIP . GLOBAL JOB OPPORTUNITY
           </p>
-          <h2 className="leading-none px-[20px] text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
-            <HighlightText className=" font-bold">
+          <h2 className="leading-none px-[20px] text-black text-2xl sm:text-3xl md:text-[35px] font-bold">
+            <HighlightText className="font-bold">
               7 International Markets.
             </HighlightText>
-            {" "} 7 Business Culture.
+          </h2>
+          <div
+            className="h-11 overflow-hidden my-2"
+            role="img"
+            aria-label={`Internship markets: ${immersionData.map((d) => d.location).join(", ")}`}
+          >
+            <div
+              className="transition-transform duration-700 ease-out motion-reduce:transition-none"
+              style={{ transform: `translateY(-${activeIndex * 44}px)` }}
+              aria-hidden="true"
+            >
+              {immersionData.map(({ location, flag }) => (
+                <div key={location} className="h-11 flex items-center justify-center">
+                  <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#B30437] bg-[#B30437] px-4 py-2 text-sm text-white">
+                    <Image src={flag} alt="" width={28} height={20} className="h-5 w-7 object-cover" />
+                    <span>{location}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <h2 className="leading-none px-[20px] text-[#B30437] text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+            7 Business Culture.
           </h2>
           <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">
             <strong>4 Months of your program</strong>, work you inside a real company — in <strong>India</strong> or across <strong>6 international markets</strong>. You are <strong>earning while learning</strong>, building a <strong>globally accepted portfolio</strong>.
           </p>
         </div>
 
-        <div className="immersion-marquee" role="group" aria-label="Locations">
-          <div className="immersion-marquee-track">
-            {[false, true].map((duplicate) => (
-              <ul
-                key={duplicate ? "duplicate" : "original"}
-                className="immersion-marquee-list flex items-center justify-between gap-3 px-1.5 py-2"
-                aria-hidden={duplicate || undefined}
-              >
-                {immersionData.map(({ location, flag }, index) => {
-                  const isActive = index === activeIndex;
-
-                  return (
-                    <li key={location}>
-                      <button
-                        type="button"
-                        tabIndex={duplicate ? -1 : undefined}
-                        onMouseDown={duplicate ? (event) => event.preventDefault() : undefined}
-                        onClick={() => handleLocationClick(index)}
-                        aria-pressed={isActive}
-                        className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] sm:px-4 ${isActive
-                          ? "border-[#B30437] bg-[#B30437] text-white"
-                          : "border-gray-200 bg-white text-[#5f6368] hover:bg-gray-50"
-                          }`}
-                      >
-                        <Image
-                          src={flag}
-                          alt=""
-                          width={28}
-                          height={20}
-                          className="h-5 w-7 object-cover"
-                        />
-                        <span>{location}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            ))}
-          </div>
-        </div>
-
-        <style jsx>{`
-          .immersion-marquee {
-            overflow: clip;
-          }
-
-          .immersion-marquee-track {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(max-content, 1fr));
-            width: max-content;
-            min-width: 200%;
-            animation: immersion-marquee-scroll 32s linear infinite;
-          }
-
-          .immersion-marquee:hover .immersion-marquee-track,
-          .immersion-marquee:active .immersion-marquee-track,
-          .immersion-marquee:focus-within .immersion-marquee-track {
-            animation-play-state: paused;
-          }
-
-          /* Return the original controls to normal flow for keyboard navigation. */
-          .immersion-marquee:has(:focus-visible) {
-            overflow-x: auto;
-          }
-
-          .immersion-marquee:has(:focus-visible) .immersion-marquee-track {
-            display: flex;
-            min-width: 100%;
-            animation: none;
-          }
-
-          .immersion-marquee:has(:focus-visible) .immersion-marquee-list[aria-hidden] {
-            display: none;
-          }
-
-          @media (prefers-reduced-motion: reduce) {
-            .immersion-marquee {
-              overflow-x: auto;
-            }
-
-            .immersion-marquee-track {
-              display: flex;
-              min-width: 100%;
-              animation: none;
-            }
-
-            .immersion-marquee-list[aria-hidden] {
-              display: none;
-            }
-          }
-
-          @keyframes immersion-marquee-scroll {
-            to {
-              transform: translateX(-50%);
-            }
-          }
-        `}</style>
-
         {/* Content Section  */}
         <div className="w-full relative group">
-          <div
-            className={`transition-opacity duration-300 ${isTransitioning ? "opacity-0" : "opacity-100"
-              }`}
-          >
+          <div>
             <div className="relative w-full">
 
               <div className="w-full bg-gray-200 overflow-x-auto lg:overflow-x-visible scrollbar-hide snap-x snap-mandatory lg:snap-none scroll-smooth">
@@ -411,7 +328,7 @@ function WorldImmersion() {
                     { type: "social", data: active.social },
                   ].map((item, index) => (
                     <article
-                      key={`${item.type}-${activeIndex}`}
+                      key={item.type}
                       className="flex flex-col shrink-0 lg:shrink bg-white border-r border-t border-gray-200 min-h-[420px] lg:min-h-[480px] w-[85vw] sm:w-[calc(50%-0.25rem)] lg:flex-1 snap-center lg:snap-align-none hover:shadow-sm transition-shadow"
                     >
                       <div className="w-full mb-4 overflow-hidden">
@@ -421,7 +338,7 @@ function WorldImmersion() {
                             fill
                             sizes="160px"
                             className="object-cover"
-                            loading={activeIndex === 0 && index < 2 ? undefined : "lazy"}
+                            loading={index < 2 ? undefined : "lazy"}
                             quality={75}
                           />
                         </div>
