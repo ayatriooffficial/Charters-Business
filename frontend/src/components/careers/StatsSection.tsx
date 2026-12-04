@@ -64,8 +64,15 @@ const REPORTS = [
   },
 ];
 
-const VERIFICATION_TEXT =
-  "These placement reports have been verified & audited by Zivanta Analytics, an auditor for IIM placement report.";
+const VERIFICATION_TEXT = (
+  <>
+    These placement reports have been verified &amp; audited by{" "}
+    <a href="https://zivanta-analytics.com/" target="_blank" rel="noopener noreferrer" className="underline">
+      Zivanta Analytics
+    </a>
+    , an auditor for IIM placement report.
+  </>
+);
 
 const ECONOMICS_ARTICLE = {
   href: "#",

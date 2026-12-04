@@ -29,7 +29,7 @@ export interface DropdownData {
 export interface ProgrammeCardData {
   image: string;
   hasVideo: boolean;
-  rating: {
+  rating?: {
     score: number;
     reviews: number;
   };
@@ -99,7 +99,7 @@ export interface HeroData {
       name?: string;
       badge?: string;
       students: string;
-      rating: number;
+      rating?: number;
       stars?: string;
     };
     bottomLeft: {

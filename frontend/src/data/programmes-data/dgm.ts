@@ -361,7 +361,7 @@ export const dgm: Programme = {
       { value: "24", label: "MONTHS" },
       { value: "200+", label: "CASE STUDIES" },
       { value: "250+", label: "COMPANIES" },
-      { value: "92%", label: "SUCCESS RATE" },
+      { value: "93%", label: "SUCCESS RATE" },
     ],
     link: "/post-graduate-diploma-in-management",
     imageUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784310639/class-of-DGM_Digital_Growth_Marketing_kilwdn.avif",
@@ -371,7 +371,6 @@ export const dgm: Programme = {
   card: {
     image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784310639/class-of-DGM_Digital_Growth_Marketing_kilwdn.avif",
     hasVideo: false,
-    rating: { score: 4.7, reviews: 1876 },
     title: "DGM™(Digital Growth & Marketing)",
     level: "Certified",
     certificateType: "Corporate Certificate",
@@ -407,7 +406,7 @@ export const dgm: Programme = {
     description:
       "Learn AI-Ready SEO, Email Marketing, Data Driven Growth, Run a Live Paid Campaign for a Real Business + Google Digital | Meta Blueprint | HubSpot - Framework Aligned Curriculum + 4-Month Paid Internship.",
     stats: [
-      { label: "99.3% Avg Placement", value: "7.5 LPA" },
+      { label: "93% Avg Placement", value: "7.5 LPA" },
       { label: "+3X Internship Offer Per Student", value: "97%" },
     ],
     alumniLabel: "Find our student at -",
@@ -442,12 +441,10 @@ export const dgm: Programme = {
       topRight: {
         badge: "Live Sessions",
         students: "1,800+",
-        rating: 4.7,
-        stars: "★★★★★",
       },
       bottomLeft: {
         label: "Placement Rate",
-        percentage: "92%",
+        percentage: "93%",
         subLabel: "Career Growth",
         ctcIncrease: "↗ 2.5x Salary Hike",
       },
@@ -464,7 +461,7 @@ export const dgm: Programme = {
         value: "12th/Undergraduate(B.Tech, B.Sc, B.Com, B.A., BBA, BCA). No age limit",
         dotColor: "bg-pink-500",
       },
-      { label: "INTERNSHIP", value: "100% Faculty guided internship", dotColor: "bg-yellow-500" },
+      { label: "INTERNSHIP", value: "Paid internship (Rs 5,000-Rs 75,000/month stipend)", dotColor: "bg-yellow-500" },
       { label: "PROGRAM FEES", value: "Zero Cost EMI Easy Monthly Installments", dotColor: "bg-green-500" },
     ],
   },
@@ -475,7 +472,7 @@ export const dgm: Programme = {
       { value: "24.5", unit: "LPA", label: "Average CTC" },
       { value: "2.5", unit: "x", label: "Average CTC Jump" },
       { value: "15-40", unit: "LPA", label: "CTC Salary Range" },
-      { value: "92", unit: "%", label: "Students Placed" },
+      { value: "93", unit: "%", label: "Students Placed" },
     ],
     experienceData: [
       { label: "0-1 YRS", value: 12, percentage: "12%" },
@@ -523,13 +520,13 @@ export const dgm: Programme = {
       highlight: "DGM™",
       suffix: "Certification",
     },
-    auditorText: "Our placement reports are audited by <strong>Zivanta Analytics</strong>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
+    auditorText: "Our placement reports are audited by <a href=\"https://zivanta-analytics.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
     accordions: [
       {
         id: "placement",
         title: "Outstanding Placement Record and Career Support",
         items: [
-          "**99.3% placement** rate with top companies across diverse industries",
+          "**93% placement** rate with top companies across diverse industries",
           "**2.5x average salary** jump DGM™ Certified with CTC ranging from 5-12.7 LPA",
           "Alumni at **Flipkart, TCS, Infosys, Wipro, Zomato, Ayatrio** in managerial roles",
           "**250+ recruiting partners** including IT giants, consulting firms, and FMCG companies",
@@ -1242,7 +1239,7 @@ export const dgm: Programme = {
             id: "internship-stipend",
             question: "Is the DGM™ internship paid, and how much stipend can I expect?",
             answer:
-              "Yes, the internship is paid. Students earn a competitive monthly stipend while working on real accounting and finance projects for corporate clients.",
+              "Yes, the internship is paid, with a stipend of Rs 5,000-Rs 75,000 per month. Company allocation is based on first-term performance: students scoring above 65% in the first term are eligible for top companies, and the top 4 students go to MNCs.",
           },
           {
             id: "international-internships",
@@ -1278,13 +1275,13 @@ export const dgm: Programme = {
             id: "placement-record",
             question: "What is the placement success rate for DGM™ graduates?",
             answer:
-              "Over 97% of DGM™ students secure full-time job offers by their 4th month of internship, achieving an average salary increase of 2.35x.",
+              "93% of DGM™ students secure full-time job offers by their 4th month of internship, achieving an average salary increase of 2.35x.",
           },
           {
             id: "placement-guarantee",
             question: "Do you guarantee placements?",
             answer:
-              "While we cannot guarantee placements, our track record shows that 97% of students receive job offers with significant salary improvements. We provide extensive support and opportunities, but final placement depends on individual performance, skills, and market conditions. Students must actively participate in the placement process and maintain good academic standing.",
+              "While we cannot guarantee placements, our track record shows that 93% of students receive job offers with significant salary improvements. We provide extensive support and opportunities, but final placement depends on individual performance, skills, and market conditions. Students must actively participate in the placement process and maintain good academic standing.",
           },
           {
             id: "placement-companies",
@@ -1433,7 +1430,7 @@ export const dgm: Programme = {
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
       card1: "Paid Internship in 557+ Companies Across 7 Countries",
-      card2: "97% student got full time jobs offer before end Internship"
+      card2: "93% of students received full-time job offers before the end of their internship"
     },
 
     // Renders the EMI value, payment months, and career tracks inside PricingTabs
@@ -1491,7 +1488,7 @@ export const dgm: Programme = {
         admissionFeeLabel: "Admission Fee (Non-Refundable)",
         admissionFeeValue: "Rs. 1,000/-",
         admissionGstText: "(Add GST) Rs. 4,500",
-        tuitionFeeLabel: "One Time Laptop Fee(Optional)",
+        tuitionFeeLabel: "One Time Laptop Fee (Optional)",
         tuitionFeeValue: "Rs. 6,000/-",
         tuitionGstText: "(Add GST) Rs. 70,200",
         totalLabel: "Total Programme Fee:",
@@ -1770,14 +1767,14 @@ export const dgm: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
       imageAlt: "Charters Union Career Report 2025",
       heading: {
-        highlight1: " 97%'",
+        highlight1: " 93%'",
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
         highlight3: " ₹12",
         text3: "lakhs/month."
       },
-      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
       downloadFilename: "charters-placement-report-2025.avif"
@@ -1810,7 +1807,7 @@ export const dgm: Programme = {
     offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
     offlineReasonsTitle: "Many learners prefer offline digital marketing classes because they offer:",
     programHighlights: [
-      "Globally recognized certificate from ChartersUnion",
+      "Certificate issued by Charters' Union",
       "Learn 70+ digital marketing tools",
       "Real brand case studies and live campaign practice",
       "Career mentorship with 1:1 guidance",
@@ -1856,12 +1853,12 @@ export const dgm: Programme = {
     ],
     careerTopJobRolesTitle: "Top Job Roles You Can Pursue:",
     certificationTitle: "Certification and Recognition",
-    certificationDescription: "When you complete the Advanced Certificate in AI-Powered Digital Marketing & Communication from ChartersUnion, you earn a respected qualification that highlights your understanding of digital marketing strategies, tools, and real-world applications.",
+    certificationDescription: "The certificate is issued by Charters' Union. The curriculum is aligned with CA/CPA/CMA/ACCA.",
     youWillReceiveTitle: "You Will Receive:",
     youWillReceive: [
       {
-        label: "Certificate of Completion from ChartersUnion",
-        text: "A globally recognized certificate that adds strong value to your resume."
+        label: "Certificate of Completion issued by Charters' Union",
+        text: "Awarded on completion of the programme."
       },
       {
         label: "Access to Career Services",

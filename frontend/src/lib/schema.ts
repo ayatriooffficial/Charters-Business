@@ -110,6 +110,7 @@ export const organizationSchema = {
   "@type": "EducationalOrganization",
   "@id": ORGANIZATION_ID,
   name: SITE_NAME,
+  legalName: "Charters' Union",
   alternateName: [SITE_BRAND_NAME],
   url: SITE_URL,
   logo: {

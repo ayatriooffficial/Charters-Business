@@ -785,7 +785,7 @@ export const tbm: Programme = {
       "Designed for working professionals: Weekend classes, online modules, and executive networking to accelerate your career to senior leadership roles.",
     stats: [
       { label: "Average CTC", value: "12 LPA" },
-      { label: "Placement Rate", value: "97%" },
+      { label: "Placement Rate", value: "93%" },
     ],
     alumniLabel: "Find our student at -",
     alumniCompanies: [
@@ -900,7 +900,7 @@ export const tbm: Programme = {
       highlight: "TBM™",
       suffix: "Certification",
     },
-    auditorText: "Our placement reports are audited by <strong>Zivanta Analytics</strong>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
+    auditorText: "Our placement reports are audited by <a href=\"https://zivanta-analytics.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
     accordions: [
       {
         id: "leadership",
@@ -1598,14 +1598,14 @@ export const tbm: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       imageAlt: "Charters Union Career Report 2025",
       heading: {
-        highlight1: " 97%'",
+        highlight1: " 93%'",
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
         highlight3: " ₹12",
         text3: "lakhs/month."
       },
-      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+      subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
       buttonText: "Placement Report",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784611644/charters-placement-report-2026_gyuu4p.avif",
       downloadFilename: "charters-placement-report-2025.avif"
@@ -1638,7 +1638,7 @@ export const tbm: Programme = {
     offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
     offlineReasonsTitle: "Many learners prefer offline digital marketing classes because they offer:",
     programHighlights: [
-      "Globally recognized certificate from ChartersUnion",
+      "Certificate issued by Charters' Union",
       "Learn 70+ digital marketing tools",
       "Real brand case studies and live campaign practice",
       "Career mentorship with 1:1 guidance",
@@ -1690,12 +1690,12 @@ export const tbm: Programme = {
     ],
     careerTopJobRolesTitle: "Top Job Roles You Can Pursue:",
     certificationTitle: "Certification and Recognition",
-    certificationDescription: "When you complete the Advanced Certificate in AI-Powered Digital Marketing & Communication from ChartersUnion, you earn a respected qualification that highlights your understanding of digital marketing strategies, tools, and real-world applications.",
+    certificationDescription: "The certificate is issued by Charters' Union. The curriculum is aligned with CA/CPA/CMA/ACCA.",
     youWillReceiveTitle: "You Will Receive:",
     youWillReceive: [
       {
-        label: "Certificate of Completion from ChartersUnion",
-        text: "A globally recognized certificate that adds strong value to your resume."
+        label: "Certificate of Completion issued by Charters' Union",
+        text: "Awarded on completion of the programme."
       },
       {
         label: "Access to Career Services",

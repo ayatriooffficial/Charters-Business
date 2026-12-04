@@ -60,14 +60,14 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
     imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
     imageAlt: "Charters Union Career Report 2025",
     heading: {
-      highlight1: " 97%'",
+      highlight1: " 93%'",
       text1: " of students secured full time job offer by their ",
       highlight2: "4",
       text2: "th month of Internship, with \nthe highest CTC being ",
       highlight3: " ₹12",
       text3: "lakhs/month."
     },
-    subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by MarketQuation.",
+    subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
     buttonText: "Placement Report",
     downloadUrl: "",
     downloadFilename: "charters-placement-report-2025.avif"

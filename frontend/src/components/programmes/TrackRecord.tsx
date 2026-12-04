@@ -172,7 +172,7 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
                 <span dangerouslySetInnerHTML={{ __html: boldText(data.auditorText) }} />
               ) : (
                 <>
-                  Our placement reports are audited by <strong>Zivanta Analytics</strong>, auditor for IIM and follow the IPRS Revision 2.2 framework for
+                  Our placement reports are audited by <a href="https://zivanta-analytics.com/" target="_blank" rel="noopener noreferrer"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for
                   transparent and consistent compensation data.
                 </>
               )}
