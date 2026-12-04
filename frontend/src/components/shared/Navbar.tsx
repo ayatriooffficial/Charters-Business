@@ -260,11 +260,12 @@ function Navbar() {
                 className="absolute left-1/2 -translate-x-1/2 flex text-[13px] text-[#0F1419] font-semibold items-center whitespace-nowrap cursor-pointer"
               >
                 <NavbarCountdown enabled={isMounted} />
-                <span className="mx-2 text-black opacity-[0.5] font-normal">|</span>
+                <span className="mx-1.5 text-black text-[13px] font-medium">|</span>
+                <span>Talk to Us:</span>
                 <a
                   href="tel:+918910204292"
                   onClick={(e) => e.stopPropagation()}
-                  className="cursor-pointer hover:text-[#B30437] transition-colors"
+                  className="font-bold text-[14px] text-[#222222] hover:text-black transition-colors"
                   aria-label="Call us at +91 8910204292"
                 >
                   +91 8910204292

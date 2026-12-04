@@ -11,6 +11,11 @@ import { desktopHeroImage, desktopHeroMedia, mobileHeroImage, mobileHeroSrcSet }
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
 const heroData = {
+
+  availableBadge: "Available Now",
+  title: "Job-Oriented Accounting & Digital Marketing Courses with Paid Internship in kolkata",
+  description:
+    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
   cta: {
     buttonText: "Placement Report",
     buttonAriaLabel: "2025 Placement Report",
@@ -29,6 +34,9 @@ function ChartersUnionHero() {
         className="relative w-full h-auto overflow-hidden"
         aria-labelledby="hero-heading"
       >
+        <h1 id="hero-heading" className="sr-only">
+          {heroData.title}
+        </h1>
         {/* Banner */}
         <button
           type="button"
@@ -68,7 +76,7 @@ function ChartersUnionHero() {
                 sizes="100vw"
                 width={515}
                 height={698}
-                alt=""
+                alt="Job-Oriented Accounting & Digital Marketing Courses in Kolkata with a Paid Internship"
                 fetchPriority="high"
                 decoding="sync"
                 className="absolute inset-0 h-full w-full"
@@ -80,9 +88,9 @@ function ChartersUnionHero() {
                 <p className="font-serif text-[clamp(0.875rem,4cqw,1.5rem)] leading-tight font-bold italic md:text-[clamp(0.875rem,1.6cqw,2rem)]">
                   Making Accountants &amp; Marketers
                 </p>
-                <h1 id="hero-heading" className="mt-[2.5cqw] font-serif text-[clamp(1.375rem,7.5cqw,2.75rem)] leading-none font-bold italic md:mt-[1.35cqw] md:text-[clamp(1.5rem,2.9cqw,3.75rem)]">
+                <h2 id="hero-heading" className="mt-[2.5cqw] font-serif text-[clamp(1.375rem,7.5cqw,2.75rem)] leading-none font-bold italic md:mt-[1.35cqw] md:text-[clamp(1.5rem,2.9cqw,3.75rem)]">
                   AI-Powered Job-Ready
-                </h1>
+                </h2>
                 <p className="mx-auto mt-[2.4cqw] max-w-[83cqw] text-[clamp(0.6875rem,2.55cqw,1rem)] leading-tight md:mt-[1.05cqw] md:text-[clamp(0.6875rem,1.2cqw,1.375rem)]">
                   The process of planning, organizing, leading, and controlling an organization's resources to achieve its goals effectively.
                 </p>

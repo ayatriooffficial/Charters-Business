@@ -8,9 +8,10 @@ export const officeEmail = "info@chartersunion.com";
 export const offices = {
   kolkata: {
     city: "Kolkata",
-    street: "8 Camac Street, Circus Avenue",
+    street: "3rd Floor, Shantiniketan Building, 8 Camac Street",
     region: "West Bengal",
     postalCode: "700017",
+    telephone: "+918910204292",
   },
 };
 

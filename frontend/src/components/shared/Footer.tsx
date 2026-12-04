@@ -17,9 +17,10 @@ const Footer = () => {
     {
       title: "Innovation",
       links: [
-        { label: "On-class internship" },
-        { label: "i-Lab Entrepreneurship" },
-        { label: "Student research program" },
+        { label: "On-class Internship" },
+        { label: "Charters AI Labs" },
+        { label: "I-Lab Entrepreneurship" },
+        { label: "Student Research Program" },
       ],
     },
     {
@@ -27,10 +28,8 @@ const Footer = () => {
       links: [
         { label: "About Us", href: "/about" },
         { label: "For Companies", href: "/contact" },
-        { label: "Events", href: "/student-life" },
         { label: "Career Path", href: "/career-path" },
         { label: "Jobs", href: "/careers/jobs" },
-        { label: "Blog", href: "/blogs" },
         { label: "Contact Us", href: "/contact" },
       ],
     },
