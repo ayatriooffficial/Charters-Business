@@ -182,8 +182,6 @@ const immersionData = [
   },
 ];
 
-const visibleLocations = immersionData.filter(({ location }) => location === "India");
-const hasMultipleLocations = visibleLocations.length > 1;
 const FALLBACK_IMAGE = "/images/placeholder.webp";
 
 function WorldImmersion() {
@@ -271,7 +269,7 @@ function WorldImmersion() {
     return imageSrc && imageSrc.trim() !== "" ? imageSrc : FALLBACK_IMAGE;
   };
 
-  const active = visibleLocations[activeIndex] || visibleLocations[0];
+  const active = immersionData[activeIndex] || immersionData[0];
 
   return (
     <section className="bg-white text-black pt-22 isolate mx-[0%]">
@@ -296,14 +294,14 @@ function WorldImmersion() {
         </div>
 
         <div className="immersion-marquee" role="group" aria-label="Locations">
-          <div className={hasMultipleLocations ? "immersion-marquee-track" : "flex justify-center"}>
-            {(hasMultipleLocations ? [false, true] : [false]).map((duplicate) => (
+          <div className="immersion-marquee-track">
+            {[false, true].map((duplicate) => (
               <ul
                 key={duplicate ? "duplicate" : "original"}
                 className="immersion-marquee-list flex items-center justify-between gap-3 px-1.5 py-2"
                 aria-hidden={duplicate || undefined}
               >
-                {visibleLocations.map(({ location, flag }, index) => {
+                {immersionData.map(({ location, flag }, index) => {
                   const isActive = index === activeIndex;
 
                   return (
@@ -315,7 +313,7 @@ function WorldImmersion() {
                         onClick={() => handleLocationClick(index)}
                         aria-pressed={isActive}
                         className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] sm:px-4 ${isActive
-                          ? "border-[#B30437]/20 bg-[#B30437]/5 font-semibold text-[#B30437]"
+                          ? "border-[#B30437] bg-[#B30437] text-white"
                           : "border-gray-200 bg-white text-[#5f6368] hover:bg-gray-50"
                           }`}
                       >
