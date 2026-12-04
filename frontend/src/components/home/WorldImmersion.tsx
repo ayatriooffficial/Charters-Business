@@ -2,7 +2,6 @@
 
 import { useState, memo, useRef, useEffect } from "react";
 import Image from "next/image";
-import HighlightText from "../shared/HighlightObserver";
 
 const immersionData = [
   {
@@ -285,24 +284,24 @@ function WorldImmersion() {
             .wi-country-roller { animation: wi-country-roll 12.6s ease-in-out infinite; will-change: transform; }
           `}</style>
           <h2 className="flex flex-nowrap items-center justify-center gap-[0.35em] whitespace-nowrap px-2 pb-[17px] font-bold leading-none text-black text-[clamp(0.58rem,2.65vw,2.1875rem)]">
-            <HighlightText className="font-bold">
+            <span className="font-bold">
               7 International Markets.
-            </HighlightText>
+            </span>
             <span
-              className="inline-block h-[1.5em] overflow-hidden align-middle text-[clamp(0.54rem,2.35vw,1.25rem)]"
+              className="inline-block h-[1.5em] overflow-hidden rounded-full bg-[#B30437] px-[0.7em] align-middle text-white text-[clamp(0.54rem,2.35vw,1.25rem)]"
               role="img"
               aria-label={`Internship markets: ${immersionData.map((d) => d.location).join(", ")}`}
             >
               <span className="wi-country-roller block" aria-hidden="true">
                 {[...immersionData, immersionData[0]].map(({ location, flag }, i) => (
-                  <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-black">
+                  <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-white">
                     <Image src={flag} alt="" width={28} height={20} className="h-[0.95em] w-[1.35em] shrink-0 object-cover" />
                     <span>{location}</span>
                   </span>
                 ))}
               </span>
             </span>
-            <span className="text-[#B30437]">7 Business Culture.</span>
+            <span className="text-black">7 Business Culture.</span>
           </h2>
           <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">
             <strong>4 Months of your program</strong>, work you inside a real company — in <strong>India</strong> or across <strong>6 international markets</strong>. You are <strong>earning while learning</strong>, building a <strong>globally accepted portfolio</strong>.
