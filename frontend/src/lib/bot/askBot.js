@@ -30,8 +30,8 @@ function admissionFooter() {
 
 Our admission experts can help you choose the right path.
 
- [📞 WhatsApp](https://wa.me/919810204292)
- [✉️ admission@chartersunion.com](mailto:admission@chartersunion.com)
+ [📞 WhatsApp](https://wa.me/message/RL5R6WHXQXYKK1)
+ [✉️ info.chartersunion@gmail.com](mailto:info.chartersunion@gmail.com)
  
  [Apply Now](https://chartersunion.com/apply)
 `;
@@ -287,7 +287,7 @@ ${context}
     return reply + admissionFooter();
   } catch (err) {
     console.error("Chatbot Error:", err);
-    return "Please contact our admissions team at admission@chartersunion.com or +91 9810204292 for more details.";
+    return "Please contact our admissions team at info.chartersunion@gmail.com or +91 9810204292 for more details.";
   }
 }
 

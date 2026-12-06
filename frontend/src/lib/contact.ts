@@ -1,6 +1,6 @@
 export const admissions = {
   telephone: "+919810204292",
-  email: "admission@chartersunion.com",
+  email: "info.chartersunion@gmail.com",
 };
 
 export const officeEmail = "info@chartersunion.com";

@@ -137,7 +137,7 @@ export default function ContactForm() {
         .map(({ name, label }) => `${label}: ${value(name)}`)
         .join("\n")
         .replace(/\r?\n/g, "\r\n");
-      setFallbackUrl(`mailto:admission@chartersunion.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
+      setFallbackUrl(`mailto:info.chartersunion@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
     } finally {
       submitPending.current = false;
       setSubmitting(false);

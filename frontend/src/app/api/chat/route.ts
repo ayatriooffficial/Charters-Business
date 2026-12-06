@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     headers.set("Retry-After", String(Math.ceil((entry.resetAt - now) / 1000)));
 
     return NextResponse.json(
-      { reply: "You're sending messages a bit too quickly. Please wait a moment and try again, or contact us at admission@chartersunion.com." },
+      { reply: "You're sending messages a bit too quickly. Please wait a moment and try again, or contact us at info.chartersunion@gmail.com." },
       { status: 429, headers },
     );
   }
@@ -60,7 +60,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: String(reply) }, { headers });
   } catch {
     return NextResponse.json(
-      { reply: "Please contact our admissions team at admission@chartersunion.com or +91 9810204292 for more details." },
+      { reply: "Please contact our admissions team at info.chartersunion@gmail.com or +91 9810204292 for more details." },
       { headers },
     );
   }

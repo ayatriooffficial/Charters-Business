@@ -14,7 +14,6 @@ interface ChatMessage {
 }
 
 const suggestedQuestions = [
-  "What programs do you offer?",
   "CBA™ (Certified Business Accountant) fee details",
   "DGM™(Digital Growth & Marketing) fee details",
   "Placement support",
@@ -37,8 +36,7 @@ export default function FloatSupportBot() {
         {
           id: 1,
           sender: "bot",
-          text:
-            "Hi 👋 Welcome to Charters Union.\n\nI can guide you about programs, fees, placements and admissions.\n\nHow can I help you today?",
+          text: "Hi 👋 Welcome to Charters Union.\n\nI can guide you about programs, fees, placements and admissions.\n\nHow can I help you today?",
           timestamp: new Date(),
         },
       ]);
@@ -103,7 +101,6 @@ export default function FloatSupportBot() {
     <>
       {!open && (
         <div className={`fixed right-1 md:right-3 z-[999] flex items-center gap-1 md:gap-2 ${pathname === '/career-path' ? 'bottom-20' : 'bottom-1 md:bottom-3'}`}>
-
           {showQueryPill && (
             <div className="group relative w-auto max-w-[210px] md:max-w-none md:w-[280px] rounded-t-[12px] rounded-bl-[15px] bg-white border border-[#cccccc] shadow-md px-4 py-2 md:px-4 md:py-2">
               <button
@@ -160,10 +157,10 @@ export default function FloatSupportBot() {
         <div className={`fixed right-3 z-[999] flex h-[530px] w-[360px] max-w-[95vw] flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white/90 shadow-[0_20px_60px_rgba(0,0,0,0.15)] ${pathname === '/career-path' ? 'bottom-24' : 'bottom-7'}`}>
           <div className="flex items-center justify-between border-b border-gray-200 bg-white px-3 py-2">
             <div className="flex items-center gap-3">
-              <div className="rounded-full bg-[#B30437] p-1">
+              <div className="rounded-full">
                 <Image
-                  src="/charters-customer-service.avif"
-                  alt="Ragini"
+                  src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-customer_care_nl06po.avif"
+                  alt="Support Representative Ragini"
                   width={32}
                   height={32}
                   sizes="32px"
@@ -197,8 +194,8 @@ export default function FloatSupportBot() {
               >
                 {msg.sender === "bot" && (
                   <Image
-                    src="/charters-customer-service.avif"
-                    alt="Ragini"
+                    src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-customer_care_nl06po.avif"
+                    alt="Support Representative Ragini"
                     width={28}
                     height={28}
                     sizes="28px"
@@ -207,8 +204,8 @@ export default function FloatSupportBot() {
                 )}
 
                 <div
-                  className={`max-w-[95%] break-words whitespace-pre-wrap rounded-xl px-4 py-3 text-sm leading-relaxed ${msg.sender === "user"
-                    ? "bg-[#B30437] text-white"
+                  className={`max-w-[95%] break-words rounded-r-lg whitespace-pre-wrap  px-4 py-3 text-sm leading-relaxed ${msg.sender === "user"
+                    ? "bg-black text-white"
                     : "bg-[#F6F4F2] text-gray-800"
                     }`}
                 >
@@ -223,7 +220,7 @@ export default function FloatSupportBot() {
                           key={question}
                           type="button"
                           onClick={() => sendMessage(question)}
-                          className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-xs transition hover:bg-gray-50"
+                          className="w-full cursor-pointer rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-xs transition hover:bg-gray-50"
                         >
                           {question}
                         </button>
@@ -244,8 +241,8 @@ export default function FloatSupportBot() {
             {typing && (
               <div className="flex items-center gap-2">
                 <Image
-                  src="/charters-customer-service.avif"
-                  alt="Ragini"
+                  src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-customer_care_nl06po.avif"
+                  alt="Support Representative Ragini "
                   width={28}
                   height={28}
                   sizes="28px"
