@@ -1,5 +1,6 @@
 'use client';
 import {useState} from 'react';
+import Image from 'next/image';
 
 const BROWN='#893f22', DARK='#380d02';
 const wrap='mx-auto w-full max-w-[1216px] px-4 md:px-0';
@@ -30,7 +31,7 @@ export default function Sections(){
  {/* Header */}
  <header className="sticky top-0 z-50 bg-white">
   <div className="mx-auto flex h-[61px] max-w-[1440px] items-center justify-between px-4 md:px-10">
-   <a href="/" className="flex shrink-0 items-center"><img src="/Chaters_Union.avif" alt="Charters' Union" className="h-9 w-auto max-w-[140px] object-contain object-left md:h-10 md:max-w-[160px]"/></a>
+   <a href="/" className="flex shrink-0 items-center"><Image src="/Chaters_Union.avif" alt="Charters' Union" width={160} height={40} className="h-9 w-auto max-w-[140px] object-contain object-left md:h-10 md:max-w-[160px]"/></a>
    <nav className="hidden items-center gap-10 text-[14px] font-medium uppercase tracking-wide text-black lg:flex">
     <a href="#tracks">Program ▾</a><a href="#masterclass">Masterclass</a><a href="#alumni">Alumni</a><a href="#faq">Resources ▾</a></nav>
    <div className="flex items-center gap-3">
@@ -523,7 +524,7 @@ export default function Sections(){
  {/* Footer */}
  <footer className="mt-0 bg-[#fafafa]">
   <div className={`${wrap} grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]`}>
-   <div><a href="/" className="inline-flex"><img src="/Chaters_Union.avif" alt="Charters' Union" className="h-10 w-auto max-w-[160px] object-contain object-left"/></a>
+   <div><a href="/" className="inline-flex"><Image src="/Chaters_Union.avif" alt="Charters' Union" width={160} height={40} className="h-10 w-auto max-w-[160px] object-contain object-left"/></a>
     <p className="mt-5 max-w-[300px] text-[14px] leading-relaxed text-[#444]">3rd Floor, Shantiniketan Building, 8 Camac Street, Kolkata 700017</p>
     <p className="mt-3 text-[14px] leading-relaxed text-[#444]"><a href="mailto:info@chartersunion.com" className="hover:text-[#893f22]">info@chartersunion.com</a><br/><a href="tel:+918910204292" className="hover:text-[#893f22]">{'+91 8910204292'}</a></p></div>
    {[['Explore',['Software and AI Engineering','Data Science and ML','AI Programs','Online PGP in Business and AI','Executive Certification']],
