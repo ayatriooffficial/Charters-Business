@@ -30,10 +30,12 @@ export default function Sections(){
  {/* Header */}
  <header className="sticky top-0 z-50 bg-white">
   <div className="mx-auto flex h-[61px] max-w-[1440px] items-center justify-between px-4 md:px-10">
-   <a href="#" className="flex items-center gap-1 text-[24px] font-extrabold tracking-tight text-black">BUSINESS<span className="text-[#893f22]">+AI</span><span aria-hidden className="ml-1 inline-block h-4 w-4 bg-[#1a56db] [clip-path:polygon(0_0,100%_0,100%_70%,70%_100%,0_100%)]"/></a>
+   <a href="/" className="flex shrink-0 items-center"><img src="/Chaters_Union.avif" alt="Charters' Union" className="h-9 w-auto max-w-[140px] object-contain object-left md:h-10 md:max-w-[160px]"/></a>
    <nav className="hidden items-center gap-10 text-[14px] font-medium uppercase tracking-wide text-black lg:flex">
     <a href="#tracks">Program ▾</a><a href="#masterclass">Masterclass</a><a href="#alumni">Alumni</a><a href="#faq">Resources ▾</a></nav>
    <div className="flex items-center gap-3">
+    <a href="tel:+918910204292" className="hidden text-[14px] font-semibold text-black hover:text-[#893f22] lg:inline">{'+91 8910204292'}</a>
+    <a href="tel:+918910204292" aria-label="Call Charters' Union at +91 8910204292" className="text-[18px] leading-none text-black lg:hidden">☎</a>
     <a href="#faq" className="hidden h-9 items-center bg-[#893f22] px-4 text-[14px] font-medium text-white md:inline-flex">Request A Callback ↗</a>
     <button aria-label="Toggle menu" aria-expanded={menu} onClick={()=>setMenu(!menu)} className="text-2xl lg:hidden">☰</button></div>
   </div>
@@ -53,7 +55,7 @@ export default function Sections(){
       <ul className="flex flex-col gap-3 text-[15px] text-white md:flex-row md:flex-wrap md:gap-8">
        <li>▭&nbsp; Online Program</li><li>🎓&nbsp; For Tech &amp; Non-Tech Roles</li><li>⇄&nbsp; Role Specific Path</li></ul>
       <div className="mt-6 flex flex-col gap-3 pb-8 md:flex-row md:pb-10">
-       <a href="#faq" className="inline-flex h-10 items-center justify-center whitespace-nowrap border border-black/60 bg-white px-6 text-[13px] font-semibold uppercase tracking-[.14em] text-[#3b0b00] md:h-[54px] md:w-[240px]">Request a Callback</a>
+       <a href="tel:+919810204292" className="inline-flex h-10 items-center justify-center whitespace-nowrap border border-black/60 bg-white px-6 text-[13px] font-semibold uppercase tracking-[.14em] text-[#3b0b00] md:h-[54px] md:w-[240px]">Request a Callback</a>
        <a href="#curriculum" className="inline-flex h-10 items-center justify-center whitespace-nowrap bg-[#893f22] px-6 text-[13px] font-semibold uppercase tracking-[.14em] text-white md:h-[54px] md:w-[249px]">Download Brochure</a>
       </div>
      </div>
@@ -521,9 +523,9 @@ export default function Sections(){
  {/* Footer */}
  <footer className="mt-0 bg-[#fafafa]">
   <div className={`${wrap} grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]`}>
-   <div><p className="text-[26px] font-extrabold tracking-tight">BUSINESS<span className="text-[#893f22]">+AI</span></p>
-    <p className="mt-5 max-w-[300px] text-[14px] leading-relaxed text-[#444]">Original-content structural clone study with placeholder copy. Not affiliated with any referenced program.</p>
-    <p className="mt-10 text-[15px]">Download our app</p></div>
+   <div><a href="/" className="inline-flex"><img src="/Chaters_Union.avif" alt="Charters' Union" className="h-10 w-auto max-w-[160px] object-contain object-left"/></a>
+    <p className="mt-5 max-w-[300px] text-[14px] leading-relaxed text-[#444]">3rd Floor, Shantiniketan Building, 8 Camac Street, Kolkata 700017</p>
+    <p className="mt-3 text-[14px] leading-relaxed text-[#444]"><a href="mailto:info@chartersunion.com" className="hover:text-[#893f22]">info@chartersunion.com</a><br/><a href="tel:+918910204292" className="hover:text-[#893f22]">{'+91 8910204292'}</a></p></div>
    {[['Explore',['Software and AI Engineering','Data Science and ML','AI Programs','Online PGP in Business and AI','Executive Certification']],
      ['Resources',['Alumni Reviews','Blogs','Contact Us','Careers']],
      ['Others',['About Us','Become a Mentor','Hire From Us','Terms of Use','Privacy Policy']],
@@ -539,15 +541,15 @@ export default function Sections(){
      ['Career Advice Resources','Machine Learning Roadmap | SDE Roadmap | Web Development Roadmap | Python Developer Roadmap']].map(([h,t])=>(
     <p key={h}><span className="mb-1 block text-[14px] font-semibold text-[#893f22]">{h}</span>{t}</p>))}
   </div>
-  <div className="border-t border-[#e5e5e5] py-6 text-center text-[13px] text-[#555]">© 2026 Business + AI PGP clone study. All placeholder content.</div>
+  <div className="border-t border-[#e5e5e5] py-6 text-center text-[13px] text-[#555]">© 2026 Charters' Union. All rights reserved.</div>
  </footer>
 
  {/* Sticky bottom bar */}
  <div className="fixed inset-x-0 bottom-0 z-50 bg-[#380d02] text-white">
   <div className="mx-auto flex h-[52px] max-w-[1216px] items-center justify-center gap-2 px-4 text-[14px] md:text-[17px]">
    <span className="max-md:hidden">Need help? Talk to us at</span><span className="md:hidden">Need help?</span>
-   <strong>080 0000 0000</strong><span>or</span>
-   <a href="#faq" className="font-semibold underline underline-offset-4">Request a Call ↗</a>
+   <a href="tel:+919810204292" className="font-bold">{'+91 9810204292'}</a><span>or</span>
+   <a href="tel:+919810204292" className="font-semibold underline underline-offset-4">Request a Call ↗</a>
   </div>
  </div>
  </div>;
