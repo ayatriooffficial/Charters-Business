@@ -1,0 +1,36 @@
+/* Scoped styles for the /online-pgp-in-business-and-ai page only.
+   Imported by that route's page.tsx; selectors are anchored to
+   .online-pgp-root so no other route is affected. */
+
+.online-pgp-root {
+  background: #fff;
+  color: #212121;
+  font-family: var(--font-pgp), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.online-pgp-root .no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.online-pgp-root .no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* The clone ships its own header/footer, so hide the site chrome
+   (direct header/footer children of the layout wrapper) and drop the
+   wrapper's horizontal padding — only while this route is rendered. */
+div:has(> main .online-pgp-root) {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+div:has(> main .online-pgp-root) > header,
+div:has(> main .online-pgp-root) > footer {
+  display: none !important;
+}
+
+/* Site breadcrumb strip rendered by app/template.tsx above the page. */
+main:has(> .online-pgp-root) > nav {
+  display: none !important;
+}
