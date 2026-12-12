@@ -1,7 +1,7 @@
 import type { ProgrammePricingCard } from "./types";
 
 const programmeFee = "₹42,000";
-const totalFee = "₹49,000";
+const totalFee = "₹42,000";
 const applicationFee = "₹1,000";
 const laptopFee = "₹7,000";
 const paymentOptions = "Direct payment, or EMI via approved NBFC partners.";
