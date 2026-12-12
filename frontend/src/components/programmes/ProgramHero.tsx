@@ -115,7 +115,7 @@ const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
                       <AiSkillsBadge data={data.instructors.aiSkills} />
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm text-[#000000] font-medium">{data.instructors.title}</p>
+                  <p className="text-[12px] sm:text-[13px] text-[#000000] underline font-medium">{data.instructors.title}</p>
                 </div>
               </div>
             </div>

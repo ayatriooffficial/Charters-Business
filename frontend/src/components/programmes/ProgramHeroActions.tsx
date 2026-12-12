@@ -50,7 +50,7 @@ const ProgramHeroActions = ({ actions, brochure, slug }: ProgramHeroActionsProps
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-6 sm:mt-8">
+      <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-4 sm:mt-6">
         {brochure?.downloadUrl && (
           <button
             onClick={downloadBrochure}

@@ -18,7 +18,7 @@ export default function AiSkillsBadge({ data }: AiSkillsProps) {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center cursor-pointer gap-1.5 px-3 py-[2px] bg-red-50 text-[#4F0118] transition-colors group"
+        className="inline-flex items-center cursor-pointer gap-1.5 px-3 py-[1px] bg-red-50 text-[#4F0118] transition-colors group"
       >
         <Image src="/Charters-icon/AI-icon.svg" alt="AI Icon" width={16} height={16} />
         <span className="text-[12px] sm:text-[12px] font-semibold group-hover:underline underline-offset-4 decoration-2">New AI skills</span>

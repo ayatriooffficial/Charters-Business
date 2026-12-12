@@ -13,9 +13,9 @@ export interface CourseSeoData {
 
 export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
   "certified-business-accountant": {
-    title: "Accounting Course in Kolkata + Paid Internship - Charters’ Union",
+    title: "Corporate Accounting Course in Kolkata with Paid Internship - Charters’Union",
     description:
-      "7-month Certified Business Accountant (CBA™) program in Kolkata: Tally, GST, TDS, SAP and USCMA-aligned finance, plus a 4-month paid internship. Free demo class.",
+      "Master GST, TDS, TallyPrime, SAP, Indian CA with USCMA-aligned accounting & AI tools with a 4-month paid internship & 97.7% placement. Free demo class.",
     keywords: [
       "business accounting course",
       "CBA certification",

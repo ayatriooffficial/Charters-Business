@@ -30,8 +30,8 @@ function admissionFooter() {
 
 Our admission experts can help you choose the right path.
 
- [📞 WhatsApp](https://wa.me/message/RL5R6WHXQXYKK1)
- [✉️ info.chartersunion@gmail.com](mailto:info.chartersunion@gmail.com)
+ [WhatsApp](https://wa.me/message/RL5R6WHXQXYKK1)
+ [info.chartersunion@gmail.com](mailto:info.chartersunion@gmail.com)
  
  [Apply Now](https://chartersunion.com/apply)
 `;

@@ -647,11 +647,11 @@ export const cba: Programme = {
     badge: "",
     categoryLabel: "",
     title: {
-      main: "India's #1 Job-Ready AI-Powered Global Business Accounting",
+      main: "Internship-Driven Certified Business Accountant Course in Kolkata",
 
     },
     description:
-      "AI-Ready curriculum build on USCMA, ACCA, ICAI, and Harvard Case Study based Corporate Accounting. 1:1 mentorship.  Paid internship in 7 countries.",
+      "AI-ready corporate accounting aligned with US-CMA + ICAI (India CA), Harvard case study-based hands-on Learning for B.Com, BBA freshers.",
     stats: [
       { label: "93% Avg Placement", value: "93%" },
       { label: "100% Paid Internship", value: "150+" },
@@ -718,7 +718,7 @@ export const cba: Programme = {
       { value: "12.3", unit: "LPA", label: "Highest CTC" },
       { value: ">2.7", unit: "x", label: "Internship offer per student" },
       { value: "1-3", unit: "LPA", label: "Internship highest salary " },
-      { value: ">95", unit: "%", label: "Joined full-time roles before end internship" },
+      { value: ">93", unit: "%", label: "Joined full-time roles before end internship" },
     ],
     experienceData: [
       { label: "QATAR", value: 9, percentage: "5%" },
