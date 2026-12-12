@@ -647,11 +647,11 @@ export const cba: Programme = {
     badge: "",
     categoryLabel: "",
     title: {
-      main: "Internship-Driven Certified Business Accountant Course in Kolkata",
+      main: "AI-Ready Certified Business Accountant Course in Kolkata",
 
     },
     description:
-      "AI-ready corporate accounting aligned with US-CMA + ICAI (India CA), Harvard case study-based hands-on Learning for B.Com, BBA freshers.",
+      "Job-ready corporate accounting aligned with US-CMA + ICAI (India CA). Harvard case study-based practical learning for B.Com, BBA freshers.",
     stats: [
       { label: "93% Avg Placement", value: "93%" },
       { label: "100% Paid Internship", value: "150+" },
