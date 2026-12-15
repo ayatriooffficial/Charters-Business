@@ -1,6 +1,6 @@
 import type { ProgrammePricingCard } from "./types";
 
-const programmeFee = "₹42,000";
+const programmeFee = "₹3,200";
 const totalFee = "₹42,000";
 const applicationFee = "₹1,000";
 const laptopFee = "₹7,000";
@@ -9,8 +9,8 @@ const paymentOptions = "Direct payment, or EMI via approved NBFC partners.";
 export const sharedPricingCard = {
   title: "Programme fee",
   programmeFee,
-  total: `Total ${totalFee} all-in`,
-  feeBreakdown: "Programme Fee + Laptop Fee",
+  total: `Total ${totalFee}`,
+  feeBreakdown: "Programme Fee may change with Laptop Fee:₹7,000",
   ctaPrimary: "Request a Demo Class",
   ctaSecondary: "Placement Report",
   payment: {
@@ -22,8 +22,8 @@ export const sharedPricingCard = {
         note: "(non-refundable, separate from the programme fee)",
       },
       {
-        label: "Installment 1",
-        value: "₹3,500",
+        label: "Total Programme fee",
+        value: "₹49,000",
         note: "(on selection, books your slot)",
       },
       {

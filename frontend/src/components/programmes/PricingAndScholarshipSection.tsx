@@ -23,7 +23,7 @@ interface PricingAndScholarshipSectionProps {
 
 const cardHeadingClass = "text-sm font-semibold uppercase tracking-widest text-[#9b4917]";
 const buttonClass =
-  "flex-1 basis-48 cursor-pointer px-4 py-4 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b4917]";
+  "flex-1 basis-48 cursor-pointer px-4 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b4917]";
 
 function PricingRow({ label, value, note }: ProgrammePricingRow) {
   return (
@@ -54,14 +54,14 @@ export default function PricingAndScholarshipSection({
       <div className="p-5 sm:p-8 @5xl:p-12">
         <div className="grid gap-8 @4xl:grid-cols-[minmax(0,1.13fr)_minmax(0,1fr)] @5xl:gap-12">
           <div className="flex flex-col">
-            <h2 id={titleId} className="text-3xl leading-tight sm:text-4xl @5xl:text-[2.75rem]">
+            <h2 id={titleId} className="text-3xl leading-tight sm:text-4xl @5xl:text-[2rem]">
               {pricingCard.title}
             </h2>
-            <p className="mt-3 text-5xl font-bold leading-none tracking-tight @5xl:text-[4rem]">
-              {pricingCard.programmeFee}
+            <p className="mt-3 text-5xl font-bold leading-none tracking-tight @5xl:text-[3rem]">
+              {pricingCard.programmeFee} /month <span></span>
             </p>
-            <p className="mt-4 text-2xl font-bold sm:text-3xl">{pricingCard.total}</p>
-            <p className="mt-3 text-lg text-stone-700 sm:text-xl">{pricingCard.feeBreakdown}</p>
+            <p className="mt-4 text-2xl font-bold sm:text-3xl">{pricingCard.total}*</p>
+            <p className="mt-3 text-md text-stone-600 sm:text-md">{pricingCard.feeBreakdown}</p>
             <ul role="list" className="mt-8 space-y-2.5 text-base font-semibold @5xl:mt-10 @5xl:text-lg">
               {pricingCard.highlightFeatures.map((feature) => (
                 <li key={feature}>{feature}</li>
@@ -107,7 +107,7 @@ export default function PricingAndScholarshipSection({
           </div>
         </div>
 
-        {(scholarshipConfig?.subtitle || scholarships.length > 0) && (
+        {/* {(scholarshipConfig?.subtitle || scholarships.length > 0) && (
           <div className="mt-8 border-t border-stone-300 pt-6">
             {scholarshipConfig?.subtitle && (
               <h3 className="text-xl font-bold sm:text-2xl">{scholarshipConfig.subtitle}</h3>
@@ -120,7 +120,7 @@ export default function PricingAndScholarshipSection({
               </ul>
             )}
           </div>
-        )}
+        )} */}
       </div>
 
       {downloadError}

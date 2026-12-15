@@ -1762,7 +1762,7 @@ export const cba: Programme = {
       highlight: "7",
       suffix: "learning outcomes"
     },
-    description: "We interviewed 100+ founders, CEO, CXOs,COO with one question: What makes someone genuinely useful in a Top Company globally within 5–7 months?\n\nTheir answers became 7 core outcomes that now shape every Charter course, project and pathway.",
+    description: "We interviewed 100+ founders, CEO, CXOs,COO with one question: What makes someone genuinely useful in a Top Company globally within 5–7 months?",
     items: [
       {
         title: 'Data-driven decision making',

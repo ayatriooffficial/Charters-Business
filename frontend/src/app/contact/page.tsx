@@ -56,7 +56,6 @@ export default function ContactPage() {
 
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="mb-3 text-sm font-semibold text-[#B30437]">Contact us</p>
           <h1 className="text-balance text-4xl font-bold tracking-tight text-neutral-950 sm:text-5xl">
             Contact Charters&apos; Union
           </h1>
