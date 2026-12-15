@@ -39,12 +39,12 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
     type === "placement"
       ? "Placement Report 2025"
       : isCba
-      ? "CBA™ Brochure"
-      : isDgm
-      ? "DGM Brochure"
-      : isTbm
-      ? "TBM Brochure"
-      : "Course Brochure";
+        ? "CBA™ Brochure"
+        : isDgm
+          ? "DGM Brochure"
+          : isTbm
+            ? "TBM Brochure"
+            : "Course Brochure";
 
   const fallbackBrochure = {
     imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
@@ -64,7 +64,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
       text1: " of students secured full time job offer by their ",
       highlight2: "4",
       text2: "th month of Internship, with \nthe highest CTC being ",
-      highlight3: " ₹12",
+      highlight3: " ₹12.3",
       text3: "lakhs/month."
     },
     subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",

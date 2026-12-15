@@ -5,8 +5,8 @@ import { facultyMembers } from "@/data/faculty";
 
 const cbaCurriculumSection: CurriculumSectionData = {
   eyebrow: "WORLD-CLASS EDUCATION",
-  titleHighlight: "AI-Ready:",
-  titleRest: "Hands-on Learning",
+  titleHighlight: "AI-Ready",
+  titleRest: "Business Accounting Training",
   subtitle:
     "We trained to contribute in real business environments—earning recognition from managers",
   tabOrder: ["courses", "collaboration", "cultural", "business"],
@@ -738,7 +738,7 @@ export const cba: Programme = {
     ],
     impactCards: [
       {
-        title: "Unlock high-impact roles with significant growth potential",
+        title: "Accounting and Finance Roles You Can Target | Job Skills Built on Live Client Projects | Practitioner and Alumni Network",
         description:
           "Business Manager, Strategy Consultant, Operations Director. These roles are designed for fast-tracked career growth in leading organizations.",
       },
@@ -773,9 +773,9 @@ export const cba: Programme = {
         title: "Outstanding Placement Record and Career Support",
         items: [
           "**93% placement** rate with top companies across consulting, finance, and technology sectors",
-          "**3.05x average salary** jump post-MBA with CTC ranging from 1-3LPA",
-          "Alumni at **Google, Amazon, Deloitte, McKinsey, Goldman Sachs** in leadership positions",
-          "**300+ recruiting partners** including Fortune 500 companies and unicorn startups",
+          "**3.05x average salary** jump post-CBA™ with CTC ranging from 1-7LPA",
+          "Alumni at **Flipkart, TCS, Infosys, Wipro, Zomato, Ayatrio** in managerial roles",
+          "**250+ recruiting partners** including IT giants, consulting firms, and FMCG companies",
           "Dedicated **career services team** with resume workshops, mock interviews, and 1:1 coaching",
         ],
       },
@@ -783,11 +783,11 @@ export const cba: Programme = {
         id: "curriculum",
         title: "World-Class Curriculum and Learning Experience",
         items: [
-          "**150+ live projects** with real companies providing hands-on business experience",
-          "**200+ case studies** from Harvard, INSEAD, and Stanford covering global business scenarios",
+          "**25+ live projects** with real companies providing hands-on business experience",
+          "**100+ case studies** from Harvard, INSEAD, and IIMA covering global Accounting scenarios",
           "**Industry-designed curriculum** updated annually based on market trends and employer feedback",
-          "Learn from **top 1% faculty** - professors with PhDs from IIMs/ISB and industry veterans from McKinsey, Google",
-          "**Specializations available** in Finance, Marketing, Strategy, Operations, Entrepreneurship, Analytics",
+          "Learn from **top 1% faculty** - professors with CA/CMA/CFA industry veterans from TCS, Genpact, McKinsey",
+          "**Specializations available** in Accounting, Finance, Strategy, Operations, Entrepreneurship, Analytics",
         ],
       },
       {
@@ -795,8 +795,8 @@ export const cba: Programme = {
         title: "Global Exposure and International Immersions",
         items: [
           "**International immersion** in Singapore, Dubai, or Europe during final year",
-          "Visit **global business schools** and Fortune 500 headquarters for cross-cultural learning",
-          "**Exchange programs** with partner universities in 5+ countries",
+          "Visit **global business schools** and Fortune 100 headquarters for cross-cultural learning",
+          "**Exchange programs** with partner companies in 5+ countries",
           "Global case competitions and **international conferences** exposure",
           "Build **worldwide network** with students and alumni across continents",
         ],
@@ -805,22 +805,11 @@ export const cba: Programme = {
         id: "accreditation",
         title: "Prestigious Accreditation and Recognition",
         items: [
-          "**UGC approved** and **AICTE recognized** MBA degree from Charter's Business College",
-          "**AACSB accreditation** - top 5% business schools globally hold this credential",
-          "**NIRF ranked** among India's leading business schools",
-          "Degree **globally recognized** and accepted for higher education and employment worldwide",
-          "**Industry partnerships** with 50+ multinational corporations for curriculum and placements",
-        ],
-      },
-      {
-        id: "facilities",
-        title: "State-of-the-Art Campus and Learning Facilities",
-        items: [
-          "**Smart classrooms** with latest teaching technology and hybrid learning capabilities",
-          "**Bloomberg terminals** and financial databases for real-time market analysis",
-          "**Business incubation center** for aspiring entrepreneurs with seed funding opportunities",
-          "**World-class library** with 50,000+ business books, journals, and digital resources",
-          "**Industry-grade software** access - Tableau, SPSS, SAP, Salesforce, and more",
+          "*7 globally recognized bodies Patnard** CBA™ (Certified Business Accountant)",
+          "**Equivalent to FMAA** as per IMA and accepted by all employers",
+          "**Industry preferred** due to practical focus and updated curriculum",
+          "**Fast career growth** - CBA™ Certified reach managerial positions 20% faster",
+          "**Higher education ready** - eligible for US-CMA and executive programs",
         ],
       },
     ],
@@ -1682,8 +1671,8 @@ export const cba: Programme = {
 
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
-      card1: "Paid Internship in 557+ Companies Across 7 Countries",
-      card2: "93% of students received full-time job offers before the end of their internship"
+      card1: "Paid Accounting Internship in 557+ Companies Across 7 Countries",
+      card2: "93% of CBA™ Students Got Full-Time Offers Before Their Internship Ended"
     },
 
     pricing: {
@@ -1791,10 +1780,10 @@ export const cba: Programme = {
         salaryTable: {
           headers: ["Job Role", "Entry-Level Salary", "Mid-Level Salary", "Senior / Lead Salary"],
           rows: [
-            { role: "Digital Marketing Executive", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹12 L per year", senior: "₹12 L – ₹20 L+ per year" },
-            { role: "Performance Marketing Specialist", entry: "~₹4 L – ₹8 L per year", mid: "~₹8 L – ₹18 L per year", senior: "₹18 L – ₹30 L+ per year" },
-            { role: "SEO Specialist", entry: "~₹3 L – ₹7 L per year", mid: "~₹7 L – ₹15 L per year", senior: "₹15 L – ₹25 L+ per year" },
-            { role: "Social Media Manager", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹14 L per year", senior: "₹14 L – ₹25 L+ per year" }
+            { role: "Accounting Consultant", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹12:3 L per year", senior: "₹12 L – ₹15 L+ per year" },
+            { role: "Finance Specialist", entry: "~₹2 L – ₹4 L per year", mid: "~₹3 L – ₹7L per year", senior: "₹6 L – ₹10 L+ per year" },
+            { role: "SAP Specialist", entry: "~₹3 L – ₹5 L per year", mid: "~₹5 L – ₹7 L per year", senior: "₹7 L – ₹15 L+ per year" },
+            { role: "US accounting & taxation", entry: "~₹7 L – ₹10 L per year", mid: "~₹7 L – ₹15 L per year", senior: "₹12 L – ₹25 L+ per year" }
           ]
         },
       },
@@ -1999,7 +1988,7 @@ export const cba: Programme = {
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
-        highlight3: " ₹12",
+        highlight3: " ₹12:3",
         text3: "lakhs/month."
       },
       subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",

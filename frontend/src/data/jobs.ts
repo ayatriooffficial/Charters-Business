@@ -87,7 +87,7 @@ export const jobs: Job[] = [
     company: 'Charters Business',
     location: 'Delhi',
     type: 'Full-time',
-    salary: '₹12-18 LPA',
+    salary: '₹12:3-18 LPA',
     experience: '2-4 years',
     description: 'We are seeking a creative UI/UX Designer to create intuitive and beautiful user experiences for our educational platform.',
     responsibilities: [

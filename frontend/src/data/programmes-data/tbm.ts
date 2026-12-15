@@ -1577,7 +1577,7 @@ export const tbm: Programme = {
         text1: " of students secured full time job offer by their ",
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
-        highlight3: " ₹12",
+        highlight3: " ₹12:3",
         text3: "lakhs/month."
       },
       subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
