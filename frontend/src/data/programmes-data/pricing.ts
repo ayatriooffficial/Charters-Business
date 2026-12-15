@@ -10,7 +10,7 @@ export const sharedPricingCard = {
   title: "Programme fee",
   programmeFee,
   total: `Total ${totalFee}`,
-  feeBreakdown: "Programme Fee may change with Laptop Fee:₹7,000",
+  feeBreakdown: "Programme fee may change with Laptop Fee:₹7,000",
   ctaPrimary: "Request a Demo Class",
   ctaSecondary: "Placement Report",
   payment: {

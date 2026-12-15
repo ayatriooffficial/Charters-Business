@@ -21,9 +21,9 @@ interface PricingAndScholarshipSectionProps {
   placementDownload?: Pick<LayoutBannerConfig["placement"], "downloadUrl" | "downloadFilename">;
 }
 
-const cardHeadingClass = "text-sm font-semibold uppercase tracking-widest text-[#9b4917]";
+const cardHeadingClass = "text-sm font-semibold uppercase tracking-widest text-[#B30437]";
 const buttonClass =
-  "flex-1 basis-48 cursor-pointer px-4 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9b4917]";
+  "flex-1 basis-48 cursor-pointer px-4 py-2 text-base font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B30437]";
 
 function PricingRow({ label, value, note }: ProgrammePricingRow) {
   return (
@@ -80,7 +80,7 @@ export default function PricingAndScholarshipSection({
                 <button
                   type="button"
                   onClick={() => void download(placementDownload.downloadUrl, placementDownload.downloadFilename)}
-                  className={`${buttonClass} bg-white text-[#9b4917] hover:bg-stone-100`}
+                  className={`${buttonClass} bg-white text-[#B30437] hover:bg-stone-100`}
                 >
                   {pricingCard.ctaSecondary}
                 </button>
