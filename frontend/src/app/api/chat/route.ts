@@ -60,7 +60,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ reply: String(reply) }, { headers });
   } catch {
     return NextResponse.json(
-      { reply: "Please contact our admissions team at info.chartersunion@gmail.com or +91 9810204292 for more details." },
+      { reply: "Please contact our admissions team at info.chartersunion@gmail.com or +91 8910204292 for more details." },
       { headers },
     );
   }

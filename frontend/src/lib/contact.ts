@@ -1,5 +1,5 @@
 export const admissions = {
-  telephone: "+919810204292",
+  telephone: "+918910204292",
   email: "info.chartersunion@gmail.com",
 };
 

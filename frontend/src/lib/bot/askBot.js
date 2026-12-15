@@ -287,7 +287,7 @@ ${context}
     return reply + admissionFooter();
   } catch (err) {
     console.error("Chatbot Error:", err);
-    return "Please contact our admissions team at info.chartersunion@gmail.com or +91 9810204292 for more details.";
+    return "Please contact our admissions team at info.chartersunion@gmail.com or +91 8910204292 for more details.";
   }
 }
 

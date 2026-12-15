@@ -418,7 +418,7 @@ export const counsellors: Counsellor[] = [
     role: "Admissions Counsellor",
     image: "",
     email: "info.chartersunion@gmail.com",
-    phone: "+91 9810204292",
+    phone: "+91 8910204292",
     availability: "Mon-Fri, 10:00 AM - 7:00 PM IST",
   },
 ];
