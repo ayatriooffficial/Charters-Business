@@ -5,8 +5,8 @@ import { facultyMembers } from "@/data/faculty";
 
 const cbaCurriculumSection: CurriculumSectionData = {
   eyebrow: "WORLD-CLASS EDUCATION",
-  titleHighlight: "AI-Ready",
-  titleRest: "Business Accounting Training",
+  titleHighlight: "Curriculum:",
+  titleRest: "Finance, Tax Compliance & AI Automation",
   subtitle:
     "We trained to contribute in real business environments—earning recognition from managers",
   tabOrder: ["courses", "collaboration", "cultural", "business"],
@@ -743,7 +743,7 @@ export const cba: Programme = {
           "Business Manager, Strategy Consultant, Operations Director. These roles are designed for fast-tracked career growth in leading organizations.",
       },
       {
-        title: "Build leadership skills through real-world experience",
+        title: "Faculty guided Internship-Driven Accounting Certification",
         description:
           "Gain hands-on experience with live projects, case studies, and industry partnerships that prepare you for C-suite positions.",
       },
@@ -1620,7 +1620,7 @@ export const cba: Programme = {
   },
   faculty: {
     eyebrow: "INSTRUCTORS & MENTORS at CHARTERs’ UNION",
-    title: { prefix: "Learn from", highlight: "Top 0.1% of Practitioners" },
+    title: { prefix: "Learn from", highlight: "top 0.1% of practitioners(CAs/CMAs)" },
     subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from  CA to Flipkart, from US-CMA to Google. Our Mentors don't just teach the playbook. They help to build it.",
     categories: [
       { id: "technology", name: "GST Taxation" },
