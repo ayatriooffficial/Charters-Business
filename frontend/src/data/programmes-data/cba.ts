@@ -738,6 +738,11 @@ export const cba: Programme = {
     ],
     impactCards: [
       {
+        title: "US-CMA + ICAI (India CA)-Aligned Skills for Indian and Global Careers",
+        description:
+          "Indian Accounting & US CMA-Aligned Curriculum: GST, Income Tax, TDS/TCS, Auditing, Planning, Budgeting, Financial Statement Analysis & Internal Controls.with TallyPrime, SAP S/4HANA, Excel, Payroll, GST Portal & Financial Reporting.",
+      },
+      {
         title: "127+ Companies. Paid Accounting Internship. Practical Experience.",
         description:
           "Explore paid accounting internship opportunities through a network of companies. Gain practical workplace exposure in accounting, auditing, taxation and finance.",
@@ -747,11 +752,7 @@ export const cba: Programme = {
         description:
           "Be Ready to work with real client data accross consulting, accounting, taxation, compliance, and finance.",
       },
-      {
-        title: "Build Job-Ready Skills Through Real Client Projects",
-        description:
-          "Connect with top executives, entrepreneurs, and alumni working at top MNCs companies and leading startups.",
-      },
+
     ],
     companyLogos: [
 
