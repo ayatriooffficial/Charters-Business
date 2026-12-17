@@ -427,9 +427,9 @@ export const homeStudents: Student[] = [
 
 
 export const cbaStudentCategories: StudentCategory[] = [
-  { id: "jul", name: "July", placedCount: 90, outOf: 100 },
-  { id: "apr", name: "April", placedCount: 96, outOf: 100 },
-  { id: "jan", name: "January", placedCount: 95, outOf: 100 },
+  { id: "jul", name: "August '26", placedCount: 90, outOf: 100 },
+  { id: "apr", name: "April '26", placedCount: 96, outOf: 100 },
+  { id: "jan", name: "January '26", placedCount: 95, outOf: 100 },
 ];
 
 export const cbaStudents: Student[] = [

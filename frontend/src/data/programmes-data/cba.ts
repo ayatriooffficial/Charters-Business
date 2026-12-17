@@ -1624,15 +1624,15 @@ export const cba: Programme = {
     title: { prefix: "Learn from", highlight: "top 0.1% of practitioners(CAs/CMAs)" },
     subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from  CA to Flipkart, from US-CMA to Google. Our Mentors don't just teach the playbook. They help to build it.",
     categories: [
-      { id: "technology", name: "GST Taxation" },
       { id: "entrepreneurship", name: "Accounting" },
       { id: "auditing", name: "Auditing" },
+      { id: "consulting", name: "GST Taxation" },
     ],
 
     faculty: [
-      ...facultyMembers.filter(m => m.category === 'technology').map(m => ({ ...m, category: 'technology' })),
       ...facultyMembers.filter(m => m.category === 'leadership').map(m => ({ ...m, category: 'entrepreneurship' })),
       ...facultyMembers.filter(m => m.category === 'finance').map(m => ({ ...m, category: 'auditing' })),
+      ...facultyMembers.filter(m => m.category === 'consulting').map(m => ({ ...m, category: 'consulting' })),
     ],
   },
 

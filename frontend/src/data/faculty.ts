@@ -128,7 +128,7 @@ export const facultyMembers: Faculty[] = [
 
   // Technology Category
   {
-    name: "Subhasis Das",
+    name: "Abhijit Banerjee",
     title: "SEO/GEO/AEO Strategic Fundamental",
     company: "ApexFunds",
     subtitle: "CIO at Apex Wealth Managers",
