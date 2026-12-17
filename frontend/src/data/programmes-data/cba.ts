@@ -738,19 +738,19 @@ export const cba: Programme = {
     ],
     impactCards: [
       {
-        title: "Accounting and Finance Roles You Can Target | Job Skills Built on Live Client Projects | Practitioner and Alumni Network",
+        title: "127+ Companies. Paid Accounting Internship. Practical Experience.",
         description:
-          "Business Manager, Strategy Consultant, Operations Director. These roles are designed for fast-tracked career growth in leading organizations.",
+          "Explore paid accounting internship opportunities through a network of companies. Gain practical workplace exposure in accounting, auditing, taxation and finance.",
       },
       {
-        title: "Faculty guided Internship-Driven Accounting Certification",
+        title: "High-Paying Corporate Careers in Accounting, Finance & Consulting",
         description:
-          "Gain hands-on experience with live projects, case studies, and industry partnerships that prepare you for C-suite positions.",
+          "Be Ready to work with real client data accross consulting, accounting, taxation, compliance, and finance.",
       },
       {
-        title: "Network with industry leaders and successful alumni",
+        title: "Build Job-Ready Skills Through Real Client Projects",
         description:
-          "Connect with top executives, entrepreneurs, and alumni working at Fortune 500 companies and leading startups.",
+          "Connect with top executives, entrepreneurs, and alumni working at top MNCs companies and leading startups.",
       },
     ],
     companyLogos: [
