@@ -854,7 +854,7 @@ export const cba: Programme = {
           term: "TERM 3",
           location: "Singapore",
           courses: [
-            { code: "MBA 301", title: "Digital Marketing Strategy" },
+            { code: "MBA 301", title: "Corporate Accounting Strategy" },
             { code: "MBA 302", title: "Investment Banking" },
           ],
         },
@@ -1069,7 +1069,7 @@ export const cba: Programme = {
           courses: [
             {
               code: "MKT 201",
-              title: "How to master digital marketing channels",
+              title: "How to master Corporate Accounting channels",
             },
             {
               code: "MKT 202",
@@ -1621,7 +1621,7 @@ export const cba: Programme = {
   },
   faculty: {
     eyebrow: "INSTRUCTORS & MENTORS at CHARTERs’ UNION",
-    title: { prefix: "Learn from", highlight: "top 0.1% of practitioners(CAs/CMAs)" },
+    title: { prefix: "Learn from", highlight: "Top 0.1% of Practitioners(CAs/CMAs)" },
     subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from  CA to Flipkart, from US-CMA to Google. Our Mentors don't just teach the playbook. They help to build it.",
     categories: [
       { id: "entrepreneurship", name: "Accounting" },
@@ -1841,7 +1841,7 @@ export const cba: Programme = {
         salaryTable: {
           headers: ["Job Role", "Entry-Level Salary", "Mid-Level Salary", "Senior / Lead Salary"],
           rows: [
-            { role: "Digital Marketing Executive", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹12 L per year", senior: "₹12 L – ₹20 L+ per year" },
+            { role: "Corporate Accounting Executive", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹12 L per year", senior: "₹12 L – ₹20 L+ per year" },
             { role: "Performance Marketing Specialist", entry: "~₹4 L – ₹8 L per year", mid: "~₹8 L – ₹18 L per year", senior: "₹18 L – ₹30 L+ per year" },
             { role: "SEO Specialist", entry: "~₹3 L – ₹7 L per year", mid: "~₹7 L – ₹15 L per year", senior: "₹15 L – ₹25 L+ per year" },
             { role: "Social Media Manager", entry: "~₹3 L – ₹6 L per year", mid: "~₹6 L – ₹14 L per year", senior: "₹14 L – ₹25 L+ per year" }
@@ -2013,20 +2013,20 @@ export const cba: Programme = {
   certificateOverviewData: {
     title: "What is the CBA™ (Certified Business Accountant) from ChartersUnion?",
     descriptionParagraphs: [
-      "Today, brands use search engines, social media, paid advertising, email marketing, and content marketing to reach the right audience and drive business growth. Digital Marketing has changed the way businesses operate.",
-      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
+      "Kolkata's premier AI-first corporate accounting, offers a 100% Job Guarantee to help you succeed! Designed specifically for B.Com, BBA, BA, and BSc",
+      "The Job-Ready AI-Powered Certificate in  CBA™ (Certified Business Accountant) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led Corporate Accounting classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
       "3-month theory foundation + 4-month in-class faculty guided internship program teaches modern AI-ready marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
     ],
     whyChooseTitle: "Why Choose the Advanced Certificate in CBA™ (Certified Business Accountant)?",
-    whyChooseDescription: "Right now, there is a huge demand for digital marketing professionals in the market. Those with the right skills can enter a dynamic marketing field. This program helps learners understand complete digital marketing skills while gaining practical experience with industry tools and live projects.",
-    whyChoosePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
-    offlineVsOnlineTitle: "Online vs Offline Digital Marketing Course: Why Classroom Training Works",
+    whyChooseDescription: "Right now, there is a huge demand for Accountant professionals in the market. Those with the right skills can enter a dynamic marketing field. This program helps learners understand complete Corporate Accounting skills while gaining practical experience with industry tools and live projects.",
+    whyChoosePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top Corporate Accounting skills which the industry hires for.",
+    offlineVsOnlineTitle: "Online vs Offline Business Accountant Course: Why Classroom Training Works",
     offlineVsOnlineDescription: "Although both offline learning and online learning carry their own advantages, they suit people differently. For learners who prefer practical training and immediate feedback, classroom sessions can make learning more engaging and effective.",
-    offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
-    offlineReasonsTitle: "Many learners prefer offline digital marketing classes because they offer:",
+    offlineVsOnlinePostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top Corporate Accounting skills which the industry hires for.",
+    offlineReasonsTitle: "Many learners prefer offline Corporate Accounting classes because they offer:",
     programHighlights: [
       "Certificate issued by Charters' Union",
-      "Learn 70+ digital marketing tools",
+      "Learn 30+ Business Accountant tools",
       "Real brand case studies and live campaign practice",
       "Career mentorship with 1:1 guidance",
       "Choose from 5 in-demand specializations across key marketing domains",
@@ -2041,22 +2041,22 @@ export const cba: Programme = {
       { role: "Role 5", salary: "INR X.XL" }
     ],
     syllabusTitle: "Syllabus & Curriculum of the CBA™ (Certified Business Accountant)",
-    syllabusDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
-    syllabusPostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
+    syllabusDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top Corporate Accounting skills which the industry hires for.",
+    syllabusPostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top Corporate Accounting skills which the industry hires for.",
     skillsTitle: "Skills You Will Learn in the CBA™ (Certified Business Accountant)",
     skillsDescription: "The program helps learners build both technical marketing skills and business skills that are useful across industries.",
-    skillsPostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top digital marketing skills which the industry hires for.",
+    skillsPostTableDescription: "From building a strong foundation to running performance campaigns, every module combines theory with practical implementation. This curriculum combines the top Corporate Accounting skills which the industry hires for.",
     careerTitle: "Career Opportunities After Completing the CBA™ (Certified Business Accountant)",
     careerDescriptionParagraphs: [
-      "Digital marketing has become one of the fastest-growing career fields in India. Today, every business wants to invest in their online presence to get leads.",
+      "Corporate Accounting has become one of the fastest-growing career fields in India. Today, every business wants to invest in their online presence to get leads.",
       "As a result, skilled digital marketers are in demand all over India. You’ll find a huge number of opportunities in this vast field."
     ],
     careerJobRolesTitle: "Job Roles:",
-    careerJobRolesDescription: "Digital Marketing in India is amongst the top skills you can master. Some popular career opportunities after completing this digital marketing course include:",
+    careerJobRolesDescription: "Corporate Accounting in India is amongst the top skills you can master. Some popular career opportunities after completing this Corporate Accounting course include:",
     idealLearners: [
       {
         label: "Students and Fresh Graduates",
-        text: "Build strong foundations in digital marketing, branding, and analytics to start your career sooner."
+        text: "Build strong foundations in Corporate Accounting, branding, and analytics to start your career sooner."
       },
       {
         label: "Marketing Professionals",
@@ -2072,7 +2072,7 @@ export const cba: Programme = {
       },
       {
         label: "Career Changers",
-        text: "Shift into digital marketing roles with practical projects, exposure to real campaigns, and industry-recognized certification."
+        text: "Shift into Corporate Accounting roles with practical projects, exposure to real campaigns, and industry-recognized certification."
       }
     ],
     careerTopJobRolesTitle: "Top Job Roles You Can Pursue:",
@@ -2095,13 +2095,13 @@ export const cba: Programme = {
     ],
     worthItTitle: "Is this Certification Worth It?",
     worthItDescriptionParagraphs: [
-      "Many learners want to grow in digital marketing, and this certificate is one of the most trusted ways to build strong skills.",
+      "Many learners want to grow in Corporate Accounting, and this certificate is one of the most trusted ways to build strong skills.",
       "But is it truly worth investing in?",
       "Here are the reasons why this program can be a valuable choice for your career:"
     ],
     worthItReasons: [
       {
-        label: "Learn Key Digital Marketing Skills",
+        label: "Learn Key Corporate Accounting Skills",
         text: "You gain hands-on practice with SEO, social media, Google Ads, content strategy, analytics, and automation tools."
       },
       {
@@ -2110,7 +2110,7 @@ export const cba: Programme = {
       },
       {
         label: "Career Growth Potential",
-        text: "Whether you are a fresher or a working professional, this course supports your move into digital marketing roles."
+        text: "Whether you are a fresher or a working professional, this course supports your move into Corporate Accounting roles."
       },
       {
         label: "Flexible Learning Experience",
@@ -2122,7 +2122,7 @@ export const cba: Programme = {
       }
     ],
     sourcedBy: "Sourced By: Ambitionbox",
-    hiringIndustriesTitle: "Industries Hiring Digital Marketing Professionals",
+    hiringIndustriesTitle: "Industries Hiring Corporate Accounting Professionals",
     hiringIndustries: [
       {
         label: "E-Commerce",

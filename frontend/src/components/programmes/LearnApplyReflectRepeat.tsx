@@ -104,7 +104,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               </HighlightText>
             </h2>
             {data.subtitle && (
-              <p className="text-black text-base sm:text-lg md:text-xl leading-relaxed text-center px-4"
+              <p className="text-black text-sm sm:text-base md:text-lg text-center max-w-4xl mx-auto leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: boldText(data.subtitle)
                 }}
