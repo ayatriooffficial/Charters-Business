@@ -96,7 +96,7 @@ const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
             <div className="space-y-3">
               <div className="flex items-center gap-3">
 
-                <div className="relative w-[125px] mt-[10px] h-[42px]">
+                <div className="relative w-[125px] mt-[7px] h-[42px]">
                   {assets?.industrialFacultyLogo && (
                     <Image
                       src={assets.industrialFacultyLogo}

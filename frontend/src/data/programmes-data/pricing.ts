@@ -9,7 +9,7 @@ const paymentOptions = "Direct payment, or EMI via approved NBFC partners.";
 export const sharedPricingCard = {
   title: "Programme fee",
   programmeFee,
-  total: `Total ${totalFee}`,
+  total: `Total ${programmeFee}`,
   feeBreakdown: "Programme fee may change with Laptop Fee:₹7,000",
   ctaPrimary: "Request a Demo Class",
   ctaSecondary: "Placement Report",

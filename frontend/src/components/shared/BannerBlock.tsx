@@ -47,8 +47,8 @@ const BannerBlock: React.FC<BannerBlockProps> = ({
                     src={imageSrc}
                     loading="lazy"
                     decoding="async"
-                    width={56}
-                    height={80}
+                    width={75}
+                    height={110}
                     alt={imageAlt}
                     className={styles.bookCoverImg}
                   />
@@ -65,11 +65,11 @@ const BannerBlock: React.FC<BannerBlockProps> = ({
 
         {/* Texts */}
         <div className="flex-grow min-w-0">
-          <h3 className="text-[14px] sm:text-[16px] md:text-[16px] font-semibold text-gray-900 whitespace-normal">
+          <h3 className="text-[14px] sm:text-[16px] md:text-[16px] py-2 font-semibold text-gray-900 whitespace-normal">
             {title}
           </h3>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-gray-600 font-medium mt-1">
+            <p className="text-xs sm:text-sm pt-1 text-gray-600 font-medium mt-1">
               {subtitle}
             </p>
           )}
