@@ -356,7 +356,7 @@ function Navbar() {
               >
                 <Image
                   src="/Chaters_Union.avif"
-                  alt="Charters Union of Business - Home"
+                  alt="Charters'Union"
                   fill
                   sizes="(max-width: 640px) 112px, (max-width: 768px) 144px, 160px"
                   className="object-contain object-left"

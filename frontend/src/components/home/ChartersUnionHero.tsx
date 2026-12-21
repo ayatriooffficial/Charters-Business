@@ -60,7 +60,7 @@ function ChartersUnionHero() {
           </div>
         </button>
 
-        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] min-h-[min(125vw,32rem)] max-h-[85vh] overflow-hidden [container-type:size] md:min-h-0 md:max-h-[max(85vh,41.015625vw)]">
+        <div className="relative w-full aspect-[375/667] sm:aspect-[4/3] md:aspect-[1920/940] min-h-[min(125vw,32rem)] max-h-[75vh] overflow-hidden [container-type:size] md:min-h-0 md:max-h-[max(85vh,41.015625vw)]">
           {/* Use the artwork as the coordinate system for its overlays. */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 aspect-[515/698] w-[min(100cqw,73.782cqh)] md:aspect-[1280/525] md:w-[max(100cqw,243.81cqh)] [container-type:inline-size]">
             <picture>
