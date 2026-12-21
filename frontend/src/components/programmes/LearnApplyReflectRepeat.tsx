@@ -44,14 +44,22 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
     const container = scrollContainerRef.current;
     if (container) {
       container.addEventListener("scroll", checkScrollButtons, { passive: true });
-      return () => container.removeEventListener("scroll", checkScrollButtons);
     }
+    window.addEventListener("resize", checkScrollButtons, { passive: true });
+    return () => {
+      if (container) {
+        container.removeEventListener("scroll", checkScrollButtons);
+      }
+      window.removeEventListener("resize", checkScrollButtons);
+    };
   }, []);
 
   const scrollLeft = () => {
     if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: -400,
+      const el = scrollContainerRef.current;
+      const step = window.innerWidth < 768 ? el.clientWidth : 400;
+      el.scrollBy({
+        left: -step,
         behavior: "smooth",
       });
     }
@@ -59,8 +67,10 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
 
   const scrollRight = () => {
     if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({
-        left: 400,
+      const el = scrollContainerRef.current;
+      const step = window.innerWidth < 768 ? el.clientWidth : 400;
+      el.scrollBy({
+        left: step,
         behavior: "smooth",
       });
     }
@@ -91,7 +101,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
         className="bg-white text-black pt-4 sm:pt-6 md:pt-8"
         aria-labelledby="main-heading"
       >
-        <div className="max-w-[85rem] mx-auto pt-[4rem] sm:pt-14">
+        <div className="max-w-[85rem] mx-auto pt-6 md:pt-14">
           {/* Header Section */}
           <div className="mb-4 sm:mb-6 md:mb-8">
             <h2
@@ -104,7 +114,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               </HighlightText>
             </h2>
             {data.subtitle && (
-              <p className="text-black text-sm sm:text-base md:text-lg text-center max-w-4xl mx-auto leading-relaxed"
+              <p className="text-black text-sm sm:text-base md:text-lg text-center max-w-4xl mx-auto leading-relaxed px-4 md:px-0"
                 dangerouslySetInnerHTML={{
                   __html: boldText(data.subtitle)
                 }}
@@ -114,7 +124,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
 
           {/* Subject Categories Navigation */}
           <nav
-            className=""
+            className="w-full max-w-full"
             role="navigation"
             aria-labelledby="category-nav-heading"
           >
@@ -122,7 +132,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               Course Subject Categories
             </h3>
             <div
-              className="flex overflow-x-auto scrollbar-hide gap-0 justify-start sm:justify-center"
+              className="flex flex-nowrap overflow-x-auto scrollbar-hide gap-0 justify-start lg:justify-center w-full max-w-full"
               role="tablist"
               aria-label="Course categories"
             >
@@ -130,7 +140,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
                 <button
                   key={category.id}
                   onClick={() => handleCategoryChange(category.id)}
-                  className={`relative max-w-[200px] px-4 sm:px-6 md:px-6 py-3 sm:py-4 text-left focus:outline-none ${activeCategory === category.id
+                  className={`relative shrink-0 min-w-[155px] md:shrink md:min-w-0 max-w-[200px] max-md:flex max-md:flex-col max-md:justify-start px-4 md:px-3 lg:px-6 py-3 sm:py-4 text-left focus:outline-none ${activeCategory === category.id
                     ? "text-black"
                     : "text-black hover:bg-[#F6F4F2]"
                     }`}
@@ -227,7 +237,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               {/* Scrollable Container */}
               <div
                 ref={scrollContainerRef}
-                className="flex overflow-x-auto scrollbar-hide"
+                className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory md:snap-none w-full max-w-full"
                 style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
                 role="list"
                 aria-label={`${data.categories.find((c) => c.id === activeCategory)?.title} course locations`}
@@ -235,7 +245,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
                 {currentCourseSet.map((courseSet, index) => (
                   <article
                     key={`${activeCategory}-${index}`}
-                    className="bg-white text-black p-4 sm:p-5 space-y-2 sm:space-y-3 flex-shrink-0 w-[280px] sm:w-80 md:w-96 h-[280px] sm:h-[320px] md:h-[350px] flex flex-col overflow-hidden border-r border-b border-t  border-gray-200"
+                    className="bg-white text-black px-10 py-4 md:p-5 space-y-2 sm:space-y-3 flex-shrink-0 w-full min-w-full md:w-96 md:min-w-0 min-h-[280px] h-auto md:h-[350px] flex flex-col md:overflow-hidden snap-start md:snap-align-none max-md:border-l border-r border-b border-t border-gray-200"
                     role="listitem"
                     aria-labelledby={`course-set-${activeCategory}-${index}-heading`}
                   >

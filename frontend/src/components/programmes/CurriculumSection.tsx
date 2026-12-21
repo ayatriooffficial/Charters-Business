@@ -287,18 +287,29 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                             aria-label={`${item.title} curriculum details`}
                           >
                             {/* Mobile-only image at top of card */}
-                            {item.termImage && (
-                              <div className="lg:hidden mb-4 mt-4">
-                                <Image
-                                  src={item.termImage}
-                                  alt={`${item.title} skyline`}
-                                  width={800}
-                                  height={400}
-                                  className="w-full h-48 object-cover"
-                                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 800px"
-                                />
-                              </div>
-                            )}
+                            {item.termImage && (() => {
+                              const isDgmMonth01 =
+                                (slug === "digital-growth-and-marketing" ||
+                                  pathname.includes("digital-growth-and-marketing")) &&
+                                item.id === "dubai" &&
+                                item.term === "Month 01";
+                              return (
+                                <div className="lg:hidden mb-4 mt-4">
+                                  <Image
+                                    src={item.termImage}
+                                    alt={`${item.title} skyline`}
+                                    width={800}
+                                    height={400}
+                                    className={
+                                      isDgmMonth01
+                                        ? "w-full h-auto max-w-full object-contain"
+                                        : "w-full h-48 object-cover"
+                                    }
+                                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 100vw, 800px"
+                                  />
+                                </div>
+                              );
+                            })()}
 
                             {item.internship ? (
                               <div className="pt-4 space-y-4">
