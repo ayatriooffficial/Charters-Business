@@ -873,94 +873,85 @@ export const cba: Programme = {
     },
     subtitle: `Hands-on courses and workshops designed to build real businesses— because real learning <br class="hidden sm:block" /> comes from apply on real company.`,
     categories: [
-      { id: "strategy", label: "STRAT", title: "Strategy & Leadership" },
-      { id: "finance", label: "FIN", title: "Finance & Analytics" },
-      { id: "marketing", label: "MKT", title: "Marketing & Sales" },
-      { id: "operations", label: "OPS", title: "Operations & Supply Chain" },
+      { id: "strategy", label: "CCEF", title: "Corporate communication & English fluency" },
+      { id: "finance", label: "EPPC", title: "Executive Presence & Personal Confidence" },
+      { id: "marketing", label: "MSME", title: "Social contribution with real business experience" },
+      { id: "operations", label: "RJP", title: "Research & Journal Publishing" },
       {
         id: "entrepreneur",
-        label: "ENT",
-        title: "Entrepreneurship & Innovation",
+        label: "CRWP",
+        title: "Career readiness and workplace preparation",
       },
-      { id: "tech", label: "TECH", title: "Technology & Digital Business" },
+      { id: "tech", label: "ETVD", title: "Entrepreneurial Thinking & Venture Development" },
     ],
     courseData: {
       strategy: [
         {
           term: "TERM 1",
-          location: "Mumbai",
+          location: "Month 1",
+
           courses: [
             {
-              code: "STRAT 101",
-              title: "How to build a comprehensive business strategy",
+              code: "CCEF 101",
+              title: "Building English-speaking confidence",
             },
             {
-              code: "STRAT 102",
-              title: "How to lead high-performing teams effectively",
+              code: "CCEF 102",
+              title: "Everyday and professional vocabulary",
             },
             {
-              code: "STRAT 103",
-              title: "How to analyze competitive landscapes",
+              code: "CCEF 103",
+              title: "Grammar, pronunciation and sentence formation",
             },
             {
-              code: "STRAT 104",
-              title: "How to create sustainable competitive advantages",
-            },
-            {
-              code: "STRAT 105",
-              title: "How to drive organizational change",
+              code: "CCEFT 104",
+              title: "Self-introduction and everyday conversations",
             },
           ],
         },
         {
           term: "TERM 2",
-          location: "Delhi",
+          location: "Month 2",
+
           courses: [
             {
-              code: "STRAT 201",
-              title: "How to make strategic decisions under uncertainty",
+              code: "CCEF 201",
+              title: "Corporate communication and workplace English",
             },
             {
-              code: "STRAT 202",
-              title: "How to manage corporate portfolios",
+              code: "CCEF 202",
+              title: "Business conversations, calls and meetings",
             },
             {
-              code: "STRAT 203",
-              title: "How to build strategic alliances and partnerships",
+              code: "CCEF 203",
+              title: "Professional email and written communication",
             },
             {
-              code: "STRAT 204",
-              title: "How to lead digital transformation initiatives",
-            },
-            {
-              code: "STRAT 205",
-              title: "How to develop growth strategies for emerging markets",
+              code: "CCEF 204",
+              title: "Group discussions and presentation skills",
             },
           ],
         },
         {
           term: "TERM 3",
-          location: "Bangalore",
+          location: "Month 3",
+
           courses: [
             {
-              code: "STRAT 301",
-              title: "How to manage mergers and acquisitions",
+              code: "CCEF 301",
+              title: "Client and management communication",
             },
             {
-              code: "STRAT 302",
-              title: "How to create blue ocean strategies",
+              code: "CCEF 302",
+              title: "Explaining financial information in English",
             },
             {
-              code: "STRAT 303",
-              title: "How to implement strategic initiatives",
+              code: "CCEF 303",
+              title: "Professional presentations and business storytelling",
             },
             {
-              code: "STRAT 304",
-              title: "How to build resilient organizations",
-            },
-            {
-              code: "STRAT 305",
-              title: "How to develop crisis management frameworks",
+              code: "CCEF 304",
+              title: "Interview communication and workplace fluency",
             },
           ],
         },
@@ -968,7 +959,7 @@ export const cba: Programme = {
       finance: [
         {
           term: "TERM 1",
-          location: "Mumbai",
+          location: "Month 1",
           courses: [
             {
               code: "FIN 101",
@@ -994,7 +985,7 @@ export const cba: Programme = {
         },
         {
           term: "TERM 2",
-          location: "Delhi",
+          location: "Month 2",
           courses: [
             {
               code: "FIN 201",

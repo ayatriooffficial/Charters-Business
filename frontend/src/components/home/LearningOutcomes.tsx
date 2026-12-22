@@ -76,7 +76,7 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
           {data?.comparisonTable && (
             <div className="mb-16 mt-8">
               <p className="text-sm font-semibold text-gray-500 tracking-wider mb-2 uppercase text-center">{data.comparisonTable.subtitle}</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-8 text-center">{data.comparisonTable.title}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 pb-[3.25rem] text-center">{data.comparisonTable.title}</h2>
               <div className="overflow-x-auto rounded-lg">
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -85,10 +85,10 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
                         <th
                           key={i}
                           className={`p-2 sm:p-3 md:p-4 font-semibold text-[10px] sm:text-xs md:text-sm ${i === 1
-                              ? 'bg-[#B30437] text-white w-[45%] border-t-2 border-x-2 border-t-[#B30437] border-l-[#B30437] border-r-[#B30437]'
-                              : i === 0
-                                ? 'bg-transparent w-[25%] border-b border-gray-200'
-                                : 'bg-gray-50 text-gray-700 w-[30%] border-t border-x border-gray-200 border-b'
+                            ? 'bg-[#B30437] text-white w-[45%] border-t-2 border-x-2 border-t-[#B30437] border-l-[#B30437] border-r-[#B30437]'
+                            : i === 0
+                              ? 'bg-transparent w-[25%] border-b border-gray-200'
+                              : 'bg-gray-50 text-gray-700 w-[30%] border-t border-x border-gray-200 border-b'
                             }`}
                         >
                           {i === 0 ? null : header}
