@@ -36,7 +36,7 @@ export const homeStudentCategories: StudentCategory[] = [
 // Single source of truth: individual student records (referenced by both homeStudents and the course arrays).
 const varshaNadia: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -53,16 +53,16 @@ const varshaNadia: Student = {
 };
 
 const raviPatel: Student = {
-  batch: "JUL 2025",
-  city: "Ahmedabad",
+  batch: "JAN 2026",
+  city: "Vivekananda College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Mallcom India/Kariwala & Co — Accounts & Finance",
+  researchPaper: "Impact of Artificial Intelligence on Corporate Accounting Practices in India",
+  caseStudies: "Revenue recognition, commission accounting, delivery expenses, platform costs, EBITDA",
   linkedinUrl: "#",
   name: "Ravi Patel",
   id: "ravi-patel",
@@ -72,13 +72,13 @@ const raviPatel: Student = {
 
 const priyaDasgupto: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
+  internship: "Arightco Consulting — Taxation",
   researchPaper: "Social media influence on consumer buying behavior",
   caseStudies: "How Amul maintained brand dominance for 70+ years...",
   linkedinUrl: "#",
@@ -89,18 +89,18 @@ const priyaDasgupto: Student = {
 };
 
 const rahulSharma: Student = {
-  batch: "JUL 2025",
-  city: "Ahmedabad",
+  batch: "JAN 2025",
+  city: "Maulana Azad College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Jalan Group — Accounts & Taxation",
+  researchPaper: "Working Capital Management and Its Impact on Business Profitability",
+  caseStudies: "Revenue recognition, commission accounting, delivery expenses, platform costs, EBITDA",
   linkedinUrl: "#",
-  name: "Rahul Sharma",
+  name: "Subosis Das",
   id: "rahul-sharma-jul",
   imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786015920/Bikrom_haldar_jjnto8.avif",
   category: "jul",
@@ -108,15 +108,15 @@ const rahulSharma: Student = {
 
 const alokShukla: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Jadavpur University",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Jalan Group — Accounts & Taxation",
+  researchPaper: "Role of Artificial Intelligence in Detecting Accounting Fraud",
+  caseStudies: "Inventory accounting, purchase management, gross margin, marketplace vs inventory model",
   linkedinUrl: "#",
   name: "Alok Shukla",
   id: "alok-shukla",
@@ -126,15 +126,15 @@ const alokShukla: Student = {
 
 const natasaSikdar: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Shri Shikshayatan",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Serviiion Enterprises — Accountant",
+  researchPaper: "Role of Artificial Intelligence in Detecting Accounting Fraud",
+  caseStudies: "Cost of goods sold, inventory, product returns, warranty provisions, gross profit",
   linkedinUrl: "#",
   name: "Natasa Sikdar",
   id: "natasa-sikdar",
@@ -144,7 +144,7 @@ const natasaSikdar: Student = {
 
 const bishnuSarkar: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -162,15 +162,15 @@ const bishnuSarkar: Student = {
 
 const paritoshMajhi: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Asutosh College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "HM Power & Cables — Accounts & GST",
+  researchPaper: "Role of Artificial Intelligence in Detecting Accounting Fraud",
+  caseStudies: "Cost of goods sold, inventory, product returns, warranty provisions, gross profit",
   linkedinUrl: "#",
   name: "Paritosh Majhi",
   id: "paritosh-majhi",
@@ -180,7 +180,7 @@ const paritoshMajhi: Student = {
 
 const nehaSingh: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -198,7 +198,7 @@ const nehaSingh: Student = {
 
 const parthoSen: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -215,16 +215,16 @@ const parthoSen: Student = {
 };
 
 const sanjanaBanerjee: Student = {
-  batch: "JUL 2025",
-  city: "Ahmedabad",
+  batch: "JAN 2025",
+  city: "Goenka College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "HM Power & Cables — Accounts & GST",
+  researchPaper: "Challenges Faced by SMEs in TDS and TCS Compliance in India",
+  caseStudies: "Cost of goods sold, inventory, product returns, warranty provisions, gross profit",
   linkedinUrl: "#",
   name: "Sanjana Banerjee",
   id: "sanjana-banerjee",
@@ -233,16 +233,16 @@ const sanjanaBanerjee: Student = {
 };
 
 const rahulSharmaJan: Student = {
-  batch: "JUL 2025",
-  city: "Ahmedabad",
+  batch: "JAN 2025",
+  city: "Surendranath College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "HM Power & Cables/	KGRS & Co. — Accounts & GST",
+  researchPaper: "Income Tax Awareness and Tax Planning Behaviour Among Young Professionals",
+  caseStudies: "Course revenue recognition, faculty salaries, deferred revenue, centre-level profitability",
   linkedinUrl: "#",
   name: "Rahul Sharma",
   id: "rahul-sharma-jan",
@@ -252,15 +252,15 @@ const rahulSharmaJan: Student = {
 
 const afreenKhan: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Maulana Azad College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Tongani Tea Company — Finance & Compliance",
+  researchPaper: "Challenges Faced by SMEs in TDS and TCS Compliance in India",
+  caseStudies: "Inventory accounting, purchase management, gross margin, marketplace vs inventory model",
   linkedinUrl: "#",
   name: "Afreen Khan",
   id: "afreen-khan",
@@ -271,15 +271,15 @@ const afreenKhan: Student = {
 
 const sunitaDas: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Goenka College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Kariwala & Co — Accounts & Audit",
+  researchPaper: "Income Tax Awareness and Tax Planning Behaviour Among Young Professionals",
+  caseStudies: "Inventory accounting, purchase management, gross margin, marketplace vs inventory model",
   linkedinUrl: "#",
   name: "Sunita Das",
   id: "sunita-das",
@@ -290,7 +290,7 @@ const sunitaDas: Student = {
 
 const somnathJana: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -309,7 +309,7 @@ const somnathJana: Student = {
 
 const rohonGupta: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -328,7 +328,7 @@ const rohonGupta: Student = {
 
 const kousikBanerjee: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
@@ -347,15 +347,15 @@ const kousikBanerjee: Student = {
 
 const poojaGupta: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "KIIT Odisha",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Yamuna Freights & Logistics — Taxation",
+  researchPaper: "Impact of Artificial Intelligence on Corporate Accounting Practices in India",
+  caseStudies: "Inventory accounting, purchase management, gross margin, marketplace vs inventory model",
   linkedinUrl: "#",
   name: "Pooja Gupta",
   id: "pooja-gupta",
@@ -365,16 +365,16 @@ const poojaGupta: Student = {
 };
 
 const arshiRoy: Student = {
-  batch: "JUL 2025",
-  city: "Ahmedabad",
+  batch: "JAN 2025",
+  city: "Maulana Azad College",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
   previousCollege: "Gujarat University",
   background: "BCOM Graduate Fresher",
-  internship: "Ogilvy India — Digital marketing campaigns",
-  researchPaper: "Social media influence on consumer buying behavior",
-  caseStudies: "How Amul maintained brand dominance for 70+ years...",
+  internship: "Yamuna Freights & Logistics — GST & Taxation",
+  researchPaper: "Impact of Artificial Intelligence on Corporate Accounting Practices in India",
+  caseStudies: "Service revenue, professional payouts, commission accounting, employee costs",
   linkedinUrl: "#",
   name: "Arshi Roy",
   id: "arshi-roy",
@@ -385,7 +385,7 @@ const arshiRoy: Student = {
 
 const mohitBansal: Student = {
   batch: "JUL 2025",
-  city: "Ahmedabad",
+  city: "Kolkata",
   company: "TATA",
   role: "Marketing Executive",
   timeToPlace: "Just in 7 months",
