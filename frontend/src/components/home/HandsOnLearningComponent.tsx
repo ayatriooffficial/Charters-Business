@@ -633,10 +633,10 @@ function HandsOnLearningComponent() {
               </p>
               <h2
                 id="hands-on-heading"
-                className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+                className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
               >
                 Real Clients.
-                <HighlightText className="mx-1 sm:mx-2 font-bold">
+                <HighlightText className="mx-1 sm:mx-2 font-semibold">
                   Real Problems.
                 </HighlightText>
                 Real Impact.

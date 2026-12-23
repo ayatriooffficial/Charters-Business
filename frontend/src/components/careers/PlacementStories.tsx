@@ -42,7 +42,7 @@ export default function PlacementStories() {
         <div className="mb-4 sm:mb-6 px-4 sm:px-5">
           <h2 className="text-center text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900">
             Placements{" "}
-            <HighlightText className="font-extrabold">
+            <HighlightText className="font-semibold">
               Stories
             </HighlightText>
           </h2>

@@ -295,7 +295,7 @@ export default function ComprehensivePage() {
             </p>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-black leading-tight">
               Faculty that{" "}
-              <HighlightText className="font-bold">
+              <HighlightText className="font-semibold">
                 inspire and empower
               </HighlightText>
             </h2>
@@ -542,7 +542,7 @@ export default function ComprehensivePage() {
                             </p>
                             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-black leading-tight">
                               Lessons from the{" "}
-                              <HighlightText className="font-bold">
+                              <HighlightText className="font-semibold">
                                 best in the business
                               </HighlightText>
                             </h2>

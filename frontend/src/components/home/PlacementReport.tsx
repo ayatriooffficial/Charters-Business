@@ -39,10 +39,10 @@ const PlacementReportDashboard = () => {
             </p>
             <h2
               id="placement-report-heading"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               Charters'{" "}
-              <HighlightText className="mx-2 font-bold text-black">
+              <HighlightText className="mx-2 font-semibold text-black">
                 &apos;Career Transition&apos;
               </HighlightText>
               {" "}'25/26'{" "}

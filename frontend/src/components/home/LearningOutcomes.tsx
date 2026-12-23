@@ -76,7 +76,7 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
           {data?.comparisonTable && (
             <div className="mb-16 mt-8">
               <p className="text-sm font-semibold text-gray-500 tracking-wider mb-2 uppercase text-center">{data.comparisonTable.subtitle}</p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 pb-[3.25rem] text-center">{data.comparisonTable.title}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-[35px] font-semibold text-gray-900 pb-[3.25rem] text-center">{data.comparisonTable.title}</h2>
               <div className="overflow-x-auto rounded-lg">
                 <table className="w-full text-left border-collapse">
                   <thead>
@@ -122,9 +122,9 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
               {data.eyebrow}
             </p>
           )}
-          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
             {data?.title?.prefix}{" "}
-            <HighlightText className="font-bold">
+            <HighlightText className="font-semibold">
               {data?.title?.highlight}
             </HighlightText>{" "}
             {data?.title?.suffix}

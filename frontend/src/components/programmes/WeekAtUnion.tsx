@@ -48,12 +48,12 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
             </p>
             <h2
               id="week-heading"
-              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-black mb-3 sm:mb-4 text-center"
+              className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-semibold text-black mb-3 sm:mb-4 text-center"
             >
               {headingParts.length === 2 ? (
                 <>
                   {headingParts[0]}
-                  <HighlightText className="font-bold hl-px-0">
+                  <HighlightText className="font-semibold hl-px-0">
                     {highlightWord}
                   </HighlightText>
                   {headingParts[1]}

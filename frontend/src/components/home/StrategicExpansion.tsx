@@ -566,9 +566,9 @@ const StrategicExpansion: React.FC = () => {
                 <>
                     <div className="flex-shrink-0 text-center mb-8 sm:mb-8">
                         <p className=" text-sm px-[40px] font-semibold text-[#B30437] tracking-wider mb-4 sm:mb-6">NEXT-GENERATION GUARANTEE EMPLOYABILITY ECOSYSTEM</p>
-                        <h2 className="leading-none text-black px-[20px] text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+                        <h2 className="leading-none text-black px-[20px] text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
                             1st Week to 1st Job:
-                            <HighlightText className="font-bold">CareerPathx™</HighlightText>{" "} Career AI-Engine
+                            <HighlightText className="font-semibold">CareerPathx™</HighlightText>{" "} Career AI-Engine
                         </h2>
                         <div className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:justify-center sm:items-center gap-3 sm:gap-6 mb-2 sm:mb-4 w-fit mx-auto sm:w-full">
                             <p className="text-sm sm:text-base text-gray-600 px-[20px] md:px-[50px] lg:px-[70px]">A complete AI-Powerd career-operating system that transforms enrolled students in <strong>accounting</strong>, <strong>digital marketing</strong>, and <strong>technology & business</strong> into <strong>100% employability assurance</strong> — through <strong>7 sequential stages</strong> in <strong>7 months</strong>.</p>
@@ -838,10 +838,10 @@ const StrategicExpansion: React.FC = () => {
                             </div>
 
                             {showInterviewAI && (
-                              <GlobalLoginModal
-                                  isOpen={showInterviewAI}
-                                  onClose={() => setShowInterviewAI(false)}
-                              />
+                                <GlobalLoginModal
+                                    isOpen={showInterviewAI}
+                                    onClose={() => setShowInterviewAI(false)}
+                                />
                             )}
                         </div>
                     </div>

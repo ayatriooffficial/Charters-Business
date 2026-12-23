@@ -284,10 +284,10 @@ function WorldImmersion() {
             }
             .wi-country-roller { animation: wi-country-roll 12.6s ease-in-out infinite; will-change: transform; }
           `}</style>
-          <h2 className="flex flex-nowrap items-center justify-center gap-[0.35em] whitespace-nowrap px-2 pb-[17px] font-bold leading-none text-black text-[clamp(0.58rem,2.65vw,2.1875rem)]">
-            <span className="font-bold">
-              7 International Markets.
-            </span>
+          <h2 className="flex flex-nowrap items-center justify-center gap-[0.35em] whitespace-nowrap px-2 pb-[17px] font-semibold leading-none text-black text-[clamp(0.58rem,2.65vw,2.1875rem)]">
+
+            7 International Markets.
+
 
             <HighlightText>
               <span
@@ -297,7 +297,7 @@ function WorldImmersion() {
               >
                 <span className="wi-country-roller block" aria-hidden="true">
                   {[...immersionData, immersionData[0]].map(({ location, flag }, i) => (
-                    <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-bold text-black">
+                    <span key={`${location}-${i}`} className="flex h-[1.5em] items-center justify-center gap-[0.45em] whitespace-nowrap font-semibold text-black">
                       <Image src={flag} alt="" width={28} height={20} className="h-[0.95em] w-[1.35em] shrink-0 object-cover" />
                       <span>{location}</span>
                     </span>

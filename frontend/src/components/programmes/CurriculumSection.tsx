@@ -146,9 +146,9 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
           </p>
           <h2
             id="curriculum-heading"
-            className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+            className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
           >
-            <HighlightText className="font-bold hl-px-0">
+            <HighlightText className="font-semibold hl-px-0">
               {data.titleHighlight}
             </HighlightText>{" "}
             {data.titleRest}

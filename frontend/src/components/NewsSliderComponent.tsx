@@ -149,7 +149,7 @@ const NewsSliderComponent: React.FC<NewsSliderComponentProps> = ({
           <div>
             <h2
               id="news-slider-heading"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               Charter&apos;s in the News
             </h2>

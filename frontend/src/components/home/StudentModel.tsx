@@ -80,10 +80,10 @@ function StudentModel({ data }: StudentModelProps) {
             )}
             <h2
               id="students-heading"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               {titleData?.prefix}{" "}
-              <HighlightText className="font-bold hl-px-0">{titleData?.highlight}</HighlightText>
+              <HighlightText className="font-semibold hl-px-0">{titleData?.highlight}</HighlightText>
               {titleData?.suffix ? " " + titleData.suffix : ""}
             </h2>
             {subtitleText && (

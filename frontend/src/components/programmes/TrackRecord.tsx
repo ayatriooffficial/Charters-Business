@@ -162,10 +162,10 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
             <p className="text-xs sm:text-sm font-semibold text-[#B30437] tracking-wider mb-2 sm:mb-3" role="text">PLACEMENT REPORT</p>
             <h2
               id="track-record-heading"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               A Proven{" "}
-              <HighlightText className="font-bold hl-px-0">Internship & Placement</HighlightText> {" "} Outcomes
+              <HighlightText className="font-semibold hl-px-0">Internship & Placement</HighlightText> {" "} Outcomes
             </h2>
             <h3 className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
               {data.auditorText ? (

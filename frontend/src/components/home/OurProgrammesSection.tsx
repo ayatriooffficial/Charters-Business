@@ -24,10 +24,10 @@ export default function OurProgrammesSection() {
             </p>
             <h2
               id="programmes-heading"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               {" "}
-              <HighlightText className="mx-2 font-bold text-black">
+              <HighlightText className="mx-2 font-semibold text-black">
                 &apos;Hands-on & Placement&apos;
               </HighlightText>
               {" "}Driven{" "}

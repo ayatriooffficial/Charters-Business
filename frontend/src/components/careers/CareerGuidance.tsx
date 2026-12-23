@@ -129,7 +129,7 @@ export default function CareerGuidance() {
           <div className="flex flex-col items-center justify-center text-center">
             <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 mb-2 sm:mb-3">
               Benefit From a{" "}
-              <HighlightText className="font-extrabold">
+              <HighlightText className="font-semibold">
                 Career Pathway
               </HighlightText>
             </h2>

@@ -109,7 +109,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight text-center px-2"
             >
 
-              <HighlightText className="font-bold hl-px-2.5">
+              <HighlightText className="font-semibold hl-px-2.5">
                 Learn. Apply. Repeat. Reflect.
               </HighlightText>
             </h2>

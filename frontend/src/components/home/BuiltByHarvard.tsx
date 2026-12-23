@@ -24,10 +24,10 @@ function BuiltByHarvard() {
       <div className="text-center mb-8 sm:mb-10">
         <h2
           id="trusted-companies-heading"
-          className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+          className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
         >
           The most{" "}
-          <HighlightText className="mx-2 font-bold">
+          <HighlightText className="mx-2 font-semibold">
             Innovative Job-Ready
           </HighlightText>{" "}
           Institution

@@ -99,10 +99,10 @@ export default function LifeAtCharters() {
             <div className="bg-white pt-22 sm:pt-22 border-b border-gray-200">
                 {/* Header */}
                 <div className="w-full mx-auto text-center px-4 sm:px-0 px-6 sm:px-10 lg:px-16 pb-10 sm:pb-12">
-                    <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+                    <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
                         Life at Charters&apos; Union
                         <br />
-                        <HighlightText className="mx-2 font-bold">
+                        <HighlightText className="mx-2 font-semibold">
                             Real-World Learning in Action
                         </HighlightText>
                     </h2>

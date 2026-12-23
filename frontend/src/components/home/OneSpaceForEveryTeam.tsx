@@ -62,9 +62,9 @@ const OneSpaceForEveryTeam = () => {
           >
             FULL-TIME JOB OFFER EXTENDED - BEFORE INTERNSHIP END{" "}
           </p>
-          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
             Young Charter&apos;s at{" "}
-            <HighlightText className="font-bold">
+            <HighlightText className="font-semibold">
               Global Companys'
             </HighlightText>
           </h2>

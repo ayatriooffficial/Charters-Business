@@ -508,9 +508,9 @@ export default function FirstStepSuccessComponent() {
             FROM OUR BLOGS & EVENTS
           </p>
 
-          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+          <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
             From the Charter&apos;s{" "}
-            <HighlightText className="font-bold">
+            <HighlightText className="font-semibold">
               Editorial Desk
             </HighlightText>
           </h2>

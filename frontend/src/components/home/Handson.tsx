@@ -515,7 +515,7 @@ function Handson() {
                 <p className="text-xs sm:text-sm font-semibold text-[#B30437] tracking-wider mb-2 sm:mb-3" role="text">
                   EXPERIENTIAL EDUCATION
                 </p>
-                <h2 id="handson-programs-heading" className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]">
+                <h2 id="handson-programs-heading" className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
                   <span className="bg-[#B30437] text-[#ffffff] px-1" style={{ fontWeight: 700 }}>
                     &apos;Global Carrululam&apos;
                   </span>
@@ -547,10 +547,10 @@ function Handson() {
 
             <h2
               id="handson-programs-heading-alt"
-              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-bold pb-[17px]"
+              className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               AI-Ready{" "}
-              <HighlightText className="mx-2 font-bold text-black">
+              <HighlightText className="mx-2 font-semibold text-black">
                 &apos;Global Curriculum&apos;
               </HighlightText>
               {" "}along with{" "}
