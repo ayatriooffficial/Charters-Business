@@ -877,12 +877,8 @@ export const cba: Programme = {
       { id: "finance", label: "EPPC", title: "Executive Presence & Personal Confidence" },
       { id: "marketing", label: "MSME", title: "Social contribution with real business experience" },
       { id: "operations", label: "RJP", title: "Research & Journal Publishing" },
-      {
-        id: "entrepreneur",
-        label: "CRWP",
-        title: "Career readiness and workplace preparation",
-      },
-      { id: "tech", label: "ETVD", title: "Entrepreneurial Thinking & Venture Development" },
+      { id: "tech", label: "CRWP", title: "Career readiness and workplace preparation", },
+      { id: "entrepreneur", label: "ETVD", title: "Entrepreneurial Thinking & Venture Development" },
     ],
     courseData: {
       strategy: [
@@ -916,7 +912,7 @@ export const cba: Programme = {
           courses: [
             {
               code: "CCEF 201",
-              title: "Corporate communication and workplace English",
+              title: "Corporate communication & workplace English",
             },
             {
               code: "CCEF 202",
@@ -962,24 +958,20 @@ export const cba: Programme = {
           location: "Month 1",
           courses: [
             {
-              code: "FIN 101",
-              title: "How to analyze financial statements comprehensively",
+              code: "EPPC 101",
+              title: "Understanding body language",
             },
             {
-              code: "FIN 102",
-              title: "How to value companies using DCF models",
+              code: "EPPC 102",
+              title: "Posture, gestures and eye contact",
             },
             {
-              code: "FIN 103",
-              title: "How to build financial forecasting models",
+              code: "EPPC 103",
+              title: "Facial expressions and active listening",
             },
             {
-              code: "FIN 104",
-              title: "How to manage working capital efficiently",
-            },
-            {
-              code: "FIN 105",
-              title: "How to understand corporate finance fundamentals",
+              code: "EPPC 104",
+              title: "Building confidence and positive first impressions",
             },
           ],
         },
@@ -988,120 +980,121 @@ export const cba: Programme = {
           location: "Month 2",
           courses: [
             {
-              code: "FIN 201",
-              title: "How to structure investment portfolios",
+              code: "EPPC 201",
+              title: "Professional body language in the workplace",
             },
             {
-              code: "FIN 202",
-              title: "How to assess and manage financial risks",
+              code: "EPPC 202",
+              title: "Presentation presence and stage confidence",
             },
             {
-              code: "FIN 203",
-              title: "How to analyze mergers and acquisitions deals",
+              code: "EPPC 203",
+              title: "Non-verbal communication in meetings",
             },
-            { code: "FIN 204", title: "How to raise capital for businesses" },
             {
-              code: "FIN 205",
-              title: "How to conduct due diligence for investments",
+              code: "EPPC 204",
+              title: "Professional etiquette and interpersonal behaviour"
             },
           ],
         },
         {
           term: "TERM 3",
-          location: "Singapore",
+          location: "Month 3",
           courses: [
             {
-              code: "FIN 301",
-              title: "How to structure private equity deals",
-            },
-            { code: "FIN 302", title: "How to manage hedge fund strategies" },
-            {
-              code: "FIN 303",
-              title: "How to analyze derivatives and options",
+              code: "EPPC 301",
+              title: "Executive presence & leadership communication",
             },
             {
-              code: "FIN 304",
-              title: "How to implement treasury management systems",
+              code: "EPPC 302",
+              title: "Body language during job interviews"
             },
-            { code: "FIN 305", title: "How to prepare companies for IPOs" },
+            {
+              code: "EPPC 303",
+              title: "Handling difficult conversations confidently",
+            },
+            {
+              code: "EPPC 304",
+              title: "Virtual meeting presence and professional image",
+            },
           ],
         },
       ],
       marketing: [
         {
           term: "TERM 1",
-          location: "Mumbai",
+          location: "Month 1",
           courses: [
             {
-              code: "MKT 101",
+              code: "MSME 101",
               title: "How to build compelling brand narratives",
             },
             {
-              code: "MKT 102",
+              code: "MSME 102",
               title: "How to design customer acquisition funnels",
             },
             {
-              code: "MKT 103",
+              code: "MSME 103",
               title: "How to conduct market research effectively",
             },
             {
-              code: "MKT 104",
+              code: "MSME 104",
               title: "How to develop product positioning strategies",
             },
             {
-              code: "MKT 105",
+              code: "MSME 105",
               title: "How to create integrated marketing campaigns",
             },
           ],
         },
         {
           term: "TERM 2",
-          location: "Bangalore",
+          location: "Month 2",
           courses: [
             {
-              code: "MKT 201",
+              code: "MSME 201",
               title: "How to master Corporate Accounting channels",
             },
             {
-              code: "MKT 202",
+              code: "MSME 202",
               title: "How to optimize conversion rates systematically",
             },
             {
-              code: "MKT 203",
+              code: "MSME 203",
               title: "How to build social media strategies that work",
             },
             {
-              code: "MKT 204",
+              code: "MSME 204",
               title: "How to create viral content campaigns",
             },
             {
-              code: "MKT 205",
+              code: "MSME 205",
               title: "How to implement marketing automation tools",
             },
           ],
         },
         {
           term: "TERM 3",
-          location: "Dubai",
+          location: "Month 3",
           courses: [
             {
-              code: "MKT 301",
+              code: "MSME 301",
               title: "How to expand into international markets",
             },
             {
-              code: "MKT 302",
+              code: "MSME 302",
               title: "How to build influencer partnerships",
             },
             {
-              code: "MKT 303",
+              code: "MSME 303",
               title: "How to create omnichannel customer experiences",
             },
             {
-              code: "MKT 304",
+              code: "MSME 304",
               title: "How to measure and optimize marketing ROI",
             },
             {
-              code: "MKT 305",
+              code: "MSME 305",
               title: "How to manage brand portfolios effectively",
             },
           ],
@@ -1110,198 +1103,181 @@ export const cba: Programme = {
       operations: [
         {
           term: "TERM 1",
-          location: "Mumbai",
+          location: "Month 1",
           courses: [
             {
-              code: "OPS 101",
-              title: "How to build efficient supply chains",
+              code: "RJP 101",
+              title: "Introduction to business & accounting research",
             },
             {
-              code: "OPS 102",
-              title: "How to optimize production processes",
+              code: "RJP 102",
+              title: "Identifying research problems & questions",
             },
             {
-              code: "OPS 103",
-              title: "How to implement lean manufacturing principles",
+              code: "RJP 103",
+              title: "Research topic selection & objective setting",
             },
-            { code: "OPS 104", title: "How to manage inventory effectively" },
-            { code: "OPS 105", title: "How to design service operations" },
+            { code: "RJP 104", title: "Understanding academic journals and publications" },
+
           ],
         },
         {
           term: "TERM 2",
-          location: "Delhi",
+          location: "Month 2",
           courses: [
             {
-              code: "OPS 201",
-              title: "How to implement Six Sigma methodologies",
+              code: "RJP 201",
+              title: "Research methodology & literature review",
             },
             {
-              code: "OPS 202",
-              title: "How to manage global supply chain networks",
+              code: "RJP 202",
+              title: "Primary and secondary data collection",
             },
             {
-              code: "OPS 203",
-              title: "How to optimize logistics and distribution",
+              code: "RJP 203",
+              title: "Survey design, interviews and data interpretation",
             },
             {
-              code: "OPS 204",
-              title: "How to implement quality management systems",
-            },
-            {
-              code: "OPS 205",
-              title: "How to manage supplier relationships",
+              code: "RJP 204",
+              title: "Academic referencing, citations and research ethics",
             },
           ],
         },
         {
           term: "TERM 3",
-          location: "Singapore",
+          location: "Month 3",
           courses: [
             {
-              code: "OPS 301",
-              title: "How to build resilient supply chains",
+              code: "RJP 301",
+              title: "Structuring a professional research paper",
             },
             {
-              code: "OPS 302",
-              title: "How to implement Industry 4.0 technologies",
+              code: "RJP 302",
+              title: "Abstract, findings, discussion and conclusion writing",
             },
-            { code: "OPS 303", title: "How to manage project portfolios" },
+            { code: "RJP 303", title: "Research paper editing and peer review" },
             {
-              code: "OPS 304",
-              title: "How to optimize warehouse operations",
+              code: "RJP 304",
+              title: "Journal submission and research presentation",
             },
-            {
-              code: "OPS 305",
-              title: "How to implement sustainable operations",
-            },
+
           ],
         },
       ],
-      entrepreneur: [
-        {
-          term: "TERM 1",
-          location: "Bangalore",
-          courses: [
-            {
-              code: "ENT 101",
-              title: "How to identify and validate business ideas",
-            },
-            {
-              code: "ENT 102",
-              title: "How to create minimum viable products",
-            },
-            { code: "ENT 103", title: "How to write winning business plans" },
-            {
-              code: "ENT 104",
-              title: "How to pitch to investors effectively",
-            },
-            { code: "ENT 105", title: "How to build founding teams" },
-          ],
-        },
-        {
-          term: "TERM 2",
-          location: "Mumbai",
-          courses: [
-            {
-              code: "ENT 201",
-              title: "How to raise seed and Series A funding",
-            },
-            { code: "ENT 202", title: "How to achieve product-market fit" },
-            { code: "ENT 203", title: "How to scale startups rapidly" },
-            {
-              code: "ENT 204",
-              title: "How to build startup culture and values",
-            },
-            { code: "ENT 205", title: "How to manage startup finances" },
-          ],
-        },
-        {
-          term: "TERM 3",
-          location: "Silicon Valley",
-          courses: [
-            {
-              code: "ENT 301",
-              title: "How to navigate exits and acquisitions",
-            },
-            {
-              code: "ENT 302",
-              title: "How to build venture-backable businesses",
-            },
-            { code: "ENT 303", title: "How to create innovation frameworks" },
-            {
-              code: "ENT 304",
-              title: "How to manage high-growth organizations",
-            },
-            {
-              code: "ENT 305",
-              title: "How to build sustainable competitive advantages",
-            },
-          ],
-        },
-      ],
+
       tech: [
         {
           term: "TERM 1",
-          location: "Bangalore",
+          location: "Month 1",
           courses: [
             {
-              code: "TECH 101",
-              title: "How to understand technology trends",
+              code: "CRWP 101",
+              title: "Understanding corporate workplace expectations",
             },
             {
-              code: "TECH 102",
-              title: "How to build digital business models",
+              code: "CRWP 102",
+              title: "Career mapping and professional development",
             },
             {
-              code: "TECH 103",
-              title: "How to implement cloud computing solutions",
+              code: "CRWP 103",
+              title: "Building an ATS-friendly professional resume",
             },
             {
-              code: "TECH 104",
-              title: "How to leverage artificial intelligence",
+              code: "CRWP 104",
+              title: "LinkedIn profile and personal branding",
             },
-            { code: "TECH 105", title: "How to design user experiences" },
           ],
         },
         {
           term: "TERM 2",
-          location: "Mumbai",
+          location: "Month 2",
           courses: [
             {
-              code: "TECH 201",
-              title: "How to build data analytics capabilities",
+              code: "CRWP 201",
+              title: "Common HR and technical interview questions",
             },
             {
-              code: "TECH 202",
-              title: "How to implement blockchain solutions",
+              code: "CRWP 202",
+              title: "The STAR method for answering interview questions",
             },
-            { code: "TECH 203", title: "How to manage cybersecurity risks" },
+            { code: "CRWP 203", title: "Group discussions and interview simulations" },
             {
-              code: "TECH 204",
-              title: "How to develop mobile-first strategies",
-            },
-            {
-              code: "TECH 205",
-              title: "How to implement agile methodologies",
+              code: "CRWP 204",
+              title: "First-round and second-round mock interviews",
             },
           ],
         },
         {
           term: "TERM 3",
-          location: "Singapore",
+          location: "Month 3",
           courses: [
-            { code: "TECH 301", title: "How to build IoT ecosystems" },
+            { code: "CRWP 301", title: "Advanced management & corporate mock interviews" },
             {
-              code: "TECH 302",
-              title: "How to implement machine learning models",
+              code: "CRWP 302",
+              title: "Interview feedback & performance improvement",
             },
-            { code: "TECH 303", title: "How to manage API economies" },
+            { code: "CRWP 303", title: "Internship onboarding & workplace readiness" },
             {
-              code: "TECH 304",
-              title: "How to scale technical infrastructure",
+              code: "CRWP 304",
+              title: "Professional conduct, reporting & workplace performance",
             },
-            { code: "TECH 305", title: "How to build platform businesses" },
+          ],
+        },
+      ],
+
+      entrepreneur: [
+        {
+          term: "TERM 1",
+          location: "Month 1",
+          courses: [
+            {
+              code: "ETVD 101",
+              title: "How to identify and validate business ideas",
+            },
+            {
+              code: "ETVD 102",
+              title: "How to create minimum viable products",
+            },
+            { code: "ETVD 103", title: "How to write winning business plans" },
+            {
+              code: "ETVD 104",
+              title: "How to pitch to investors effectively",
+            },
+          ],
+        },
+        {
+          term: "TERM 2",
+          location: "Month 2",
+          courses: [
+            {
+              code: "ETVD 201",
+              title: "How to raise seed and Series A funding",
+            },
+            { code: "ETVD 202", title: "How to achieve product-market fit" },
+            { code: "ETVD 203", title: "How to scale startups rapidly" },
+            {
+              code: "ETVD 204",
+              title: "How to build startup culture and values",
+            },
+          ],
+        },
+        {
+          term: "TERM 3",
+          location: "Month 3",
+          courses: [
+            {
+              code: "ETVD 301",
+              title: "How to navigate exits and acquisitions",
+            },
+            {
+              code: "ETVD 302",
+              title: "How to build venture-backable businesses",
+            },
+            { code: "ETVD 303", title: "How to create innovation frameworks" },
+            {
+              code: "ETVD 304",
+              title: "How to manage high-growth organizations",
+            },
           ],
         },
       ],
