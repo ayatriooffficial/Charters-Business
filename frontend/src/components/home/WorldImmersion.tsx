@@ -63,13 +63,11 @@ const marketsData: MarketData[] = [
       "Power BI",
     ],
     realClients: [
-      "Purchase and sales invoice processing.",
-      "Accounts payable and receivable management.",
-      "Bank reconciliation and ledger scrutiny.",
-      "GST transaction classification and reconciliation.",
-      "TDS/TCS working papers and compliance preparation.",
-      "Payroll calculations and expense reporting.",
-      "Monthly financial statements and MIS reports.",
+      "Core accounting and bookkeeping.",
+      "GST taxation and compliance.",
+      "Income Tax and TDS.",
+      "Audit and assurance.",
+      "Company law and ROC compliance.",
     ],
     caseStudies: [
       {
@@ -560,7 +558,6 @@ function WorldImmersion() {
         <ul className={listClass} role="list">
           {market.realClients.map((point) => (
             <li key={point} className={itemClass}>
-              <span className="wi-bullet" aria-hidden="true" />
               <span className={isDark ? "wi-item-desc" : "wi-item-desc-light"}>
                 {point}
               </span>
@@ -586,7 +583,6 @@ function WorldImmersion() {
         <ul className={listClass} role="list">
           {market.caseStudies.map((cs) => (
             <li key={cs.company} className={itemClass}>
-              <span className="wi-bullet" aria-hidden="true" />
               <span className={isDark ? "wi-item-desc" : "wi-item-desc-light"}>
                 <strong className={isDark ? "wi-item-title" : "wi-item-title-light"}>
                   {cs.company}:
@@ -621,7 +617,6 @@ function WorldImmersion() {
         <ul className={listClass} role="list">
           {market.internshipRoles.map((role) => (
             <li key={role} className={itemClass}>
-              <span className="wi-bullet" aria-hidden="true" />
               <span className={isDark ? "wi-item-desc" : "wi-item-desc-light"}>
                 {role}
               </span>
@@ -652,14 +647,12 @@ function WorldImmersion() {
           background-color: #ffffff;
           color: #111827;
           padding-top: 48px;
-          padding-bottom: 40px;
           isolation: isolate;
           overflow-x: clip;
         }
         @media (min-width: 768px) {
           .wi-section {
             padding-top: 72px;
-            padding-bottom: 56px;
           }
         }
 
@@ -670,19 +663,11 @@ function WorldImmersion() {
 
         /* Full-width stage aligned flush with container borders (matches FacultyModel) */
         .wi-stage {
-          background-color: #f6f4f2;
-          background-image:
-            radial-gradient(circle at 50% 0%, rgba(179, 4, 55, 0.03) 0%, transparent 55%),
-            linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-          background-size: 100% 100%, 40px 40px, 40px 40px;
-          border-top: 1px solid #e5e7eb;
-          border-bottom: 1px solid #e5e7eb;
-          padding: 16px 0 0;
+          
         }
         @media (min-width: 1024px) {
           .wi-stage {
-            padding: 28px 0 0;
+            padding: 0px 0 0;
           }
         }
 
@@ -691,12 +676,10 @@ function WorldImmersion() {
           overflow-x: auto;
           scrollbar-width: none;
           -ms-overflow-style: none;
-          margin-bottom: 12px;
           padding: 0 8px;
         }
         @media (min-width: 1024px) {
           .wi-rail-scroll {
-            margin-bottom: 20px;
             padding: 0;
           }
         }
@@ -1143,12 +1126,11 @@ function WorldImmersion() {
         .wi-hero-card {
           position: relative;
           width: 100%;
-          height: 620px;
-          min-height: 620px;
-          max-height: 620px;
+          height: 500px;
+          min-height: 500px;
+          max-height: 500px;
           overflow: hidden;
           background: #141418;
-          border-top: 1px solid rgba(0, 0, 0, 0.12);
         }
 
         .wi-hero-topline {
@@ -1158,7 +1140,6 @@ function WorldImmersion() {
           right: 0;
           height: 2px;
           z-index: 20;
-          background: linear-gradient(90deg, var(--primary, #b30437) 0%, rgba(179, 4, 55, 0.35) 55%, transparent 100%);
         }
 
         @keyframes wi-shimmer {
@@ -1193,13 +1174,7 @@ function WorldImmersion() {
           position: absolute;
           inset: 0;
           z-index: 2;
-          background: linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.82) 0%,
-            rgba(0, 0, 0, 0.48) 38%,
-            rgba(0, 0, 0, 0.22) 58%,
-            rgba(0, 0, 0, 0.45) 100%
-          );
+          background: linear-gradient(90deg, rgba(0, 0, 0, -0.78) 0%,rgba(0, 0, 0, 0.28) 38%,rgba(0, 0, 0, 0.12) 58%,rgba(0, 0, 0, 0.25) 100%)
         }
 
         /* 2-column layout: 40fr left / 60fr right */
@@ -1223,26 +1198,6 @@ function WorldImmersion() {
           color: #ffffff;
           padding-bottom: 10px;
           padding-right: 12px;
-        }
-
-        .wi-eyebrow {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.88);
-          margin-bottom: 12px;
-          text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-        }
-        .wi-eyebrow-flag {
-          width: 20px;
-          height: 14px;
-          object-fit: cover;
-          border: 1px solid rgba(255, 255, 255, 0.35);
-          flex-shrink: 0;
         }
 
         .wi-market-title {
@@ -1288,30 +1243,8 @@ function WorldImmersion() {
           gap: 12px;
           margin-top: 20px;
         }
-        .wi-step-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 34px;
-          height: 34px;
-          border: 1px solid rgba(255, 255, 255, 0.32);
-          background: rgba(0, 0, 0, 0.36);
-          backdrop-filter: blur(6px);
-          color: #ffffff;
-          cursor: pointer;
-          transition: background 0.2s ease, border-color 0.2s ease;
-        }
-        .wi-step-btn:hover {
-          background: var(--primary, #b30437);
-          border-color: var(--primary, #b30437);
-        }
-        .wi-step-count {
-          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-          font-size: 12px;
-          letter-spacing: 0.14em;
-          color: rgba(255, 255, 255, 0.85);
-          user-select: none;
-        }
+      
+       
 
         /* Right column: dark translucent glass panel */
         .wi-glass-panel {
@@ -1344,7 +1277,6 @@ function WorldImmersion() {
               inset 0 1px 0 rgba(255, 255, 255, 0.22),
               inset 1px 0 0 rgba(255, 255, 255, 0.08),
               0 24px 56px -18px rgba(0, 0, 0, 0.48);
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
           }
         }
 
@@ -1354,7 +1286,7 @@ function WorldImmersion() {
           font-weight: 700;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #f08ba3;
+          color: #ffffff;
           margin: 0 0 8px;
         }
         .wi-tags-wrap-dark {
@@ -1435,14 +1367,6 @@ function WorldImmersion() {
           gap: 10px;
           font-size: 13px;
           line-height: 1.48;
-        }
-        .wi-bullet {
-          width: 5px;
-          height: 5px;
-          margin-top: 7px;
-          background: var(--primary, #b30437);
-          transform: rotate(45deg);
-          flex-shrink: 0;
         }
         .wi-item-title {
           font-weight: 700;
@@ -1858,48 +1782,11 @@ function WorldImmersion() {
               {/* LEFT SIDE: Bottom-left country identity */}
               <div className="wi-left-col wi-fade-up">
                 <div className="wi-eyebrow">
-                  <Image
-                    src={activeMarket.flag}
-                    alt=""
-                    width={20}
-                    height={14}
-                    unoptimized
-                    className="wi-eyebrow-flag"
-                  />
                   <span>{activeMarket.eyebrow}</span>
                 </div>
 
-                <h3 className="wi-market-title">{activeMarket.location}</h3>
-                <p className="wi-market-headline">{activeMarket.headline}</p>
-                <span className="wi-accent-rule" aria-hidden="true" />
-                <p className="wi-market-summary">{activeMarket.summary}</p>
-
-                <div className="wi-stepper">
-                  <button
-                    type="button"
-                    onClick={() => stepMarket(-1)}
-                    aria-label="Previous market"
-                    className="wi-step-btn"
-                  >
-                    <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                  </button>
-                  <span className="wi-step-count">
-                    {activeNumber} /{" "}
-                    {String(marketsData.length).padStart(2, "0")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => stepMarket(1)}
-                    aria-label="Next market"
-                    className="wi-step-btn"
-                  >
-                    <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                  </button>
-                </div>
+                <h3 className="font-serif italic wi-market-title">{activeMarket.location}</h3>
+                <p className="pt-2 wi-market-summary">{activeMarket.summary}</p>
               </div>
 
               {/* RIGHT SIDE: Dark translucent glass panel */}

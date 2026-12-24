@@ -159,7 +159,7 @@ const Footer = () => {
               className="text-gray-600 text-xs sm:text-sm order-2 lg:order-1"
               role="text"
             >
-              Copyright © 2025{" "}
+              Copyright © 2026{" "}
               <span className="text-[#B30437] font-medium">
                 Charters&apos; Union
               </span>
