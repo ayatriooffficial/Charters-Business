@@ -160,12 +160,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Hashed build assets
+        // Only send immutable long cache in production — in dev, Turbopack
+        // reuses chunk filenames and immutable caching serves stale code.
         source: "/_next/static/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value:
+              process.env.NODE_ENV === "production"
+                ? "public, max-age=31536000, immutable"
+                : "no-store, must-revalidate",
           },
         ],
       },

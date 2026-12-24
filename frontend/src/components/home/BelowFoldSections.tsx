@@ -6,6 +6,7 @@ import LazyMount from "@/components/shared/LazyMount";
 // SectionSkeleton placeholder — mirrored from page.tsx
 import { facultyCategories, facultyMembers } from "@/data/faculty";
 import { homeStudentCategories, homeStudents } from "@/data/students";
+import WorldImmersion from "@/components/home/WorldImmersion";
 
 const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
   <div className={`${height} w-full animate-pulse bg-gray-50 rounded`} />
@@ -27,10 +28,6 @@ const FacultyModel = dynamic(
 const OneSpaceForEveryTeam = dynamic(
   () => import("@/components/home/OneSpaceForEveryTeam"),
   { ssr: false, loading: () => <SectionSkeleton height="h-64" /> }
-);
-const WorldImmersion = dynamic(
-  () => import("@/components/home/WorldImmersion"),
-  { ssr: false, loading: () => <SectionSkeleton /> }
 );
 const StudentModel = dynamic(
   () => import("@/components/home/StudentModel"),
