@@ -13,6 +13,7 @@ const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
 const TrackRecord = dynamic(() => import("@/components/programmes/TrackRecord"));
 const CurriculumSection = dynamic(() => import("@/components/programmes/CurriculumSection"));
 const AIDegreeProgram = dynamic(() => import("@/components/programmes/AIDegreeProgram"));
+const CbaComparisonSection = dynamic(() => import("@/components/programmes/CbaComparisonSection"));
 const WeekAtTetr = dynamic(() => import("@/components/programmes/WeekAtUnion"), { ssr: false, loading: () => <SectionSkeleton /> });
 const FacultyModel = dynamic(() => import("@/components/home/FacultyModel"), { ssr: false, loading: () => <SectionSkeleton height="h-80" /> });
 const LearnApplyReflectRepeat = dynamic(() => import("@/components/programmes/LearnApplyReflectRepeat"), { ssr: false, loading: () => <SectionSkeleton /> });
@@ -66,6 +67,14 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       <SectionWrapper hideCorners={"all"}>
         <AIDegreeProgram data={programme.degreeProgram} assets={programme.assets} />
       </SectionWrapper>
+
+      {programme.slug === "certified-business-accountant" && (
+        <LazyMount fallback={<SectionSkeleton />}>
+          <SectionWrapper hideCorners={"all"}>
+            <CbaComparisonSection />
+          </SectionWrapper>
+        </LazyMount>
+      )}
 
       <LazyMount fallback={<SectionSkeleton />}>
         <SectionWrapper hideCorners={"all"}>
@@ -135,10 +144,6 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
           </SectionWrapper>
         </LazyMount>
       )}
-
-
-
-      
     </div>
   );
 }
