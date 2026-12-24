@@ -129,27 +129,26 @@ const SYMBOLS: Array<{ symbol: string; label: string }> = [
 export default function CbaComparisonSection() {
   return (
     <section
-      className="bg-white py-8 sm:py-10 lg:py-11 text-black"
+      className="bg-white pt-12 sm:pt-16 md:pt-18 text-black"
       aria-labelledby="cba-comparison-heading"
     >
       <div className="w-full px-3 sm:px-4 md:px-0">
         {/* Heading & Formula */}
-        <div className="text-center mb-5 sm:mb-6">
-          <p className="text-[11px] sm:text-xs font-semibold text-[#B30437] tracking-wider uppercase mb-1.5">
-            PROGRAMME COMPARISON
+        <div className="mb-8 lg:mb-12 text-center">
+          <p className="text-sm font-semibold text-[#B30437] tracking-wider mb-4 lg:mb-6">
+            PROGRAMME FRAMEWORK
           </p>
           <h2
             id="cba-comparison-heading"
-            className="text-2xl sm:text-3xl md:text-[32px] font-bold leading-tight text-[#111827] tracking-tight"
+            className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
           >
-            <span>CA</span>
-            <span className="mx-2 text-[#5f6368] font-semibold">+</span>
-            <span>CPA</span>
+            <span>INDIAN ACCOUNTING + US ACCOUNTING</span>
+
             <span className="mx-2 text-[#5f6368] font-semibold">=</span>
-            <span className="text-[#B30437]">CBA</span>
+            <span className="text-[#B30437]">CBA™ </span>
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#5f6368] max-w-2xl mx-auto leading-snug">
-            Two Accounting Pathways. One Practical Business Accounting Experience.
+          <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
+            Two Accounting Systems. One Job-Ready global Business Accounting Programme. Covering Indian Accounting, GST, Income Tax, TDS, Audit, ROC Compliance, US Bookkeeping and US Income Tax Fundamentals.
           </p>
         </div>
 
@@ -159,17 +158,16 @@ export default function CbaComparisonSection() {
           role="region"
           aria-label="CA plus CPA equals CBA comparison cards"
         >
-          <div className="relative flex flex-nowrap items-stretch gap-2.5 sm:gap-3 py-1 px-0.5 snap-x snap-mandatory lg:snap-none lg:grid lg:grid-cols-3 lg:gap-0 lg:py-0 lg:px-0">
+          <div className="relative flex flex-nowrap items-stretch snap-x snap-mandatory lg:snap-none lg:grid lg:grid-cols-3 lg:gap-0 lg:py-0 lg:px-0">
             {COMPARISON_CARDS.map((card, index) => (
               <Fragment key={card.id}>
                 <article
-                  className={`flex flex-col shrink-0 w-[78vw] min-w-[264px] max-w-[300px] sm:w-[300px] md:w-[310px] snap-center lg:w-auto lg:min-w-0 lg:max-w-none lg:shrink rounded-xl lg:rounded-none bg-white overflow-hidden transition-shadow duration-200 ${
-                    card.featured
-                      ? "border-2 border-[#B30437] shadow-[0_10px_24px_-12px_rgba(179,4,55,0.28)] lg:shadow-none lg:relative lg:z-10"
-                      : index === 0
-                        ? "border border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r lg:border-gray-200"
-                        : "border border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r-0 lg:border-gray-200"
-                  }`}
+                  className={`flex flex-col shrink-0 w-[78vw] min-w-[264px] max-w-[300px] sm:w-[300px] md:w-[310px] snap-center lg:w-auto lg:min-w-0 lg:max-w-none lg:shrink rounded-xl lg:rounded-none bg-white overflow-hidden transition-shadow duration-200 ${card.featured
+                    ? "border-2 border-[#B30437] shadow-[0_10px_24px_-12px_rgba(179,4,55,0.28)] lg:shadow-none lg:relative lg:z-10"
+                    : index === 0
+                      ? " border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r lg:border-gray-200"
+                      : " border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r-0 lg:border-gray-200"
+                    }`}
                 >
                   {/* Top accent bar */}
                   <div
@@ -197,9 +195,8 @@ export default function CbaComparisonSection() {
                         </span>
                       )}
                       <h3
-                        className={`text-[15px] sm:text-[16px] font-bold leading-snug ${
-                          card.featured ? "text-[#B30437]" : "text-[#111827]"
-                        }`}
+                        className={`text-[15px] sm:text-[16px] font-bold leading-snug ${card.featured ? "text-[#B30437]" : "text-[#111827]"
+                          }`}
                       >
                         {card.title}
                       </h3>
@@ -217,9 +214,8 @@ export default function CbaComparisonSection() {
                         >
                           <span
                             aria-hidden="true"
-                            className={`mt-1.5 h-1.5 w-1.5 rounded-full shrink-0 ${
-                              card.featured ? "bg-[#B30437]" : "bg-gray-500"
-                            }`}
+                            className={`mt-1.5 h-1.5 w-1.5 rounded-full shrink-0 ${card.featured ? "bg-[#B30437]" : "bg-gray-500"
+                              }`}
                           />
                           <span className="text-[#4b5563]">
                             {point.label && (
@@ -237,16 +233,14 @@ export default function CbaComparisonSection() {
 
                     {/* Compact Highlight Box anchored cleanly at the bottom */}
                     <div
-                      className={`mt-auto rounded-lg p-2.5 border ${
-                        card.featured
-                          ? "bg-[#B30437]/[0.05] border-[#B30437]/25"
-                          : "bg-[#F6F4F2] border-gray-200"
-                      }`}
+                      className={`mt-auto rounded-lg p-2.5 border ${card.featured
+                        ? "bg-[#B30437]/[0.05] border-[#B30437]/25"
+                        : "bg-[#F6F4F2] border-gray-200"
+                        }`}
                     >
                       <p
-                        className={`text-[9.5px] font-bold uppercase tracking-widest mb-1 ${
-                          card.featured ? "text-[#B30437]" : "text-[#111827]"
-                        }`}
+                        className={`text-[9.5px] font-bold uppercase tracking-widest mb-1 ${card.featured ? "text-[#B30437]" : "text-[#111827]"
+                          }`}
                       >
                         Key Highlights
                       </p>
@@ -258,9 +252,8 @@ export default function CbaComparisonSection() {
                           >
                             <span
                               aria-hidden="true"
-                              className={`mt-px text-[10.5px] font-bold shrink-0 ${
-                                card.featured ? "text-[#B30437]" : "text-[#8B0329]"
-                              }`}
+                              className={`mt-px text-[10.5px] font-bold shrink-0 ${card.featured ? "text-[#B30437]" : "text-[#8B0329]"
+                                }`}
                             >
                               ✓
                             </span>
@@ -291,9 +284,8 @@ export default function CbaComparisonSection() {
               <span
                 key={`desktop-op-${op.label}`}
                 aria-hidden="true"
-                className={`hidden lg:flex items-center justify-center absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#B30437] text-white text-lg font-bold leading-none shadow-sm ring-2 ring-white select-none pointer-events-none ${
-                  index === 0 ? "left-1/3" : "left-2/3"
-                }`}
+                className={`hidden lg:flex items-center justify-center absolute top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-[#B30437] text-white text-lg font-bold leading-none shadow-sm ring-2 ring-white select-none pointer-events-none ${index === 0 ? "left-1/3" : "left-2/3"
+                  }`}
               >
                 {op.symbol}
               </span>
@@ -302,7 +294,7 @@ export default function CbaComparisonSection() {
         </div>
 
         {/* Concluding Section */}
-        <div className="mt-5 sm:mt-6 bg-[#F6F4F2] border border-gray-200 border-l-4 border-l-[#B30437] px-4 py-4 sm:px-6 sm:py-5 text-center">
+        {/* <div className="mt-5 sm:mt-6 bg-[#F6F4F2] border border-gray-200 border-l-4 border-l-[#B30437] px-4 py-4 sm:px-6 sm:py-5 text-center">
           <h3 className="text-[15px] sm:text-lg font-bold text-[#111827] leading-snug">
             Learn Accounting. Understand Business. Gain Real Industry Experience.
           </h3>
@@ -318,7 +310,7 @@ export default function CbaComparisonSection() {
               workplace experience and global career opportunities.
             </p>
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );

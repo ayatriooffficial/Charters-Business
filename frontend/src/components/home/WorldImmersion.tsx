@@ -1174,7 +1174,7 @@ function WorldImmersion() {
           position: absolute;
           inset: 0;
           z-index: 2;
-          background: linear-gradient(90deg, rgba(0, 0, 0, -0.78) 0%,rgba(0, 0, 0, 0.28) 38%,rgba(0, 0, 0, 0.12) 58%,rgba(0, 0, 0, 0.25) 100%)
+          background: linear-gradient (90deg, #06090880, #0609082e 45%, #0609080a), linear-gradient( #06090800 50%, #06090880)
         }
 
         /* 2-column layout: 40fr left / 60fr right */
@@ -1776,7 +1776,7 @@ function WorldImmersion() {
               );
             })}
 
-            <div className="wi-hero-scrim" aria-hidden="true" />
+            <div className="wi-hero-scrim " aria-hidden="true" />
 
             <div key={activeMarket.id} className="wi-hero-grid">
               {/* LEFT SIDE: Bottom-left country identity */}
