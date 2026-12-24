@@ -99,7 +99,7 @@ function EditorialCard({ card }: EditorialCardProps) {
 
 
 
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[36px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
+          <h2 className="text-[21px] sm:text-[27px] lg:text-[30px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
             {card.title}
             <br />
             {card.subtitle}
@@ -192,7 +192,7 @@ function HealthGridCard({ card }: HealthGridCardProps) {
                   Faculty Guided Internship
                 </p></div></div></div>
 
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[36px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
+          <h2 className="text-[21px] sm:text-[27px] lg:text-[30px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
             In-class Paid Internship
             <br />
             Guided by faculty
@@ -296,7 +296,7 @@ function FlagshipCard({ card }: FlagshipCardProps) {
 
           </div>
 
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[36px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
+          <h2 className="text-[21px] sm:text-[27px] lg:text-[30px] leading-[1.15] font-semibold text-black mb-1 sm:mb-2">
             AI-Powered Career
             <br />
             Persona Development
