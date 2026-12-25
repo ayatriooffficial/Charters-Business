@@ -474,6 +474,33 @@ const ScheduleStyles = () => (
     .cu-week-root [data-schedule-col="Sunday"] .cu-week-card .cu-week-text {
       flex: 1 1 0;
     }
+
+    /* Phones only: two days at a time, swipe sideways, no scroll bar */
+    @media (max-width: 767px) {
+      .cu-week-root .cu-week-grid {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 8px) / 2);
+        gap: 8px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        padding-top: 5px;
+      }
+
+      .cu-week-root .cu-week-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .cu-week-root .cu-week-col {
+        scroll-snap-align: start;
+      }
+
+      .cu-week-root [data-schedule-col="Sunday"] .cu-week-card {
+        height: auto;
+      }
+    }
   `}</style>
 );
 
