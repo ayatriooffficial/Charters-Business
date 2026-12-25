@@ -329,9 +329,35 @@ export interface LearningOutcomesData {
   items: LearningOutcomeItem[];
 }
 
+export interface ScheduleItem {
+  /** "card" = text box, "photo" = image only */
+  variant?: "card" | "highlight" | "photo";
+  /** optional box colour; if missing it follows the tag (e.g. CMO Lesson = pink) */
+  tone?: "yellow" | "mint" | "pink" | "blue" | "white";
+  /** small label above the title, e.g. "Workshop", "CMO Lesson" */
+  tag?: string;
+  title?: string;
+  /** optional extra line under the title */
+  description?: string;
+  /** bullet points shown under the title */
+  points?: string[];
+  /** photo-only box that is as tall as Tetr's full-height photo */
+  tall?: boolean;
+  /** image url (required for variant "photo", optional otherwise) */
+  image?: string;
+}
+
+export interface ScheduleDay {
+  day: string; // "Monday" ... "Sunday"
+  optional?: boolean; // shows an "Optional" badge (weekend)
+  items: ScheduleItem[];
+}
+
 export interface WeekAtUnionData {
   title: string;
   subtitle: string;
+  /** If missing, the old timetable image is shown as a fallback */
+  schedule?: ScheduleDay[];
 }
 
 // SCHOLARSHIPS DATA
