@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -221,7 +220,7 @@ const ScheduleStyles = () => (
       flex: 1 1 auto;
       min-width: 0;
       min-height: 440px;
-      gap: 10px;
+      gap: 6px;
     }
 
     .cu-week-card {
