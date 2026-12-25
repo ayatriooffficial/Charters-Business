@@ -65,11 +65,6 @@ const getColour = (
 
 const ScheduleStyles = () => (
   <style>{`
-    html,
-    body {
-      overflow-x: hidden !important;
-    }
-
     .cu-week-skip {
       position: absolute;
       width: 1px;
@@ -241,7 +236,6 @@ const ScheduleStyles = () => (
       border-radius: 0;
       color: #111111;
       cursor: pointer;
-      will-change: transform;
       transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
       overflow-wrap: normal;
       word-break: normal;

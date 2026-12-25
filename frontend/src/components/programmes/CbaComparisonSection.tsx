@@ -158,15 +158,15 @@ export default function CbaComparisonSection() {
           role="region"
           aria-label="CA plus CPA equals CBA comparison cards"
         >
-          <div className="relative flex flex-nowrap items-stretch snap-x snap-mandatory lg:snap-none lg:grid lg:grid-cols-3 lg:gap-0 lg:py-0 lg:px-0">
+          <div className="relative flex flex-nowrap items-stretch gap-0 w-max lg:w-full snap-x snap-mandatory lg:snap-none lg:grid lg:grid-cols-3 lg:gap-0 lg:py-0 lg:px-0">
             {COMPARISON_CARDS.map((card, index) => (
               <Fragment key={card.id}>
                 <article
-                  className={`flex flex-col shrink-0 w-[78vw] min-w-[264px] max-w-[300px] sm:w-[300px] md:w-[310px] snap-center lg:w-auto lg:min-w-0 lg:max-w-none lg:shrink rounded-xl lg:rounded-none bg-white overflow-hidden transition-shadow duration-200 ${card.featured
-                    ? "border-2 border-[#B30437] shadow-[0_10px_24px_-12px_rgba(179,4,55,0.28)] lg:shadow-none lg:relative lg:z-10"
+                  className={`flex flex-col shrink-0 w-[78vw] min-w-[264px] max-w-[300px] sm:w-[300px] md:w-[310px] snap-start lg:w-auto lg:min-w-0 lg:max-w-none lg:shrink rounded-none bg-white overflow-hidden ${card.featured
+                    ? "border-2 border-[#B30437] relative z-10 lg:shadow-none"
                     : index === 0
-                      ? " border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r lg:border-gray-200"
-                      : " border-gray-200 shadow-[0_6px_18px_-12px_rgba(0,0,0,0.14)] lg:shadow-none lg:border-y lg:border-l-0 lg:border-r-0 lg:border-gray-200"
+                      ? "border border-gray-200 lg:shadow-none lg:border-y lg:border-l-0 lg:border-r lg:border-gray-200"
+                      : "border-y border-l-0 border-r-0 border-gray-200 lg:shadow-none lg:border-y lg:border-l-0 lg:border-r-0 lg:border-gray-200"
                     }`}
                 >
                   {/* Top accent bar */}
@@ -265,12 +265,12 @@ export default function CbaComparisonSection() {
                   </div>
                 </article>
 
-                {/* Mobile/tablet inline circular operator badge */}
+                {/* Mobile/tablet circular operator badge anchored on the shared boundary (0px gap) */}
                 {index < SYMBOLS.length && (
-                  <div className="flex lg:hidden items-center justify-center shrink-0">
+                  <div className="relative w-0 shrink-0 z-20 flex lg:hidden items-center justify-center pointer-events-none">
                     <span
                       aria-label={SYMBOLS[index].label}
-                      className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#B30437] text-white text-xl font-bold leading-none shadow-sm ring-4 ring-[#F6F4F2] select-none"
+                      className="flex items-center justify-center shrink-0 w-7 h-7 rounded-full bg-[#B30437] text-white text-base font-bold leading-none shadow-sm ring-2 ring-white select-none"
                     >
                       {SYMBOLS[index].symbol}
                     </span>

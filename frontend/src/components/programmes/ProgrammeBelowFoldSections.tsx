@@ -13,8 +13,8 @@ const SectionSkeleton = ({ height = "h-96" }: { height?: string }) => (
 const TrackRecord = dynamic(() => import("@/components/programmes/TrackRecord"));
 const CurriculumSection = dynamic(() => import("@/components/programmes/CurriculumSection"));
 const AIDegreeProgram = dynamic(() => import("@/components/programmes/AIDegreeProgram"));
-const CbaComparisonSection = dynamic(() => import("@/components/programmes/CbaComparisonSection"));
-const WeekAtTetr = dynamic(() => import("@/components/programmes/WeekAtUnion"), { ssr: false, loading: () => <SectionSkeleton /> });
+import CbaComparisonSection from "@/components/programmes/CbaComparisonSection";
+import WeekAtTetr from "@/components/programmes/WeekAtUnion";
 const FacultyModel = dynamic(() => import("@/components/home/FacultyModel"), { ssr: false, loading: () => <SectionSkeleton height="h-80" /> });
 const LearnApplyReflectRepeat = dynamic(() => import("@/components/programmes/LearnApplyReflectRepeat"), { ssr: false, loading: () => <SectionSkeleton /> });
 const StudentModel = dynamic(() => import("@/components/home/StudentModel"), { ssr: false, loading: () => <SectionSkeleton height="h-80" /> });
@@ -69,18 +69,14 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
       </SectionWrapper>
 
       {programme.slug === "certified-business-accountant" && (
-        <LazyMount fallback={<SectionSkeleton />}>
-          <SectionWrapper hideCorners={"all"}>
-            <CbaComparisonSection />
-          </SectionWrapper>
-        </LazyMount>
+        <SectionWrapper hideCorners={"all"}>
+          <CbaComparisonSection />
+        </SectionWrapper>
       )}
 
-      <LazyMount fallback={<SectionSkeleton />}>
-        <SectionWrapper hideCorners={"all"}>
-          <WeekAtTetr data={programme.weekAtUnion} assets={programme.assets} />
-        </SectionWrapper>
-      </LazyMount>
+      <SectionWrapper hideCorners={"all"}>
+        <WeekAtTetr data={programme.weekAtUnion} assets={programme.assets} />
+      </SectionWrapper>
 
       <LazyMount fallback={<SectionSkeleton height="h-80" />}>
         <SectionWrapper hideCorners={"all"} borderBottom={false}>
