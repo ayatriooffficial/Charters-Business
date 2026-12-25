@@ -1,11 +1,9 @@
 .handsOnContainer {
-  will-change: transform;
   height: calc(var(--category-count, 5) * 100vh);
 }
 
 .handsOnStickyTransition {
-  will-change: transform;
-  transition: all 200ms ease-in-out;
+  transition: top 200ms ease-in-out;
 }
 
 .handsOnMenuTransition {

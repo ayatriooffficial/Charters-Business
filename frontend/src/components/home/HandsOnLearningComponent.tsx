@@ -3,9 +3,78 @@
 import React, { useState, useEffect, useRef, memo, useCallback } from "react";
 import Image from "next/image";
 import HighlightText from "@/components/shared/HighlightObserver";
+import InsideHeading from "@/components/shared/InsideHeading";
 import styles from "./HandsOnLearningComponent.module.css";
 
 import { categories, contentData, specializationToolMap, specializationTechniqueMap, type CategoryKey, type ProgramData } from "@/data/hands-on-learning-data";
+
+// Focal points for the mobile horizontal crop of the 250x702 vertical module strips
+// (photo occupies the top ~62%; bottom ~38% is a baked-in quote overlay).
+const MOBILE_IMAGE_OBJECT_POSITIONS: Partial<Record<CategoryKey, string>> = {
+  "Reflections of Industry Practitioners": "50% 8%",
+  "AI-Integrated Core Modules": "50% 21%",
+  "Industry Experience with Real Internship": "50% 14%",
+  "Corporate Personal Branding & Leadership": "50% 42%",
+  "Accelerate Your Career Growth": "50% 33%",
+};
+
+const NEXT_CARD_SHADOW = "0 -10px 10px -10px rgba(0, 0, 0, 0.05)";
+const FADE_THRESHOLD = 0.4;
+const ZOOM_OUT_AMOUNT = 0.2;
+const FADE_AMOUNT = 0.2;
+
+function applyCardMotionStyles(
+  outerEl: HTMLDivElement | null,
+  innerEl: HTMLDivElement | null,
+  index: number,
+  activeIndex: number,
+  slideDistance: number,
+) {
+  if (!outerEl || !innerEl) return;
+
+  const currentCardIndex = Math.floor(activeIndex);
+  const nextCardIndex = currentCardIndex + 1;
+  const scrollProgress = activeIndex - currentCardIndex;
+
+  const isCurrentCard = index === currentCardIndex;
+  const isNextCard = index === nextCardIndex;
+  const isVisible = isCurrentCard || isNextCard;
+
+  let yPosition = 0;
+  let opacity = 1;
+  let zIndex = 1000;
+  let scale = 1;
+
+  if (isCurrentCard) {
+    yPosition = 0;
+    zIndex = 1010;
+
+    if (scrollProgress > FADE_THRESHOLD) {
+      const fadeProgress = (scrollProgress - FADE_THRESHOLD) / (1 - FADE_THRESHOLD);
+      scale = 1 - fadeProgress * ZOOM_OUT_AMOUNT;
+      opacity = 1 - fadeProgress * FADE_AMOUNT;
+    }
+  } else if (isNextCard) {
+    yPosition = slideDistance * (1 - scrollProgress);
+    zIndex = 1020;
+  } else if (index > currentCardIndex) {
+    yPosition = slideDistance;
+    opacity = 0;
+    zIndex = 1000 - (index - currentCardIndex);
+  } else {
+    yPosition = -8 * (currentCardIndex - index);
+    opacity = 0;
+    zIndex = 1000 - (index - currentCardIndex);
+  }
+
+  outerEl.style.transform = `translate3d(0, ${yPosition}px, 0)`;
+  outerEl.style.opacity = isVisible ? String(opacity) : "0";
+  outerEl.style.zIndex = String(zIndex);
+  outerEl.style.pointerEvents = isVisible ? "auto" : "none";
+
+  innerEl.style.transform = `scale(${scale})`;
+  innerEl.style.boxShadow = isNextCard ? NEXT_CARD_SHADOW : "none";
+}
 const MenuItem = memo<{
   category: CategoryKey;
   index: number;
@@ -46,65 +115,17 @@ MenuItem.displayName = "MenuItem";
 const ContentCard = memo<{
   category: CategoryKey;
   index: number;
-  activeIndex: number;
-  slideDistance: number;
-  fadeThreshold: number;
-  zoomOutAmount: number;
-  fadeAmount: number;
+  cardOuterRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
+  cardInnerRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
   contentData: Record<string, ProgramData>;
 }>(
   ({
     category,
     index,
-    activeIndex,
-    slideDistance,
-    fadeThreshold,
-    zoomOutAmount,
-    fadeAmount,
+    cardOuterRefs,
+    cardInnerRefs,
     contentData,
   }) => {
-    const currentCardIndex = Math.floor(activeIndex);
-    const nextCardIndex = currentCardIndex + 1;
-    const scrollProgress = activeIndex - currentCardIndex;
-
-    const isCurrentCard = index === currentCardIndex;
-    const isNextCard = index === nextCardIndex;
-    const isVisible = isCurrentCard || isNextCard;
-
-    let yPosition = 0;
-    let opacity = 1;
-    let zIndex = 1000;
-    let scale = 1;
-
-    if (isCurrentCard) {
-      yPosition = 0;
-      zIndex = 1010;
-
-      if (scrollProgress > fadeThreshold) {
-        const fadeProgress =
-          (scrollProgress - fadeThreshold) / (1 - fadeThreshold);
-        scale = 1 - fadeProgress * zoomOutAmount;
-        opacity = 1 - fadeProgress * fadeAmount;
-      } else {
-        scale = 1;
-        opacity = 1;
-      }
-    } else if (isNextCard) {
-      yPosition = slideDistance * (1 - scrollProgress);
-      opacity = 1;
-      zIndex = 1020;
-      scale = 1;
-    } else if (index > currentCardIndex) {
-      yPosition = slideDistance;
-      opacity = 0;
-      zIndex = 1000 - (index - currentCardIndex);
-      scale = 1;
-    } else {
-      yPosition = -8 * (currentCardIndex - index);
-      opacity = 0;
-      zIndex = 1000 - (currentCardIndex - index);
-      scale = 1;
-    }
     const allTools = contentData[category]?.tools || [];
 
     const specializations = contentData[category]?.specializations || [];
@@ -121,27 +142,36 @@ const ContentCard = memo<{
       return allTechniques.filter((tech) => allowedNames.includes(tech.name));
     };
 
+    const mobileObjectPosition =
+      MOBILE_IMAGE_OBJECT_POSITIONS[category] ?? "50% 20%";
+
     return (
       <div
+        ref={(el) => {
+          cardOuterRefs.current[index] = el;
+        }}
         className={`absolute w-full h-full flex items-start justify-center ${styles.handsOnCardContainer}`}
         style={{
-          transform: `translateY(${yPosition}px)`,
-          opacity: isVisible ? opacity : 0,
-          zIndex,
-          pointerEvents: isVisible ? "auto" : "none",
+          transform: index === 0 ? "translate3d(0, 0px, 0)" : "translate3d(0, 1000px, 0)",
+          opacity: index <= 1 ? 1 : 0,
+          zIndex: index === 0 ? 1010 : index === 1 ? 1020 : 1000 - index,
+          pointerEvents: index <= 1 ? "auto" : "none",
           inset: "0",
         }}
       >
         <div
-          className={`w-full max-w-5xl bg-white overflow-hidden mx-2 sm:mx-auto ${styles.handsOnCardScale} flex flex-col sm:flex-row ${isNextCard ? 'shadow-[0_-10px_10px_-10px_rgba(0,0,0,0.05)]' : ''}`}
+          ref={(el) => {
+            cardInnerRefs.current[index] = el;
+          }}
+          className={`w-full max-w-5xl bg-white overflow-hidden mx-2 sm:mx-auto ${styles.handsOnCardScale} flex flex-col sm:flex-row`}
           style={{
-            transform: `scale(${scale})`,
+            transform: "scale(1)",
             height: "calc(100dvh - 2rem)",
             maxHeight: "calc(100dvh - 2rem)",
           }}
         >
           {/* Mobile Image - Horizontal at top (visible only on mobile) */}
-          <div className="block sm:hidden w-full h-40 flex-shrink-0 overflow-hidden bg-gray-100">
+          <div className="block sm:hidden w-full h-64 flex-shrink-0 overflow-hidden bg-gray-100">
             <Image
               src={
                 contentData[category]?.image ||
@@ -149,9 +179,11 @@ const ContentCard = memo<{
               }
               alt={`Visual representation of ${contentData[category]?.title || category
                 } program`}
-              width={640}
-              height={160}
-              className="w-full h-full object-cover object-top"
+              width={250}
+              height={702}
+              sizes="(max-width: 639px) 384px, 250px"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: mobileObjectPosition }}
             />
           </div>
 
@@ -167,8 +199,9 @@ const ContentCard = memo<{
               }
               alt={`Visual representation of ${contentData[category]?.title || category
                 } program`}
-              width={300}
-              height={400}
+              width={250}
+              height={702}
+              sizes="250px"
               className="w-full h-full object-cover"
             />
           </div>
@@ -186,33 +219,10 @@ const ContentCard = memo<{
                 </div>
               </div>
               <div className="mb-1 sm:mb-2 flex-shrink-0 relative">
-                {(() => {
-                  try {
-                    // eslint-disable-next-line @typescript-eslint/no-var-requires
-                    const InsideHeading =
-                      require("../shared/InsideHeading").default;
-                    return (
-                      <InsideHeading
-                        title={contentData[category]?.title}
-                        description={
-                          contentData[category]?.description
-                        }
-                      />
-                    );
-                  } catch {
-                    return (
-                      <>
-                        <h3 className="text-base sm:text-xl md:text-2xl font-bold text-black mb-1">
-                          {contentData[category]?.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm md:text-base text-gray-600 leading-relaxed">
-                          {contentData[category]?.description}
-                        </p>
-                      </>
-                    );
-                  }
-                })()}
-
+                <InsideHeading
+                  title={contentData[category]?.title ?? ""}
+                  description={contentData[category]?.description}
+                />
               </div>
 
               {/* Category-Specific Content */}
@@ -288,6 +298,8 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
+                                              loading="lazy"
+                                              decoding="async"
                                               alt={chip.iconAlt ?? ""}
                                               className="w-full h-full object-cover"
                                               style={{ objectPosition: "top", transform: "scale(1.4)", transformOrigin: "top center" }}
@@ -299,6 +311,8 @@ const ContentCard = memo<{
                                               src={chip.icon}
                                               width={32}
                                               height={32}
+                                              loading="lazy"
+                                              decoding="async"
                                               alt={chip.iconAlt ?? ""}
                                               className="w-full h-full object-contain"
                                             />
@@ -487,30 +501,50 @@ function HandsOnLearningComponent() {
   const containerRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const mobileNavRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const cardOuterRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardInnerRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const activeIndexRef = useRef(0);
+  const currentItemIndexRef = useRef(0);
+  const shouldMenuScrollRef = useRef(false);
+  const windowHeightRef = useRef(0);
+  const [currentItemIndex, setCurrentItemIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [shouldMenuScroll, setShouldMenuScroll] = useState(false);
 
   // Refs for performance-critical values
   const rafId = useRef<number | null>(null);
-  const lastProgress = useRef(0);
-  const [windowHeight, setWindowHeight] = useState(0);
+  const lastProgress = useRef(-1);
+
+  const updateAllCards = useCallback((smoothActiveIndex: number) => {
+    const slideDistance = windowHeightRef.current ? windowHeightRef.current + 50 : 1000;
+    for (let i = 0; i < categories.length; i += 1) {
+      applyCardMotionStyles(
+        cardOuterRefs.current[i] ?? null,
+        cardInnerRefs.current[i] ?? null,
+        i,
+        smoothActiveIndex,
+        slideDistance,
+      );
+    }
+  }, []);
 
   useEffect(() => {
     setMounted(true);
-    setWindowHeight(window.innerHeight);
-    const onResize = () => setWindowHeight(window.innerHeight);
-    window.addEventListener("resize", onResize);
+    windowHeightRef.current = window.innerHeight;
+    const onResize = () => {
+      windowHeightRef.current = window.innerHeight;
+      updateAllCards(activeIndexRef.current);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
     return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  const currentItemIndex = Math.round(activeIndex);
+  }, [updateAllCards]);
 
   useEffect(() => {
     if (!mounted) return;
 
+    updateAllCards(activeIndexRef.current);
+
     const handleScroll = () => {
-      // Cancel any pending animation frame to prevent buildup
       if (rafId.current !== null) {
         return; // Already waiting for next frame
       }
@@ -523,13 +557,14 @@ function HandsOnLearningComponent() {
 
         const rect = containerRef.current.getBoundingClientRect();
         const height = containerRef.current.offsetHeight;
-        const windowHeight = window.innerHeight;
+        const viewportHeight = window.innerHeight;
+        windowHeightRef.current = viewportHeight;
 
         const relativeTop = rect.top;
         const relativeBottom = rect.top + height;
 
-        if (relativeTop <= 0 && relativeBottom >= windowHeight) {
-          const scrollableHeight = Math.max(1, height - windowHeight);
+        if (relativeTop <= 0 && relativeBottom >= viewportHeight) {
+          const scrollableHeight = Math.max(1, height - viewportHeight);
           const currentScroll = Math.abs(relativeTop);
           const progress = Math.max(
             0,
@@ -540,11 +575,21 @@ function HandsOnLearningComponent() {
 
           const diff = Math.abs(progress - lastProgress.current);
           if (diff > 0.0005) {
-            setActiveIndex(smoothActiveIndex);
+            activeIndexRef.current = smoothActiveIndex;
             lastProgress.current = progress;
+            updateAllCards(smoothActiveIndex);
+
+            const roundedIndex = Math.round(smoothActiveIndex);
+            if (roundedIndex !== currentItemIndexRef.current) {
+              currentItemIndexRef.current = roundedIndex;
+              setCurrentItemIndex(roundedIndex);
+            }
 
             const isNearLastCard = smoothActiveIndex >= categories.length - 1.2;
-            setShouldMenuScroll(isNearLastCard);
+            if (isNearLastCard !== shouldMenuScrollRef.current) {
+              shouldMenuScrollRef.current = isNearLastCard;
+              setShouldMenuScroll(isNearLastCard);
+            }
           }
         }
 
@@ -559,9 +604,10 @@ function HandsOnLearningComponent() {
       window.removeEventListener("scroll", handleScroll);
       if (rafId.current !== null) {
         cancelAnimationFrame(rafId.current);
+        rafId.current = null;
       }
     };
-  }, [mounted, categories.length]);
+  }, [mounted, updateAllCards]);
 
   // Auto-scroll mobile navigation to center active month
   useEffect(() => {
@@ -721,11 +767,8 @@ function HandsOnLearningComponent() {
                     key={category}
                     category={category}
                     index={index}
-                    activeIndex={activeIndex}
-                    slideDistance={windowHeight ? windowHeight + 50 : 1000}
-                    fadeThreshold={0.4}
-                    zoomOutAmount={0.2}
-                    fadeAmount={0.2}
+                    cardOuterRefs={cardOuterRefs}
+                    cardInnerRefs={cardInnerRefs}
                     contentData={contentData}
                   />
                 ))}
