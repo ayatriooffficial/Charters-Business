@@ -13,6 +13,7 @@ declare global {
   interface Window {
     dataLayer?: Array<Record<string, unknown>>;
     gtag?: (...args: unknown[]) => void;
+    __metaPixelConsentGrantedPushed?: boolean;
   }
 }
 
@@ -64,7 +65,7 @@ export default function GoogleTagManager() {
   }, []);
 
   useEffect(() => {
-    const handler = () => {
+    const handleConsentAccepted = () => {
       window.gtag?.("consent", "update", {
         analytics_storage: "granted",
         ad_storage: "granted",
@@ -74,10 +75,31 @@ export default function GoogleTagManager() {
         personalization_storage: "granted",
         security_storage: "granted",
       });
+
+      if (!window.__metaPixelConsentGrantedPushed) {
+        window.__metaPixelConsentGrantedPushed = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "meta_pixel_consent_granted" });
+      }
     };
 
-    window.addEventListener("consent:accepted", handler);
-    return () => window.removeEventListener("consent:accepted", handler);
+    const handleConsentDenied = () => {
+      window.__metaPixelConsentGrantedPushed = false;
+      window.gtag?.("consent", "update", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+      });
+    };
+
+    window.addEventListener("consent:accepted", handleConsentAccepted);
+    window.addEventListener("consent:necessary", handleConsentDenied);
+    window.addEventListener("consent:rejected", handleConsentDenied);
+    return () => {
+      window.removeEventListener("consent:accepted", handleConsentAccepted);
+      window.removeEventListener("consent:necessary", handleConsentDenied);
+      window.removeEventListener("consent:rejected", handleConsentDenied);
+    };
   }, []);
 
   return (
@@ -106,6 +128,10 @@ export default function GoogleTagManager() {
       personalization_storage: 'granted',
       security_storage: 'granted',
     });
+    if (!window.__metaPixelConsentGrantedPushed) {
+      window.__metaPixelConsentGrantedPushed = true;
+      window.dataLayer.push({ event: 'meta_pixel_consent_granted' });
+    }
   } else {
     gtag('consent', 'default', {
       analytics_storage: 'denied',
