@@ -14,6 +14,7 @@ declare global {
     dataLayer?: Array<Record<string, unknown>>;
     gtag?: (...args: unknown[]) => void;
     __metaPixelConsentGrantedPushed?: boolean;
+    __metaPixelConsentRevokedPushed?: boolean;
   }
 }
 
@@ -66,6 +67,7 @@ export default function GoogleTagManager() {
 
   useEffect(() => {
     const handleConsentAccepted = () => {
+      window.__metaPixelConsentRevokedPushed = false;
       window.gtag?.("consent", "update", {
         analytics_storage: "granted",
         ad_storage: "granted",
@@ -90,6 +92,12 @@ export default function GoogleTagManager() {
         ad_user_data: "denied",
         ad_personalization: "denied",
       });
+
+      if (!window.__metaPixelConsentRevokedPushed) {
+        window.__metaPixelConsentRevokedPushed = true;
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "meta_pixel_consent_revoked" });
+      }
     };
 
     window.addEventListener("consent:accepted", handleConsentAccepted);
