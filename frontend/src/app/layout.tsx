@@ -4,6 +4,8 @@ import "./globals.css";
 import dynamic from "next/dynamic";
 import CookieConsent from "@/components/client/LazyCookieConsent";
 import GoogleTagManager from "@/components/shared/GoogleTagManager";
+import MetaPixel from "@/components/shared/MetaPixel";
+import { META_PIXEL_HEAD_SCRIPT } from "@/lib/meta-pixel";
 
 const ClientOnlyComponents = dynamic(
   () => import("@/components/client/ClientOnlyComponents"),
@@ -132,6 +134,10 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        <script
+          id="meta-pixel-head"
+          dangerouslySetInnerHTML={{ __html: META_PIXEL_HEAD_SCRIPT }}
+        />
       </head>
 
       <body className={`${inter.className} font-sans antialiased`}>
@@ -143,6 +149,7 @@ export default function RootLayout({
         </a>
         <Providers>
           <GoogleTagManager />
+          <MetaPixel />
           <ClientOnlyComponents />
           <WebMCPDeclarations />
 
