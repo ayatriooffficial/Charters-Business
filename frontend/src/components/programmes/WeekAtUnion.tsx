@@ -629,7 +629,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
   const [activeKey, setActiveKey] = React.useState<string | null>(null);
 
   const getItems = (d: ScheduleDay): ScheduleItem[] => {
-    if (!d.optional) return d.items;
+    if (!d.optional || d.items.some((item) => item.title)) return d.items;
 
     const image = d.items.find((item) => item.image)?.image;
 
