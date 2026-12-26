@@ -1,49 +1,48 @@
 "use client";
 
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
+const SCROLL_TRIGGER_DEPTH = 0.6;
 const ScrollIntentModal = lazy(() => import("./ScrollIntentModal"));
 
 export default function ScrollIntentPopup() {
-  const [hasIntent, setHasIntent] = useState(false);
+  const pathname = usePathname();
+  const storageKey = `scrollPopupShown:${pathname}`;
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const hasIntent = openForPath === pathname;
 
-  const dismiss = useCallback(() => setHasIntent(false), []);
+  const dismiss = useCallback(() => setOpenForPath(null), []);
 
   useEffect(() => {
-    if (hasIntent || sessionStorage.getItem("scrollPopupShown")) return;
+    if (hasIntent || sessionStorage.getItem(storageKey)) return;
 
-    let lastScrollY = window.scrollY;
-    let triggerPointY: number | undefined;
+    let triggered = false;
 
     const handleScroll = () => {
+      if (triggered || sessionStorage.getItem(storageKey)) return;
+
       const scrollY = window.scrollY;
-      const depth = (scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+      const maxScrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollY <= 0 || maxScrollable <= 0) return;
 
-      if (triggerPointY === undefined && depth > 0.9) {
-        triggerPointY = scrollY;
+      const scrollProgress = scrollY / maxScrollable;
+      if (scrollProgress >= SCROLL_TRIGGER_DEPTH) {
+        triggered = true;
+        window.removeEventListener("scroll", handleScroll);
+        setOpenForPath(pathname);
       }
-
-      if (triggerPointY !== undefined) {
-        if (scrollY < lastScrollY && triggerPointY - scrollY > 50) {
-          window.removeEventListener("scroll", handleScroll);
-          setHasIntent(true);
-        } else if (scrollY > lastScrollY) {
-          triggerPointY = scrollY;
-        }
-      }
-
-      lastScrollY = scrollY;
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [hasIntent]);
+  }, [hasIntent, pathname, storageKey]);
 
   if (!hasIntent) return null;
 
   return (
     <Suspense fallback={null}>
-      <ScrollIntentModal onClose={dismiss} />
+      <ScrollIntentModal storageKey={storageKey} onClose={dismiss} />
     </Suspense>
   );
 }

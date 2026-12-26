@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
 import GlobalLoginModal from "@/components/shared/GlobalLoginModal";
 
-export default function ScrollIntentModal({ onClose }: { onClose: () => void }) {
+export default function ScrollIntentModal({
+  storageKey,
+  onClose,
+}: {
+  storageKey: string;
+  onClose: () => void;
+}) {
   const { authReady, user } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -15,7 +21,7 @@ export default function ScrollIntentModal({ onClose }: { onClose: () => void }) 
       return;
     }
 
-    sessionStorage.setItem("scrollPopupShown", "true");
+    sessionStorage.setItem(storageKey, "true");
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     setIsOpen(true);
@@ -23,7 +29,7 @@ export default function ScrollIntentModal({ onClose }: { onClose: () => void }) 
     return () => {
       document.body.style.overflow = previousOverflow;
     };
-  }, [authReady, onClose, user]);
+  }, [authReady, onClose, storageKey, user]);
 
   if (user || !isOpen) return null;
 
