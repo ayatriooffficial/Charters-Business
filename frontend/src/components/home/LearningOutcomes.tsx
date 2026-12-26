@@ -123,11 +123,16 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
             </p>
           )}
           <h2 className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
-            {data?.title?.prefix}{" "}
-            <HighlightText className="font-semibold">
-              {data?.title?.highlight}
+
+
+            Top {" "}
+            <HighlightText className="font-semibold hl-px-0">
+              {" "} 7 Outcome {" "}
             </HighlightText>{" "}
-            {data?.title?.suffix}
+            at Charters' Union
+
+
+
           </h2>
           {data?.description && (
             <p className="text-sm sm:text-base md:text-lg text-black max-w-3xl mx-auto leading-relaxed whitespace-pre-line">

@@ -302,11 +302,11 @@ export const contentData: Record<string, ProgramData> = {
       {
         name: "Industries-led practitioner",
         description:
-          "Create an NLP-based engine to summarize large documents and research papers.",
+          "100% practical with real clints data from day one.",
         icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840619/Moumita_Roy_frrb1g.avif",
         color: "",
         chips: [
-          { text: "CA Sudip Banarjee", secondText: "Ex Executive at PWC kolkata", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", color: "", isImage: true },
+          { text: "CA Sudip Banarjee", secondText: "AI in GST, Income Tax and Audit", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222135/Sudip_Banarjee_ehy9oo.avif", color: "", isImage: true },
           { text: "Subhasis Das", secondText: "SEO vs GEO vs AEO Fundamental", icon: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1786222134/Subhash_Das_bwgyqn.avif", color: "", isImage: true },
         ]
       },

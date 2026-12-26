@@ -26,7 +26,7 @@ const CARD_COLOURS: Record<string, [string, string]> = {
   mint: ["#E2F4EC", "#4FB28A"],
   pink: ["#FBE5EB", "#E8809D"],
   blue: ["#E4EFFC", "#6FA3E0"],
-  white: ["#FFFFFF", "#EADDE0"],
+  white: ["#F0EDEC", "#A69D9A"],
 };
 
 const TITLE_COLOURS: [string, string][] = [
@@ -102,7 +102,7 @@ const ScheduleStyles = () => (
     .cu-week-root {
       width: 100%;
       background-color: #ffffff;
-      padding: 48px 0;
+      padding-top:55px;
       overflow-x: clip;
       font-family: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     }
@@ -111,12 +111,11 @@ const ScheduleStyles = () => (
       width: 100%;
       max-width: 1360px;
       margin: 0 auto;
-      padding: 0 10px;
+      padding: 0;
     }
 
     .cu-week-heading-block {
       text-align: center;
-      margin: 0 0 28px;
     }
 
     .cu-week-eyebrow {
@@ -140,7 +139,6 @@ const ScheduleStyles = () => (
 
     .cu-week-subtitle {
       margin: 0 auto;
-      max-width: 720px;
       font-size: 15px;
       line-height: 1.5;
       color: #4A4A4A;
@@ -150,7 +148,6 @@ const ScheduleStyles = () => (
       width: 100%;
       min-width: 0;
       overflow-x: clip;
-      padding: 8px 0 14px;
     }
 
     .cu-week-grid {
@@ -159,7 +156,7 @@ const ScheduleStyles = () => (
       min-width: 0;
       grid-template-columns: repeat(7, minmax(0, 1fr));
       align-items: stretch;
-      gap: 10px;
+      gap: 7px;
     }
 
     .cu-week-col {
@@ -167,7 +164,7 @@ const ScheduleStyles = () => (
       flex-direction: column;
       min-width: 0;
       height: 100%;
-      gap: 10px;
+      gap: 7px;
     }
 
     .cu-week-header {
@@ -249,7 +246,7 @@ const ScheduleStyles = () => (
       border-color: rgba(179, 4, 55, 0.7) !important;
       background-color: #FFF4F6 !important;
       transform: translateY(-4px) !important;
-      box-shadow: 0 8px 20px rgba(179, 4, 55, 0.22) !important;
+      box-shadow: 0 2px 10px rgba(179, 4, 55, 0.22) !important;
       z-index: 10;
     }
 
@@ -552,11 +549,10 @@ const ScheduleCard = ({
         (photoOnly ? (
           <div
             data-schedule-photo=""
-            className={`cu-week-photo cu-week-photo--fill ${
-              day === "Saturday"
-                ? "cu-week-photo--sat"
-                : "cu-week-photo--fill-other"
-            }`}
+            className={`cu-week-photo cu-week-photo--fill ${day === "Saturday"
+              ? "cu-week-photo--sat"
+              : "cu-week-photo--fill-other"
+              }`}
           >
             <Image
               src={getCloudinaryUrl(item.image, {
@@ -669,13 +665,9 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
     <>
       <ScheduleStyles />
 
-      <a href="#week-content" className="cu-week-skip">
-        Skip to weekly schedule content
-      </a>
-
       <div className="cu-week-root" aria-labelledby="week-heading">
         <div className="cu-week-inner section-header-block">
-          <div className="cu-week-heading-block" id="week-content">
+          <div className="pb-[3.25rem] sm:pb-[3.25rem] cu-week-heading-block" id="week-content">
             <p id="timetable-heading" className="cu-week-eyebrow">
               WEEKLY SCHEDULE OVERVIEW
             </p>

@@ -1580,9 +1580,9 @@ export const cba: Programme = {
     ],
   },
   students: {
-    eyebrow: "OUR STUDENTS",
-    title: { prefix: "Meet our", highlight: "Achievers" },
-    subtitle: "Real students. Real placements. See where our graduates are working today.",
+    eyebrow: "AI-READY TO INTERNSHIPS",
+    title: { prefix: "Our Students at", highlight: "Leading Companies" },
+    subtitle: "From day one, our accountant students gain real client experience and build job-ready skills to lead, innovate, and excel in top Startup & MNCs.",
     categories: cbaStudentCategories,
     students: cbaStudents,
   },
@@ -1696,31 +1696,41 @@ export const cba: Programme = {
     title: "What's a Week at Charters' Union Like?",
     subtitle: "Start your day with ambition and end it with impact. At Charters' Union, every week pushes boundaries.",
     schedule: [
-      { day: "Monday", items: [
-        { tag: "Foundation · Beginner", title: "Accounting Fundamentals", tone: "yellow", description: "Double-entry, journals, ledgers, intro GST/TDS & AI automation" },
-        { tag: "1:1 Coaching", title: "Resume & LinkedIn branding", tone: "mint" },
-        { image: "/images/schedule/mon.jpg", tag: "Case Study", title: "Corporate finance & financial statements", tone: "blue" },
-      ]},
-      { day: "Tuesday", items: [
-        { image: "/images/schedule/tue.jpg", tag: "Guest Session", title: "CFO / CA Lecture", tone: "pink" },
-        { tag: "Personal Development", title: "Finance English & presentations", tone: "mint" },
-        { tag: "Academic Workshop", title: "Budgeting & forecasting cases", tone: "yellow" },
-        { tag: "Digital Networking", title: "LinkedIn Finance Workshop", tone: "white" },
-      ]},
-      { day: "Wednesday", items: [
-        { image: "/images/schedule/wed1.jpg", tag: "Intermediate", title: "Core Foundations", tone: "blue", description: "Depreciation, accruals & GST/TDS" },
-        { image: "/images/schedule/wed2.jpg", tag: "Tools & Project", title: "Tally & mini-audit", tone: "yellow" },
-      ]},
-      { day: "Thursday", items: [
-        { tag: "Personal Development", title: "Meditation Sprint", tone: "mint" },
-        { image: "/images/schedule/thu.jpg", tag: "Personal Development", title: "Weekly Reflection Seminar", tone: "white", description: "Career planning: CPA / ICAI CA goals" },
-        { tag: "Tools You Will Master", title: "Excel, Power BI, Tally Prime, QuickBooks", tone: "yellow" },
-      ]},
-      { day: "Friday", items: [
-        { image: "/images/schedule/fri.jpg", tag: "Academic Immersion", title: "Financial & ratio analysis", tone: "mint" },
-        { tag: "Professional Development", title: "Finance leadership & ethics", tone: "yellow" },
-        { tag: "Tools Practice", title: "Excel financial modelling & AI finance challenge", tone: "blue" },
-      ]},
+      {
+        day: "Monday", items: [
+          { tag: "Foundation · Beginner", title: "Accounting Fundamentals", tone: "yellow", description: "Double-entry, journals, ledgers, intro GST/TDS & AI automation" },
+          { tag: "1:1 Coaching", title: "Resume & LinkedIn branding", tone: "mint" },
+          { image: "/images/schedule/mon.jpg", tag: "Case Study", title: "Corporate finance & financial statements", tone: "blue" },
+        ]
+      },
+      {
+        day: "Tuesday", items: [
+          { image: "/images/schedule/tue.jpg", tag: "Guest Session", title: "CFO / CA Lecture", tone: "pink" },
+          { tag: "Personal Development", title: "Finance English & presentations", tone: "mint" },
+          { tag: "Academic Workshop", title: "Budgeting & forecasting cases", tone: "yellow" },
+          { tag: "Digital Networking", title: "LinkedIn Finance Workshop", tone: "white" },
+        ]
+      },
+      {
+        day: "Wednesday", items: [
+          { image: "/images/schedule/wed1.jpg", tag: "Intermediate", title: "Core Foundations", tone: "blue", description: "Depreciation, accruals & GST/TDS" },
+          { image: "/images/schedule/wed2.jpg", tag: "Tools & Project", title: "Tally & mini-audit", tone: "yellow" },
+        ]
+      },
+      {
+        day: "Thursday", items: [
+          { tag: "Personal Development", title: "Meditation Sprint", tone: "mint" },
+          { image: "/images/schedule/thu.jpg", tag: "Personal Development", title: "Weekly Reflection Seminar", tone: "white", description: "Career planning: CPA / ICAI CA goals" },
+          { tag: "Tools You Will Master", title: "Excel, Power BI, Tally Prime, QuickBooks", tone: "yellow" },
+        ]
+      },
+      {
+        day: "Friday", items: [
+          { image: "/images/schedule/fri.jpg", tag: "Academic Immersion", title: "Financial & ratio analysis", tone: "mint" },
+          { tag: "Professional Development", title: "Finance leadership & ethics", tone: "yellow" },
+          { tag: "Tools Practice", title: "Excel financial modelling & AI finance challenge", tone: "blue" },
+        ]
+      },
       { day: "Saturday", optional: true, items: [{ image: "/images/schedule/sat.jpg", tall: true, title: "Industry Expert Panels", description: "CFOs, senior CAs & Big 4 alumni", tone: "pink" }] },
       { day: "Sunday", optional: true, items: [{ image: "/images/schedule/sun.jpg", title: "Networking & Self-Learning", points: ["Finance networking events", "Case study practice", "Portfolio building", "AI accounting challenges", "Weekly review"], tone: "blue" }] },
     ],
@@ -1732,7 +1742,7 @@ export const cba: Programme = {
 
     comparisonTable: {
       title: "How CBA™ is Fundamentally Different",
-      subtitle: "CBA™ (Certified Business Accountant) VS TRADITIONAL EDUCATION",
+      subtitle: "CBA™ VS TRADITIONAL EDUCATION",
       headers: ["Parameter", "CBA™ (Certified Business Accountant)", "Other Accounting Courses"],
       rows: [
         { icon: "/Charters-icon/fundamental.svg", parameter: "Core focus", column1: "✓ Computer Science + AI + Applied business", column2: "✕ Theoretical CS" },
@@ -1748,7 +1758,7 @@ export const cba: Programme = {
       highlight: "7",
       suffix: "learning outcomes"
     },
-    description: "We interviewed 100+ founders, CEO, CXOs,COO with one question: What makes someone genuinely useful in a Top Company globally within 5–7 months?",
+    description: "We interviewed 100+ founders, CEO, CXOs,COO with one question: What makes someone genuinely useful in a top company globally within 5–7 months?",
     items: [
       {
         title: 'Data-driven decision making',

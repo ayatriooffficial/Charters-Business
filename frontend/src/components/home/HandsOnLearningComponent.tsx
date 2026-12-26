@@ -293,7 +293,7 @@ const ContentCard = memo<{
                                     >
                                       {chip.icon && (
                                         chip.isImage ? (
-                                          <div className="w-8 h-8 overflow-hidden flex-shrink-0">
+                                          <div className="w-8 h-8 rounded-full object-cover overflow-hidden flex-shrink-0">
                                             <img
                                               src={chip.icon}
                                               width={32}
@@ -301,7 +301,7 @@ const ContentCard = memo<{
                                               loading="lazy"
                                               decoding="async"
                                               alt={chip.iconAlt ?? ""}
-                                              className="w-full h-full object-cover"
+                                              className="w-full h-full rounded-full object-cover object-cover"
                                               style={{ objectPosition: "top", transform: "scale(1.4)", transformOrigin: "top center" }}
                                             />
                                           </div>

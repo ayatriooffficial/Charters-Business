@@ -117,9 +117,9 @@ export default function BelowFoldSections() {
       <LazyMount fallback={<SectionSkeleton height="h-80" />}>
         <SectionWrapper hideCorners={"all"}>
           <StudentModel data={{
-            eyebrow: "INTERNSHIP + PPO HIGHLIGHTS",
-            title: { prefix: "Young Charters' at", highlight: "Global Companys" },
-            subtitle: "From day one, our students are groomed to lead, innovate, and excel.",
+            eyebrow: "CAREER OUTCOMES: INTERNSHIPS IN ACTION",
+            title: { prefix: "Young Charters' at", highlight: " Global Companys'" },
+            subtitle: "From day one, our students gain real client experience and build job-ready skills to lead, innovate, and excel in top Startup & MNCs.",
             categories: homeStudentCategories,
             students: homeStudents
           }} />

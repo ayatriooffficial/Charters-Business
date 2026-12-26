@@ -59,8 +59,8 @@ const COMPARISON_CARDS: ComparisonCard[] = [
   },
   {
     id: "cpa",
-    title: "CPA – Certified Public Accountant",
-    subtitle: "U.S. Public Accounting Qualification",
+    title: "CPM – Certified Management Accountant",
+    subtitle: "U.S. accounting and financial management",
     points: [
       {
         text: "The American black-belt (with global recognition).",
@@ -142,10 +142,10 @@ export default function CbaComparisonSection() {
             id="cba-comparison-heading"
             className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
           >
-            <span>INDIAN ACCOUNTING + US ACCOUNTING</span>
+            <span>Indian Accounting + US-Accounting</span>
 
             <span className="mx-2 text-[#5f6368] font-semibold">=</span>
-            <span className="text-[#B30437]">CBA™ </span>
+            <span className="text-[#B30437]">CBA™</span>
           </h2>
           <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
             Two Accounting Systems. One Job-Ready global Business Accounting Programme. Covering Indian Accounting, GST, Income Tax, TDS, Audit, ROC Compliance, US Bookkeeping and US Income Tax Fundamentals.
@@ -154,9 +154,9 @@ export default function CbaComparisonSection() {
 
         {/* Horizontally scrollable on mobile/tablet; 3-column grid on desktop */}
         <div
-          className="w-full overflow-x-auto overscroll-x-contain pb-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="w-full overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           role="region"
-          aria-label="CA plus CPA equals CBA comparison cards"
+          aria-label="Indian CA plus US-CMA combination in CBA cards"
         >
           <div className="relative flex flex-nowrap items-stretch gap-0 w-max lg:w-full snap-x snap-mandatory lg:snap-none lg:grid lg:grid-cols-3 lg:gap-0 lg:py-0 lg:px-0">
             {COMPARISON_CARDS.map((card, index) => (

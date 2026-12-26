@@ -88,13 +88,6 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
 
   return (
     <>
-      <a
-        href="#learn-apply-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white text-black py-2 rounded z-50 focus:outline-none focus:ring-2 focus:ring-[#B30437]"
-      >
-        Skip to main content
-      </a>
-
       <section
         id="learn-apply-content"
         tabIndex={-1}
@@ -103,10 +96,11 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
       >
         <div className="max-w-[85rem] mx-auto pt-6 md:pt-14">
           {/* Header Section */}
+          <p className="text-sm font-semibold text-[#B30437] text-center tracking-wider mb-4 sm:mb-6">BUSINESS COMMUNICATION TO FAST JOB INTERVIEW</p>
           <div className="mb-4 sm:mb-6 md:mb-8">
             <h2
               id="main-heading"
-              className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-3 sm:mb-4 md:mb-6 leading-tight text-center px-2"
+              className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold mb-3 sm:mb-4 md:mb-6 leading-tight text-center px-2"
             >
 
               <HighlightText className="font-semibold hl-px-2.5">
