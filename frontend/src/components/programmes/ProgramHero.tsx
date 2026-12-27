@@ -44,7 +44,7 @@ const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
               <Breadcrumbs compact />
             </div>
 
-            <div className="flex pt-[10px] w-full">
+            <div className="flex pt-[15px] w-full">
               <div className="inline-flex flex-wrap items-center border border-gray-400 rounded-full px-2">
                 {data.stats.map((stat, index) => (
                   <div key={index} className="flex items-center">
@@ -124,7 +124,7 @@ const ProgramHero = ({ data, slug, assets, brochure }: ProgramHeroProps) => {
             <ProgramHeroActions actions={data.actions} slug={slug} brochure={brochure} />
 
             {/* Enrolled Count & Timer */}
-            <div className="flex flex-col gap-1 pt-2">
+            <div className="flex flex-col gap-1 pt-1">
               {data.enrolledCount && (
                 <div className="text-xs sm:text-[14px] text-gray-800">
                   <span className="font-bold text-black">{data.enrolledCount}</span> already enrolled

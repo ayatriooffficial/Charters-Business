@@ -300,7 +300,7 @@ export default function ComprehensivePage() {
               </HighlightText>
             </h2>
             <p className="mt-3 sm:mt-4 text-xs sm:text-sm md:text-base lg:text-lg font-medium text-black text-center">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Meet the educators and industry leaders shaping tomorrow&apos;s business minds.
+              Meet the educators and industry leaders shaping tomorrow&apos;s business minds.
             </p>
           </div>
         </div>

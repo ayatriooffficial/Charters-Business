@@ -20,7 +20,7 @@ export default function OurProgrammesSection() {
               className="text-sm font-semibold text-[#B30437] tracking-wider mb-3"
               role="text"
             >
-              ELEVATE. EXECUTE. EVOLVE.
+              FIND YOUR PATH
             </p>
             <h2
               id="programmes-heading"
@@ -28,10 +28,10 @@ export default function OurProgrammesSection() {
             >
               {" "}
               <HighlightText className="mx-2 font-semibold text-black">
-                &apos;Hands-on & Placement&apos;
+                &apos;100% Practical & Placement&apos;
               </HighlightText>
               {" "}Driven{" "}
-              Programmes&apos;s
+              Programmes&apos;
             </h2>
 
 
