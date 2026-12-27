@@ -164,7 +164,6 @@ const ScheduleStyles = () => (
       flex-direction: column;
       min-width: 0;
       height: 100%;
-      gap: 7px;
     }
 
     .cu-week-header {

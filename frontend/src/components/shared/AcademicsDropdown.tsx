@@ -145,7 +145,7 @@ const AcademicsDropdown = forwardRef<HTMLDivElement, AcademicsDropdownProps>(({
 
               {/* Explore More Link */}
               <aside
-                className={`bg-[#F6F4F2] hover:bg-[#E6DAC4] flex flex-col justify-between p-4 sm:p-6 cursor-pointer transition-colors duration-200
+                className={`bg-[#F6F4F2] hover:bg-[#F4F2EC] flex flex-col justify-between p-4 sm:p-6 cursor-pointer transition-colors duration-200
                           w-full lg:w-40 xl:w-48 2xl:w-56 
                           flex-shrink-0 group ${isTransitioning ? 'opacity-0' : 'opacity-100'
                   }`}

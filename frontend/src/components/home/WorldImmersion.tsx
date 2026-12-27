@@ -743,7 +743,7 @@ function WorldImmersion() {
           }
         }
         .wi-market-tab:focus-visible {
-          outline: 2px solid var(--primary, #b30437);
+          outline: 2px solid var(--primary, #000000);
           outline-offset: 2px;
         }
 
@@ -776,7 +776,7 @@ function WorldImmersion() {
           transition: all 0.25s ease;
         }
         .wi-market-tab:hover .wi-dot {
-          border-color: var(--primary, #b30437);
+          border-color: var(--primary, #000000);
           background: rgba(179, 4, 55, 0.15);
         }
         .wi-dot-wrap.is-passed .wi-dot {
@@ -787,7 +787,7 @@ function WorldImmersion() {
           width: 10px;
           height: 10px;
           border: 0;
-          background: var(--primary, #b30437);
+          background: var(--primary, #000000);
         }
 
         .wi-tab-label-row {
@@ -818,7 +818,7 @@ function WorldImmersion() {
         }
         .wi-market-tab.is-passed .wi-tab-label { color: #374151; }
         .wi-market-tab:hover .wi-tab-label { color: #111827; }
-        .wi-market-tab.is-active .wi-tab-label { color: var(--primary, #b30437); }
+        .wi-market-tab.is-active .wi-tab-label { color: var(--primary, #000000); }
 
         .wi-tab-underline {
           position: absolute;
@@ -826,7 +826,7 @@ function WorldImmersion() {
           left: 14px;
           right: 14px;
           height: 2px;
-          background: var(--primary, #b30437);
+          background: var(--primary, #000000);
           transform: scaleX(0);
           transform-origin: center;
           transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -949,7 +949,7 @@ function WorldImmersion() {
         .wi-mobile-panel {
           padding: 14px 14px 18px;
           background: #ffffff;
-          border-top: 2px solid var(--primary, #b30437);
+          border-top: 2px solid var(--primary, #000000);
         }
         .wi-mobile-summary {
           font-size: 12.5px;
@@ -1010,7 +1010,7 @@ function WorldImmersion() {
           color: #6b7280;
           cursor: pointer;
         }
-        .wi-mobile-subtab.is-active { color: var(--primary, #b30437); }
+        .wi-mobile-subtab.is-active { color: var(--primary, #000000); }
         .wi-mobile-subtab::after {
           content: "";
           position: absolute;

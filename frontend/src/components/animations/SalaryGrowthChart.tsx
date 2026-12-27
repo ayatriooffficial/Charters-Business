@@ -231,13 +231,13 @@ export default function SalaryGrowthChart({
       {/* Heading */}
       <div className="mb-4 flex-shrink-0">
         <h4 className="flex flex-row">
-          <p className="text-3xl font-bold">~{value.toFixed(2)}x</p>
+          <p className="text-xl md:text-2xl lg:text-3xl font-bold">~{value.toFixed(2)}x</p>
         </h4>
         <p className="text-sm text-gray-600">1:3 Internship Offer&apos;s</p>
       </div>
 
       {/* Chart */}
-      <div className="w-full flex-1 flex items-end overflow-hidden mt-6">
+      <div className="w-full flex-1 flex items-end overflow-hidden">
         <div
           className="relative w-full overflow-hidden"
           style={{

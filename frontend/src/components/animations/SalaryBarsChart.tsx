@@ -108,13 +108,13 @@ const SalaryBarsChart: React.FC<SalaryBarsChartProps> = ({
       {/* Heading */}
       <div className="mb-4 flex-shrink-0">
         <h4 className="flex flex-row" >
-          <p className="text-3xl font-bold">{value.toFixed(2)} Lakhs</p>
+          <p className="text-xl md:text-2xl lg:text-3xl font-bold">{value.toFixed(2)} Lakhs</p>
         </h4>
         <p className="text-sm text-gray-600">Highest CTC In Aug/25 Cohort</p>
       </div>
 
       {/* Chart  */}
-      <div className="flex-1 flex flex-col justify-end bg-white text-black mt-6">
+      <div className="flex-1 flex flex-col justify-end bg-white text-black">
         {/* Bars Container */}
         <div className="flex items-end w-full" style={{ height: chartHeight }}>
           {salaryData.map((item, index) => {

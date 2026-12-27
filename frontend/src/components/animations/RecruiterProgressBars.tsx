@@ -101,16 +101,16 @@ const RecruiterProgressBars: React.FC<RecruiterProgressBarsProps> = ({
     >
       {/* Heading */}
       <div className="mb-4 flex-shrink-0">
-        <h4 className="flex flex-row">
-          <p className="text-3xl font-bold">+1257 MNCs</p>
-        </h4>
+        <h3 className="flex flex-row">
+          <p className="text-xl md:text-2xl lg:text-3xl font-bold">+1257 MNCs</p>
+        </h3>
         <p className="text-sm text-gray-600">
           33.7% International + 66.3% Indian Recruiters
         </p>
       </div>
 
       {/* Chart */}
-      <div className="flex-1 flex flex-col justify-end mt-6">
+      <div className="flex-1 flex flex-col justify-end">
         <div className="w-full">
           {recruiterData.map((item) => (
             <div
@@ -190,7 +190,7 @@ const RecruiterProgressBars: React.FC<RecruiterProgressBarsProps> = ({
           ))}
         </div>
 
-        <div className="mt-3 sm:mt-4 border-t border-gray-800 pt-2 flex-shrink-0 w-full">
+        <div className="border-t border-gray-800 pt-1 flex-shrink-0 w-full">
           <div
             className="flex justify-between text-[7px] sm:text-[8px] md:text-[9px] lg:text-[10px] text-[#5f6368] mb-1 ml-7 sm:ml-9 pr-8 sm:pr-9 md:pr-10"
             role="img"
