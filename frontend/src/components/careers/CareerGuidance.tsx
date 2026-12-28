@@ -22,7 +22,7 @@ const ROADMAP_DATA = [
       "Case and Business Plan Competition Workshop",
       "Placement Policies",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
   },
   {
     id: 2,
@@ -39,7 +39,7 @@ const ROADMAP_DATA = [
       "Corporate Competitions",
       "Self Assessment Exercises (Tool Based like MBT, Big 5)",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
   },
   {
     id: 3,
@@ -53,7 +53,7 @@ const ROADMAP_DATA = [
       "Team Work & Conflict Management Workshop",
       "Industry/Functional/Role Based Workshops",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
   },
   {
     id: 4,
@@ -67,7 +67,7 @@ const ROADMAP_DATA = [
       "Mock Interviews",
       "Last Mile Preps",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
   },
   {
     id: 5,
@@ -78,7 +78,7 @@ const ROADMAP_DATA = [
       "Last Mile Preps",
       "One-on-one With the Director of Career Preparation",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934907/charters_job_internship-team_woy8vb.avif",
   },
   {
     id: 6,
@@ -89,19 +89,19 @@ const ROADMAP_DATA = [
       "Mock Interviews",
       "Last Mile Preps",
     ],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934907/charters_job_internship-team_woy8vb.avif",
   },
   {
     id: 7,
     term: "Term 7",
     items: ["Mock Interviews", "Placement Drives", "Last Mile Preps"],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934907/charters_job_internship-team_woy8vb.avif",
   },
   {
     id: 8,
     term: "Term 8",
     items: ["Placement Drives", "Last Mile Preps"],
-    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif",
+    image: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934907/charters_job_internship-team_woy8vb.avif",
   },
 ];
 

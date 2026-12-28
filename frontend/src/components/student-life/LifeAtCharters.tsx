@@ -44,7 +44,7 @@ function MasterclassSection() {
     return (
         <div className="w-full overflow-hidden">
             <Image
-                src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1793733352/chartersunion-industry-classroom_xh0t6x.avif"
+                src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif"
                 alt="Charters Union Masterclass - Industry Classroom"
                 width={2482}
                 height={1054}

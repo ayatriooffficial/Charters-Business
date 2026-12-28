@@ -230,6 +230,7 @@ const TetrLandingPage = () => {
                   alt="Students collaborating and learning"
                   className="w-full h-full object-cover"
                   fill
+                  sizes="100vw"
                   style={{ objectFit: "cover" }}
                 />
               </div>
@@ -264,7 +265,7 @@ const TetrLandingPage = () => {
               <div className="relative w-1/2 h-[60vh] sm:h-[70vh] lg:h-[80vh]">
                 <div className="w-full h-full bg-gray-200 overflow-hidden shadow-2xl">
                   <Image
-                    src="https://cdn.Charters' Union.com/assets/ih-images/Charters' Union-about-hero.webp"
+                    src="https://res.cloudinary.com/ducgcl4dg/image/upload/f_auto,q_auto,c_limit,w_1200/v1784458521/student-life-at-chartersUnion_yglfog.avif"
                     alt="Students collaborating and learning"
                     className="w-full h-full object-cover"
                     fill
