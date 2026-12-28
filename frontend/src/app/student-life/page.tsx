@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         type: "website",
         images: [
             {
-                url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp",
+                url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784458521/student-life-at-chartersUnion_yglfog.avif",
                 width: 1200,
                 height: 630,
                 alt: "Student Life | Charters' Union",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
         title: "Student Life | Charters' Union",
         description:
             "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
-        images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp"],
+        images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784458521/student-life-at-chartersUnion_yglfog.avif"],
     },
 };
 

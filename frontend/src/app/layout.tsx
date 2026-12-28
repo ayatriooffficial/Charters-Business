@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1744989695/og-image_e73ple.jpg",
+        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784609214/Charters-classroom_g8znqy.avif",
         width: 1200,
         height: 630,
         alt: "Charter's Union — Job-ready Accounting Course",
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
     description:
       "Get placed in 7 months with practical accounting skills, internship experience, and placement support. 93% placement rate. ₹3.5 LPA average salary.",
     images: [
-      "https://res.cloudinary.com/ducgcl4dg/image/upload/v1744989695/og-image_e73ple.jpg",
+      "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784609214/Charters-classroom_g8znqy.avif",
     ],
   },
   robots: {

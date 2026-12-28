@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = `Apply for the ${item?.title || 'role'} ${isJobs ? 'job' : 'internship'} at ${company}. ${cleanDescription}`;
   const canonicalUrl = `https://chartersunion.com/careers/${type}/${encodeURIComponent(id)}`;
   const imageUrl =
-    "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif";
+    "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784840455/chartersUnion-students-placement_ssvghc.avif";
 
   const keywords = item
     ? [

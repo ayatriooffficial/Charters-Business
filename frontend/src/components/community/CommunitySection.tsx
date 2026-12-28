@@ -275,10 +275,10 @@ export default function CommunitySection() {
       <div className="relative mx-2 sm:mx-4 mb-4 sm:mb-6 md:mb-10 mt-6 sm:mt-10 md:mt-16">
         <section className="bg-[#B30437] py-6 sm:py-8 md:py-10 lg:py-12 px-4 sm:px-6 lg:px-12 xl:px-16 text-center" role="region" aria-labelledby="cta-heading">
           <div className="max-w-4xl mx-auto">
-            <h3 id="cta-heading" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-light text-white leading-tight mb-3 sm:mb-4 md:mb-6">
+            <h2 id="cta-heading" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-light text-white leading-tight mb-3 sm:mb-4 md:mb-6">
               Love what you see?<br />
               Join the program to be a part of it!
-            </h3>
+            </h2>
 
             <p className="text-sm sm:text-base md:text-lg lg:text-xl text-white/90 mb-4 sm:mb-6 md:mb-8 max-w-2xl mx-auto">
               Become part of our thriving community of entrepreneurs, innovators, and changemakers who are building the future together.

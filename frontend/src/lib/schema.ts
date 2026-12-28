@@ -228,7 +228,7 @@ export const homePageSchema = {
   },
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp",
+    url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784609214/Charters-classroom_g8znqy.avif",
     width: 1200,
     height: 630,
   },

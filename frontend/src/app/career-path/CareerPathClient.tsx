@@ -96,9 +96,9 @@ export default function CareerPathPage() {
               </div>
             </div>
             <div className="mt-6 border border-white/20 bg-white/10 rounded-xl">
-              <h2 className="text-2xl font-bold text-black mb-5">
+              <p className="text-2xl font-bold text-black mb-5">
                 {current.sideTitle}
-              </h2>
+              </p>
               <p className="text-[14px]  font-normal leading-relaxed">{current.sideText}</p>
             </div>
             <ul className="list-disc pt-4 list-inside space-y-1">

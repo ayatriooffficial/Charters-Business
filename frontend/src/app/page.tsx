@@ -21,7 +21,7 @@ import ScrollIntentPopup from "@/components/programmes/ScrollIntentPopup";
 import { PreloadResources } from "./preload-resources";
 
 const homeShareImage =
-  "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1744989695/og-image_e73ple.jpg";
+  "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784609214/Charters-classroom_g8znqy.avif";
 
 export const metadata: Metadata = {
   title: {

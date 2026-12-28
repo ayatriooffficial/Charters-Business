@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif",
+        url: "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784840455/chartersUnion-students-placement_ssvghc.avif",
         width: 1200,
         height: 630,
         alt: "Careers & Placements - Charters' Union",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Careers & Placements - Charters' Union",
     description:
       "Benefit from Charters' Union's exceptional track record of graduates' success with measurable outcomes and expert career guidance.",
-    images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif"],
+    images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784840455/chartersUnion-students-placement_ssvghc.avif"],
   },
 };
 

@@ -74,9 +74,9 @@ const Footer = () => {
               ))}
             </div>
             <section aria-labelledby="partners-heading">
-              <h3 id="partners-heading" className="sr-only">
+              <p id="partners-heading" className="sr-only">
                 Our Accreditation Partners
-              </h3>
+              </p>
               <div className="flex flex-wrap items-center pt-[10px] gap-4 sm:gap-6 lg:gap-8">
                 {/* EFMD Logo */}
                 <div className="relative w-[270px] max-w-full h-[60px]">
@@ -104,12 +104,12 @@ const Footer = () => {
                   className="min-w-[140px] lg:min-w-[160px] flex-shrink-0 mb-6 lg:mb-0"
                   aria-labelledby={`footer-nav-${index}`}
                 >
-                  <h2
+                  <p
                     id={`footer-nav-${index}`}
                     className="text-[#222222] font-semibold text-base sm:text-[16px] mb-4 lg:mb-6"
                   >
                     {section.title}
-                  </h2>
+                  </p>
                   <ul className="space-y-2 lg:space-y-3" role="list">
                     {section.links.map(({ label, href }) => (
                       <li key={label} role="listitem">
@@ -143,9 +143,9 @@ const Footer = () => {
               className="space-y-2 text-left lg:text-right"
               aria-labelledby="contact-heading"
             >
-              <h3 id="contact-heading" className="sr-only">
+              <p id="contact-heading" className="sr-only">
                 Contact Information
-              </h3>
+              </p>
             </section>
           </div>
         </address>

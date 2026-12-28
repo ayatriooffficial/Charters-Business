@@ -10,7 +10,7 @@ const description =
   "Contact Charters' Union for programme details, admissions counselling, campus visits, and corporate partnerships in Kolkata.";
 const canonical = "https://chartersunion.com/contact";
 const socialImage =
-  "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
+  "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784609214/Charters-classroom_g8znqy.avif";
 
 export const metadata: Metadata = {
   title,

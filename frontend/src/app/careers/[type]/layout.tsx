@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const content = isJobs ? metadataConfig.jobs : metadataConfig.internships;
 
   const ogImage =
-    "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784325608/Young_Charters_are_at_top_company_gncn4o_q7ifkq.avif";
+    "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784840455/chartersUnion-students-placement_ssvghc.avif";
 
   return {
     title: content.title,
