@@ -20,13 +20,13 @@ interface WeekAtTetrProps {
   assets?: Pick<ProgrammeAssetConfig, "timetableImage">;
 }
 
-// Box colours: [background, bottom line]
-const CARD_COLOURS: Record<string, [string, string]> = {
-  yellow: ["#FFF6DC", "#F2C94C"],
-  mint: ["#E2F4EC", "#4FB28A"],
-  pink: ["#FBE5EB", "#E8809D"],
-  blue: ["#E4EFFC", "#6FA3E0"],
-  white: ["#F0EDEC", "#A69D9A"],
+// Box colours: background + bottom line
+const CARD_COLOURS: Record<string, string> = {
+  yellow: "bg-[#FFF6DC] border-b-[#F2C94C]",
+  mint: "bg-[#E2F4EC] border-b-[#4FB28A]",
+  pink: "bg-[#FBE5EB] border-b-[#E8809D]",
+  blue: "bg-[#E4EFFC] border-b-[#6FA3E0]",
+  white: "bg-[#F0EDEC] border-b-[#A69D9A]",
 };
 
 const TITLE_COLOURS: [string, string][] = [
@@ -49,7 +49,7 @@ const TITLE_COLOURS: [string, string][] = [
 const getColour = (
   item: ScheduleItem,
   day: string
-): [string, string] => {
+): string => {
   const match = TITLE_COLOURS.find(([text]) =>
     item.title?.toLowerCase().includes(text.toLowerCase())
   );
@@ -61,443 +61,6 @@ const getColour = (
 
   return CARD_COLOURS[tone] ?? CARD_COLOURS.white;
 };
-
-const ScheduleStyles = () => (
-  <style>{`
-    .cu-week-skip {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .cu-week-skip:focus {
-      position: fixed;
-      top: 16px;
-      left: 16px;
-      width: auto;
-      height: auto;
-      margin: 0;
-      padding: 8px 16px;
-      overflow: visible;
-      clip: auto;
-      background: #ffffff;
-      color: #111111;
-      border: 1px solid #B30437;
-      z-index: 50;
-    }
-
-    .cu-week-root,
-    .cu-week-root *,
-    .cu-week-root *::before,
-    .cu-week-root *::after {
-      box-sizing: border-box;
-    }
-
-    .cu-week-root {
-      width: 100%;
-      background-color: #ffffff;
-      padding-top:55px;
-      overflow-x: clip;
-      font-family: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    }
-
-    .cu-week-inner {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    .cu-week-heading-block {
-      text-align: center;
-    }
-
-    .cu-week-eyebrow {
-      margin: 0 0 12px;
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #B30437;
-    }
-
-    .cu-week-title {
-      margin: 0 0 12px;
-      font-size: clamp(22px, 2.5vw, 34px);
-      font-weight: 700;
-      line-height: 1.2;
-      color: #111111;
-      text-align: center;
-    }
-
-    .cu-week-subtitle {
-      margin: 0 auto;
-      font-size: 15px;
-      line-height: 1.5;
-      color: #4A4A4A;
-    }
-
-    .cu-week-section {
-      width: 100%;
-      min-width: 0;
-      overflow-x: clip;
-    }
-
-    .cu-week-grid {
-      display: grid;
-      width: 100%;
-      min-width: 0;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      align-items: stretch;
-      gap: 7px;
-    }
-
-    .cu-week-col {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      height: 100%;
-    }
-
-    .cu-week-header {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      height: 46px;
-      padding: 0 10px;
-      border-radius: 0;
-      border: 1px solid #B30437;
-      background-color: #B30437;
-      color: #ffffff;
-      text-align: center;
-      overflow-wrap: normal;
-      word-break: normal;
-      hyphens: none;
-    }
-
-    .cu-week-header--optional {
-      background-color: #ffffff;
-      border-color: rgba(179, 4, 55, 0.45);
-      color: #B30437;
-    }
-
-    .cu-week-header-day {
-      margin: 0;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .cu-week-header-opt {
-      margin: 4px 0 0;
-      font-size: 10px;
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: 0.04em;
-      color: rgba(179, 4, 55, 0.8);
-      white-space: nowrap;
-    }
-
-    .cu-week-items {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-width: 0;
-      min-height: 440px;
-      gap: 6px;
-    }
-
-    .cu-week-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 10px;
-      gap: 10px;
-      background-color: #ffffff;
-      border: 1px solid #E5E5E5;
-      border-radius: 0;
-      color: #111111;
-      cursor: pointer;
-      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
-      overflow-wrap: normal;
-      word-break: normal;
-      hyphens: none;
-    }
-
-    .cu-week-card--last {
-      flex: 1 1 auto;
-    }
-
-    .cu-week-root .cu-week-card:hover {
-      border-color: rgba(179, 4, 55, 0.7) !important;
-      background-color: #FFF4F6 !important;
-      transform: translateY(-4px) !important;
-      box-shadow: 0 2px 10px rgba(179, 4, 55, 0.22) !important;
-      z-index: 10;
-    }
-
-    .cu-week-card:focus-visible {
-      outline: 2px solid #B30437;
-      outline-offset: 2px;
-    }
-
-    .cu-week-card--active {
-      border-color: #B30437;
-      background-color: #FDF7F8;
-    }
-
-    .cu-week-photo {
-      position: relative;
-      width: 100%;
-      flex-shrink: 0;
-      overflow: hidden;
-      border-radius: 0;
-    }
-
-    .cu-week-photo img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 0;
-    }
-
-    .cu-week-photo--fill {
-      flex: 1 1 auto;
-      min-height: 200px;
-    }
-
-    .cu-week-photo--fill img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 0%;
-    }
-
-    .cu-week-text {
-      min-width: 0;
-      padding: 0;
-      margin: 0;
-    }
-
-    .cu-week-tag {
-      margin: 0 0 4px;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #B30437;
-    }
-
-    .cu-week-card-title {
-      margin: 0;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.3;
-      color: #111111;
-    }
-
-    .cu-week-desc {
-      margin: 6px 0 0;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: #4A4A4A;
-    }
-
-    .cu-week-list {
-      margin: 6px 0 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 11.5px;
-      line-height: 1.4;
-      color: #4A4A4A;
-    }
-
-    .cu-week-list-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      min-width: 0;
-    }
-
-    .cu-week-dot {
-      width: 4px;
-      height: 4px;
-      margin-top: 6px;
-      flex-shrink: 0;
-      background-color: #B30437;
-      border-radius: 0;
-    }
-
-    .cu-week-fallback-img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    @media (max-width: 1023px) {
-      .cu-week-root {
-        padding: 36px 0;
-      }
-
-      .cu-week-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .cu-week-items {
-        min-height: 0;
-      }
-
-      .cu-week-photo--sat {
-        aspect-ratio: 3 / 4;
-        min-height: 360px;
-      }
-
-      .cu-week-photo--fill-other {
-        aspect-ratio: 4 / 4.3;
-        min-height: 220px;
-      }
-
-      .cu-week-root [data-schedule-col="Sunday"] .cu-week-card {
-        height: 440px;
-      }
-
-      .cu-week-root [data-schedule-col="Sunday"] .cu-week-card .cu-week-photo:not(.cu-week-photo--fill) {
-        min-height: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .cu-week-card {
-        transition: none;
-      }
-    }
-
-    /* Saturday and Sunday styling */
-    .cu-week-root [data-schedule-header="Saturday"],
-    .cu-week-root [data-schedule-header="Sunday"] {
-      display: flex !important;
-      flex-direction: column !important;
-      background-color: #F5F0F1 !important;
-      border-color: #E3D6D9 !important;
-    }
-
-    .cu-week-root [data-schedule-header="Saturday"] *,
-    .cu-week-root [data-schedule-header="Sunday"] * {
-      color: #9E6B75 !important;
-    }
-
-    .cu-week-root [data-schedule-header="Saturday"]::before,
-    .cu-week-root [data-schedule-header="Sunday"]::before,
-    .cu-week-root [data-schedule-header="Saturday"] h3::before,
-    .cu-week-root [data-schedule-header="Sunday"] h3::before {
-      background-color: #9E6B75 !important;
-    }
-
-    .cu-week-root [data-schedule-header] .cu-week-header-opt {
-      display: block !important;
-    }
-
-    @media (min-width: 1024px) {
-      .cu-week-root .cu-week-grid {
-        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-      }
-
-      .cu-week-root [data-schedule-col] {
-        width: auto !important;
-        max-width: none !important;
-        min-width: 0 !important;
-      }
-    }
-
-    .cu-week-root [data-schedule-col="Saturday"] .cu-week-photo:not(.cu-week-photo--fill) {
-      aspect-ratio: 3 / 4;
-      height: auto !important;
-    }
-
-    .cu-week-root [data-schedule-col="Sunday"] .cu-week-photo:not(.cu-week-photo--fill) {
-      aspect-ratio: 16 / 10;
-      height: auto !important;
-    }
-
-    .cu-week-root [data-schedule-col="Saturday"] .cu-week-photo:not(.cu-week-photo--fill) img,
-    .cu-week-root [data-schedule-col="Sunday"] .cu-week-photo:not(.cu-week-photo--fill) img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-      object-position: 50% 20% !important;
-    }
-
-    /* Saturday: tall photo, title below. Sunday: half photo, half text. */
-    .cu-week-root [data-schedule-col="Saturday"] .cu-week-card .cu-week-photo:not(.cu-week-photo--fill) {
-      width: calc(100% + 20px);
-      margin-right: -10px;
-      margin-left: -10px;
-    }
-
-    .cu-week-root [data-schedule-col="Saturday"] .cu-week-card .cu-week-photo:not(.cu-week-photo--fill),
-    .cu-week-root [data-schedule-col="Sunday"] .cu-week-card .cu-week-photo:not(.cu-week-photo--fill) {
-      flex: 1 1 0 !important;
-      aspect-ratio: auto !important;
-      min-height: 260px;
-    }
-
-    .cu-week-root [data-schedule-col="Saturday"] .cu-week-photo:not(.cu-week-photo--fill) img,
-    .cu-week-root [data-schedule-col="Sunday"] .cu-week-photo:not(.cu-week-photo--fill) img {
-      position: absolute !important;
-      inset: 0;
-    }
-
-    .cu-week-root [data-schedule-col="Sunday"] .cu-week-card .cu-week-text {
-      flex: 1 1 0;
-    }
-
-    /* Phones only: two days at a time, swipe sideways, no scroll bar */
-    @media (max-width: 767px) {
-      .cu-week-root .cu-week-grid {
-        grid-template-columns: none;
-        grid-auto-flow: column;
-        grid-auto-columns: calc((100% - 8px) / 2);
-        gap: 8px;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: none;
-        padding-top: 5px;
-      }
-
-      .cu-week-root .cu-week-grid::-webkit-scrollbar {
-        display: none;
-      }
-
-      .cu-week-root .cu-week-col {
-        scroll-snap-align: start;
-      }
-
-      .cu-week-root [data-schedule-col="Sunday"] .cu-week-card {
-        height: auto;
-      }
-    }
-  `}</style>
-);
 
 const ScheduleCard = ({
   item,
@@ -536,22 +99,19 @@ const ScheduleCard = ({
       tabIndex={0}
       aria-pressed={active}
       data-schedule-card={`${day}-${index}`}
-      style={{
-        backgroundColor: getColour(item, day)[0],
-        borderBottom: `3px solid ${getColour(item, day)[1]}`,
-      }}
       onClick={onSelect}
       onKeyDown={onKey}
-      className={`cu-week-card${isLast ? " cu-week-card--last" : ""}${active ? " cu-week-card--active" : ""}`}
+      className={`relative flex flex-col min-w-0 gap-2.5 p-2.5 border border-b-[3px] border-t-[#E5E5E5] border-x-[#E5E5E5] text-[#111111] cursor-pointer hyphens-none transition-[transform,box-shadow,border-color,background-color] duration-[220ms] ease-[ease] motion-reduce:transition-none [&:hover]:border-[rgba(179,4,55,0.7)]! [&:hover]:bg-[#FFF4F6]! [&:hover]:[transform:translateY(-4px)] [&:hover]:shadow-[0_2px_10px_rgba(179,4,55,0.22)] [&:hover]:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] ${getColour(item, day)}${isLast ? " flex-auto" : ""}${active ? " border-t-[#B30437] border-x-[#B30437]" : ""}${day === "Sunday" ? " md:max-lg:h-[440px]" : ""}`}
     >
       {item.image &&
         (photoOnly ? (
           <div
             data-schedule-photo=""
-            className={`cu-week-photo cu-week-photo--fill ${day === "Saturday"
-              ? "cu-week-photo--sat"
-              : "cu-week-photo--fill-other"
-              }`}
+            className={`relative w-full flex-auto overflow-hidden ${
+              day === "Saturday"
+                ? "min-h-[200px] max-lg:aspect-[3/4] max-lg:min-h-[360px]"
+                : "min-h-[200px] max-lg:aspect-[4/4.3] max-lg:min-h-[220px]"
+            }`}
           >
             <Image
               src={getCloudinaryUrl(item.image, {
@@ -562,14 +122,20 @@ const ScheduleCard = ({
               alt={item.title ?? `${day} at Charters' Union`}
               fill
               sizes="(max-width: 1023px) 100vw, 220px"
-              style={{
-                objectFit: "cover",
-                objectPosition: "50% 0%",
-              }}
+              className="object-cover object-[50%_0%]"
             />
           </div>
         ) : (
-          <div data-schedule-photo="" className="cu-week-photo">
+          <div
+            data-schedule-photo=""
+            className={`relative overflow-hidden ${
+              day === "Saturday"
+                ? "flex-[1_1_0] min-h-[260px] w-[calc(100%+20px)] -mx-2.5"
+                : day === "Sunday"
+                  ? "flex-[1_1_0] min-h-[260px] w-full"
+                  : "shrink-0 w-full"
+            }`}
+          >
             <Image
               src={getCloudinaryUrl(item.image, {
                 width: 500,
@@ -580,31 +146,31 @@ const ScheduleCard = ({
               width={400}
               height={400}
               sizes="(max-width: 1023px) 100vw, 220px"
-              style={{
-                display: "block",
-                width: "100%",
-                height: "auto",
-              }}
+              className={
+                day === "Saturday" || day === "Sunday"
+                  ? "absolute inset-0 block w-full h-full object-cover object-[50%_20%]"
+                  : "block w-full h-auto"
+              }
             />
           </div>
         ))}
 
       {hasText && (
-        <div className="cu-week-text">
-          {item.tag && <p className="cu-week-tag">{item.tag}</p>}
+        <div className={`min-w-0${day === "Sunday" ? " flex-[1_1_0]" : ""}`}>
+          {item.tag && <p className="mb-1 text-[10px] font-semibold leading-[1.3] tracking-[0.06em] uppercase text-[#B30437]">{item.tag}</p>}
           {item.title && (
-            <p className="cu-week-card-title">{item.title}</p>
+            <p className="text-[13px] font-bold leading-[1.3] text-[#111111]">{item.title}</p>
           )}
           {item.description && (
-            <p className="cu-week-desc">{item.description}</p>
+            <p className="mt-1.5 text-[11.5px] leading-[1.4] text-[#4A4A4A]">{item.description}</p>
           )}
 
           {item.points && item.points.length > 0 && (
-            <ul className="cu-week-list">
+            <ul className="mt-1.5 flex list-none flex-col gap-[5px] text-[11.5px] leading-[1.4] text-[#4A4A4A]">
               {item.points.map((point) => (
-                <li key={point} className="cu-week-list-item">
-                  <span aria-hidden="true" className="cu-week-dot" />
-                  <span style={{ minWidth: 0 }}>{point}</span>
+                <li key={point} className="flex items-start gap-1.5 min-w-0">
+                  <span aria-hidden="true" className="w-1 h-1 mt-1.5 shrink-0 bg-[#B30437]" />
+                  <span className="min-w-0">{point}</span>
                 </li>
               ))}
             </ul>
@@ -662,16 +228,14 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
 
   return (
     <>
-      <ScheduleStyles />
-
-      <div className="cu-week-root" aria-labelledby="week-heading">
-        <div className="cu-week-inner section-header-block">
-          <div className="pb-[3.25rem] sm:pb-[3.25rem] cu-week-heading-block" id="week-content">
-            <p id="timetable-heading" className="cu-week-eyebrow">
+      <div className="w-full overflow-x-clip bg-white pt-[55px] max-lg:py-9 font-sans" aria-labelledby="week-heading">
+        <div className="section-header-block mx-auto w-full max-w-[1360px]">
+          <div className="pb-[3.25rem] text-center" id="week-content">
+            <p id="timetable-heading" className="mb-3 text-[13px] font-semibold leading-[1.3] tracking-[0.08em] uppercase text-[#B30437]">
               WEEKLY SCHEDULE OVERVIEW
             </p>
 
-            <h2 id="week-heading" className="cu-week-title">
+            <h2 id="week-heading" className="mb-3 text-center text-[clamp(22px,2.5vw,34px)] font-bold leading-[1.2] text-[#111111]">
               {headingParts.length === 2 ? (
                 <>
                   {headingParts[0]}
@@ -685,19 +249,19 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
               )}
             </h2>
 
-            <p className="cu-week-subtitle">{subtitle}</p>
+            <p className="text-[15px] leading-normal text-[#4A4A4A]">{subtitle}</p>
           </div>
 
           <section
             data-schedule-section=""
-            className="cu-week-section"
+            className="w-full min-w-0 overflow-x-clip"
             role="region"
             aria-labelledby="timetable-heading"
           >
             {schedule && schedule.length > 0 ? (
               <div
                 data-schedule-grid=""
-                className="cu-week-grid"
+                className="grid w-full min-w-0 items-stretch gap-[7px] grid-cols-7 max-lg:grid-cols-1 max-md:grid-cols-none max-md:grid-flow-col max-md:auto-cols-[calc((100%-8px)/2)] max-md:gap-2 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:pt-[5px] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
                 onKeyDown={(e) =>
                   e.key === "Escape" && setActiveKey(null)
                 }
@@ -709,21 +273,21 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
                     <div
                       key={d.day}
                       data-schedule-col={d.day}
-                      className="cu-week-col"
+                      className="flex h-full min-w-0 flex-col max-md:snap-start"
                     >
                       <div
                         data-schedule-header={d.day}
-                        className={`cu-week-header${d.optional ? " cu-week-header--optional" : ""}`}
+                        className={`flex h-[46px] shrink-0 flex-col items-center justify-center border px-2.5 text-center hyphens-none ${d.optional ? "bg-[#F5F0F1] border-[#E3D6D9]" : "bg-[#B30437] border-[#B30437]"}`}
                       >
-                        <h3 className="cu-week-header-day">{d.day}</h3>
+                        <h3 className={`text-[12px] font-semibold leading-none tracking-[0.06em] uppercase whitespace-nowrap ${d.optional ? "text-[#9E6B75]" : "text-white"}`}>{d.day}</h3>
                         {d.optional && (
-                          <span className="cu-week-header-opt">
+                          <span className="mt-1 block text-[10px] font-medium leading-none tracking-[0.04em] whitespace-nowrap text-[#9E6B75]">
                             Optional
                           </span>
                         )}
                       </div>
 
-                      <div className="cu-week-items">
+                      <div className="flex min-w-0 flex-auto flex-col gap-1.5 min-h-[440px] max-lg:min-h-0">
                         {items.map((item, i) => (
                           <ScheduleCard
                             key={`${d.day}-${i}`}
@@ -747,13 +311,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
                 })}
               </div>
             ) : (
-              <figure
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  margin: 0,
-                }}
-              >
+              <figure className="relative m-0 w-full">
                 {timetableImage && (
                   <Image
                     src={getCloudinaryUrl(timetableImage, {
@@ -764,7 +322,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
                     alt="Weekly timetable showing daily activities at Charters' Union"
                     width={1200}
                     height={800}
-                    className="cu-week-fallback-img"
+                    className="block w-full h-auto"
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
                   />
                 )}
