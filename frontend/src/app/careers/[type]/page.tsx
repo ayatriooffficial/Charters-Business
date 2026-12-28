@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getAllJobs, getAllInternships } from '@/lib/server/api';
 import {
@@ -86,6 +87,18 @@ function ListingIntroduction({ title, children }: { title: string; children: str
   );
 }
 
+async function CareersListingSchema({ type }: { type: 'jobs' | 'internships' }) {
+  const listingSchema = await getListingSchema(type);
+
+  return (
+    <script
+      id={`careers-${type}-listing-schema`}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema).replace(/</g, '\\u003c') }}
+    />
+  );
+}
+
 export default async function CareersListingPage({
   params,
 }: {
@@ -96,15 +109,11 @@ export default async function CareersListingPage({
     notFound();
   }
 
-  const listingSchema = await getListingSchema(type);
-
   return (
     <>
-      <script
-        id={`careers-${type}-listing-schema`}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(listingSchema).replace(/</g, '\\u003c') }}
-      />
+      <Suspense fallback={null}>
+        <CareersListingSchema type={type} />
+      </Suspense>
       <CareersListingClient
         key={type}
         type={type}
