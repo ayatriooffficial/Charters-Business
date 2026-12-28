@@ -4,9 +4,11 @@ import { getApprovedBlogs } from "@/lib/api";
 import { withBlogSlugs } from "@/lib/blog-slugs";
 import { buildSiteUrl } from "@/lib/schema";
 import { getAllProgrammeSlugs } from "@/lib/server/programmes";
-import { API_BASE_URL } from "@/lib/server/api";
+import { ADMIN_API_BASE } from "@/lib/server/api";
 
 export const dynamic = "force-dynamic";
+
+const SITEMAP_FETCH_TIMEOUT_MS = 10000;
 
 const STATIC_ROUTES = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
@@ -31,7 +33,7 @@ function getLastModified(...dates: (string | undefined)[]): string | undefined {
 
 async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
   try {
-    const { data } = await getApprovedBlogs(AbortSignal.timeout(5000));
+    const { data } = await getApprovedBlogs(AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS));
     return withBlogSlugs(data ?? []).map((blog) => ({
       url: buildSiteUrl(`/blogs/${blog.slug}`),
       lastModified: getLastModified(blog.updatedAt, blog.releasedAt, blog.createdAt),
@@ -43,24 +45,49 @@ async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
 }
 
 async function getCareerEntries(type: "job" | "internship"): Promise<MetadataRoute.Sitemap> {
-  try {
-    const res = await fetch(`${API_BASE_URL}/careers?type=${type}&status=active`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return [];
+  const endpoint = type === "job" ? "jobs" : "internships";
+  const results: MetadataRoute.Sitemap = [];
 
-    const entries = await res.json();
-    return (Array.isArray(entries) ? entries : [])
-      .filter((entry: { _id?: string }) => typeof entry?._id === "string")
-      .map((entry: { _id: string; updatedAt?: string }) => ({
-        url: buildSiteUrl(`/careers/${type}s/${entry._id}`),
-        lastModified: getLastModified(entry.updatedAt),
-        changeFrequency: "daily" as const,
-        priority: 0.7,
-      }));
+  try {
+    let page = 1;
+    let pages = 1;
+
+    do {
+      const res = await fetch(`${ADMIN_API_BASE}/${endpoint}?page=${page}&limit=100`, {
+        cache: "no-store",
+        signal: AbortSignal.timeout(SITEMAP_FETCH_TIMEOUT_MS),
+      });
+      if (!res.ok) return results;
+
+      const json = await res.json();
+      const data = json?.data;
+      const records =
+        type === "job"
+          ? data?.jobs ?? data?.jobPostings
+          : data?.internships ?? data?.internshipPostings;
+
+      if (Array.isArray(records)) {
+        for (const entry of records) {
+          if (typeof entry?._id === "string" && entry._id.trim()) {
+            results.push({
+              url: buildSiteUrl(`/careers/${endpoint}/${encodeURIComponent(entry._id)}`),
+              lastModified: getLastModified(entry.updatedAt, entry.createdAt),
+              changeFrequency: "daily",
+              priority: 0.7,
+            });
+          }
+        }
+      }
+
+      const totalPages = Number(data?.pagination?.pages);
+      pages = Number.isFinite(totalPages) && totalPages > 0 ? totalPages : 1;
+      page += 1;
+    } while (page <= pages);
+
+    return results;
   } catch {
     // Keep serving the sitemap when this careers request fails.
-    return [];
+    return results;
   }
 }
 

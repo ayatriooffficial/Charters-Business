@@ -53,18 +53,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const { blog } = await resolveBlog(id);
 
-  const title = blog ? `${blog.title} - Charters' Union Blog` : "Blog Article - Charters' Union Blog";
+  const pageTitle = blog ? `${blog.title} | Blog` : "Blog Article";
+  const socialTitle = blog ? `${blog.title} - Charters' Union Blog` : "Blog Article - Charters' Union Blog";
   const description = describeBlog(blog);
   const canonicalUrl = buildSiteUrl(`/blogs/${id}`);
 
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       type: "article",
       url: canonicalUrl,
@@ -81,7 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [SCHEMA_IMAGE],
     },

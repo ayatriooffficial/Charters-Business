@@ -196,7 +196,7 @@ export default async function ProgrammePage({
       <script
         id={`programme-page-schema-${slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
       {/* Hero Section */}
       <ProgramHero data={programme.hero} assets={programme.assets} slug={programme.slug} brochure={brochure && { downloadUrl: brochure.downloadUrl, downloadFilename: brochure.downloadFilename }} />

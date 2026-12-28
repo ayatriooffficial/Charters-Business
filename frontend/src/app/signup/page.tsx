@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ChartersInterviewAiPage from "@/components/auth/ChartersInterviewAiPage";
 
 export const metadata: Metadata = {
-  title: "Sign Up | Charters' Union",
+  title: "Sign Up",
   description:
     "Create your Charters' Union account to apply, track your progress, and choose the course you're interested in.",
   alternates: {

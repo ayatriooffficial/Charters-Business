@@ -268,6 +268,7 @@ const TetrLandingPage = () => {
                     alt="Students collaborating and learning"
                     className="w-full h-full object-cover"
                     fill
+                    sizes="50vw"
                     style={{ objectFit: "cover" }}
                   />
                 </div>

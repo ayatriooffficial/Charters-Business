@@ -25,10 +25,10 @@ const homeShareImage =
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
+    absolute: "Job-Oriented Courses in Kolkata - Charters' Union",
   },
   description:
-    "Job-ready accounting and digital marketing programs for B.Com, BBA, BA and BSc graduates in Kolkata. 3-month training + 4-month paid internship. Book a free demo class.",
+    "Job-ready accounting and digital marketing programs for graduates in Kolkata. 3-month training + 4-month paid internship. Book a free demo class.",
   alternates: {
     canonical: "/",
   },

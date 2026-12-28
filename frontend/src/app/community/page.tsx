@@ -4,7 +4,7 @@ import { generateStandardPageSchemas } from "@/lib/schema";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Community - Charters' Union",
+  title: "Community",
   description:
     "Join the vibrant Charters' Union community. Connect with students, alumni, and industry professionals who share your passion for business excellence.",
   keywords: [
@@ -63,7 +63,7 @@ export default function CommunityPage() {
       <script
         id="community-page-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
 
       <div className="space-y-0">

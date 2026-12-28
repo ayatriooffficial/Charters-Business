@@ -3,7 +3,7 @@ import CareerPathPageClient from "./CareerPathClient";
 import { generateStandardPageSchemas } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "AI Career Path Assessment & Report - Charters' Union",
+  title: "AI Career Path Assessment & Report",
   description:
     "Take our AI career path assessment to discover your strengths, explore customized program alignments, and receive a tailored growth plan.",
   keywords: [
@@ -61,7 +61,7 @@ export default function CareerPathPage() {
       <script
         id="career-path-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
       <CareerPathPageClient />
     </>

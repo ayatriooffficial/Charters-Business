@@ -166,7 +166,7 @@ function StudentModel({ data }: StudentModelProps) {
                     <h3 className="font-bold text-black text-base">{student.name}</h3>
                     <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={student.name + " LinkedIn"}>
                       <div className="relative w-5 h-5">
-                        <Image src="/Charters-icon/social-icon/linkedln.svg" alt="linkedln-icon" fill className="object-contain" />
+                        <Image src="/Charters-icon/social-icon/linkedln.svg" alt="linkedln-icon" fill sizes="20px" className="object-contain" />
                       </div>
                     </a>
                   </div>

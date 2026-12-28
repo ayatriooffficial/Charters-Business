@@ -4,7 +4,7 @@ import { generateStandardPageSchemas } from "@/lib/schema";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | Charters' Union",
+  title: "Terms and Conditions",
   description:
     "Terms and conditions for using Charters' Union website. Learn about our policies, user agreements, and legal information.",
   alternates: {
@@ -58,7 +58,7 @@ export default function TermsAndConditionsPage() {
       <script
         id="terms-page-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
       />
 
       <div className="space-y-0">

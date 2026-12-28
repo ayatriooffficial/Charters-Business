@@ -7,7 +7,7 @@ import HeroSection from "@/components/student-life/Herosection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Student Life | Charters' Union",
+    title: "Student Life",
     description:
         "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
     keywords: [
@@ -68,7 +68,7 @@ export default function ApplyPage() {
             <script
                 id="student-life-schema"
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(consolidatedSchema).replace(/</g, "\\u003c") }}
             />
             <HeroSection />
             <section className="mx-[0%] border-gray-300 bg-white text-black relative">

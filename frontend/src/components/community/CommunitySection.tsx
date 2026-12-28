@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function CommunitySection() {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -228,7 +229,13 @@ export default function CommunitySection() {
                   </div>
 
                   <nav className="space-y-3 sm:space-y-4" role="navigation" aria-label="Community links">
-                    <a href="#" className="flex items-center gap-2 sm:gap-3 text-[#B30437] font-medium hover:text-black transition-colors group" aria-label="Visit Charters Union on Instagram">
+                    <a
+                      href="https://www.instagram.com/chartersunion"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 sm:gap-3 text-[#B30437] font-medium hover:text-black transition-colors group"
+                      aria-label="Visit Charters Union on Instagram"
+                    >
                       <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">@CHARTERS UNION ON INSTAGRAM</span>
                       <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </a>
@@ -278,15 +285,15 @@ export default function CommunitySection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
-              <a href="#" className="inline-flex items-center gap-2 sm:gap-3 bg-white text-[#B30437] font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-gray-100 transition-colors group" aria-label="Learn about the program">
+              <Link href="/#programmes" className="inline-flex items-center gap-2 sm:gap-3 bg-white text-[#B30437] font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-gray-100 transition-colors group" aria-label="Learn about the program">
                 <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">ABOUT THE PROGRAM</span>
                 <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </a>
+              </Link>
 
-              <a href="#" className="inline-flex items-center gap-2 sm:gap-3 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-white hover:text-[#B30437] transition-colors group" aria-label="Apply now">
+              <Link href="/signup" className="inline-flex items-center gap-2 sm:gap-3 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-white hover:text-[#B30437] transition-colors group" aria-label="Apply now">
                 <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">APPLY NOW</span>
                 <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </div>
         </section>

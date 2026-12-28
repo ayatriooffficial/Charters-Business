@@ -13,7 +13,7 @@ export interface CourseSeoData {
 
 export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
   "certified-business-accountant": {
-    title: "Corporate Accounting Course in Kolkata with Paid Internship - Charters’Union",
+    title: "Corporate Accounting Course in Kolkata - Charters' Union",
     description:
       "Master GST, TDS, TallyPrime, SAP, Indian CA with USCMA-aligned accounting & AI tools with a 4-month paid internship & 97.7% placement. Free demo class.",
     keywords: [
@@ -27,7 +27,7 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
     ],
   },
   "digital-growth-and-marketing": {
-    title: "Digital Marketing Course Kolkata + Paid Internship - Charters’ Union",
+    title: "Digital Marketing Course in Kolkata - Charters' Union",
     description:
       "7-month Digital Growth & Marketing (DGM™) program in Kolkata: SEO, Google and Meta Ads, GA4, AI tools and a 4-month paid internship. Book a free demo class.",
     keywords: [
@@ -41,9 +41,9 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
     ],
   },
   "technology-and-business-management": {
-    title: "PGP in Technology & Business Management Kolkata | HBS IIMA Aligned | 6-Month Global Internship | AI-Integrated",
+    title: "PGP in Technology & Business Management - Charters' Union",
     description:
-      "12-month PGP in Technology & Business Management in Kolkata. Built on HBS, IIMA & Masters Union benchmark curriculum with Harvard-style case studies. AI-integrated across all modules. 6-month paid global internship in 7 countries. Corporate leadership and communication training. For BA/BBA/BCom graduates targeting business and technology leadership careers.",
+      "12-month AI-integrated PGP in Technology & Business Management in Kolkata with case studies, leadership training, and a 6-month paid internship.",
     keywords: [
       "technology management course",
       "TBM certification",

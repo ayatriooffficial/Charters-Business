@@ -17,12 +17,14 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
 
   const metadataConfig = {
     jobs: {
-      title: "Jobs at Charters' Union - Full-Time Career Opportunities",
+      title: "Jobs & Full-Time Opportunities",
+      socialTitle: "Jobs at Charters' Union - Full-Time Career Opportunities",
       description: "Explore exciting full-time job openings at Charters' Union and build your career in a dynamic educational environment.",
       canonical: 'https://chartersunion.com/careers/jobs',
     },
     internships: {
-      title: "Internships at Charters' Union - Start Your Career Journey",
+      title: "Paid Internships",
+      socialTitle: "Internships at Charters' Union - Start Your Career Journey",
       description: "Launch your career with paid internships at Charters' Union and gain real-world industry experience.",
       canonical: 'https://chartersunion.com/careers/internships',
     },
@@ -55,7 +57,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
       canonical: content.canonical,
     },
     openGraph: {
-      title: content.title,
+      title: content.socialTitle,
       description: content.description,
       url: content.canonical,
       siteName: "Charters' Union",
@@ -72,7 +74,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     },
     twitter: {
       card: "summary_large_image",
-      title: content.title,
+      title: content.socialTitle,
       description: content.description,
       images: [ogImage],
     },

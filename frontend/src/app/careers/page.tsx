@@ -8,7 +8,7 @@ import CareersBelowFoldSections from "@/components/careers/CareersBelowFoldSecti
 import { generateStandardPageSchemas } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Careers & Placements - Charters' Union",
+  title: "Careers & Placements",
   description:
     "Benefit from Charters' Union's exceptional track record of graduates' success with measurable outcomes and expert career guidance.",
   keywords: [
@@ -112,7 +112,7 @@ export default function CareersPage() {
       <script
         id="careers-schema-graph"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(careersSchemaGraph) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(careersSchemaGraph).replace(/</g, "\\u003c") }}
       />
       {/* Hero Banner */}
       <div className="w-full mt-10">

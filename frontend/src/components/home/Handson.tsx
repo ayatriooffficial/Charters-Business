@@ -146,7 +146,7 @@ function EditorialCard({ card }: EditorialCardProps) {
             src={card.mediaSrc!}
             alt={`${card.title} visual`}
             fill
-            quality={45}
+            quality={50}
             sizes="(min-width: 1024px) 493px, 100vw"
             className="object-center scale-[0.99] h-auto object-contain w-full relative!"
           />
@@ -175,7 +175,7 @@ function HealthGridCard({ card }: HealthGridCardProps) {
           alt={`${card.title} visual`}
           fill
           className="w-full h-full object-contain"
-          quality={40}
+          quality={50}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
       </div>
@@ -276,7 +276,7 @@ function FlagshipCard({ card }: FlagshipCardProps) {
           alt={`${card.title} visual`}
           fill
           className="w-full h-full object-contain"
-          quality={40}
+          quality={50}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
       </div>

@@ -1417,14 +1417,14 @@ export const dgm: Programme = {
 
     // Renders cityscapes in CurriculumSection
     curriculumCityscapes: {
-      dubai: "/images/dgm-tools/Charters-classroom.avif",
-      india: "/images/dgm-tools/Charters-classroom.avif",
-      singapore: "/images/dgm-tools/Charters-classroom.avif",
-      ghana: "/images/dgm-tools/Charters-classroom.avif",
-      usa: "/images/dgm-tools/Charters-classroom.avif",
-      argentina: "/images/dgm-tools/Charters-classroom.avif",
-      europe: "/images/dgm-tools/Charters-classroom.avif",
-      internship: "/images/dgm-tools/Charters-classroom.avif",
+      dubai: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      india: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      singapore: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      ghana: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      usa: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      argentina: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      europe: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
+      internship: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
     },
 
     // Renders as ChartCard headers in TrackRecord

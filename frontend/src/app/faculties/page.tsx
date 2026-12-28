@@ -6,7 +6,7 @@ import { Metadata } from "next";
 import { facultyMembers } from "@/data/faculty";
 
 export const metadata: Metadata = {
-  title: "Our Faculty - Charters' Union",
+  title: "Our Faculty",
   description:
     "Meet our world-class faculty of industry leaders, CEOs, and experts who bring real-world experience to the classroom at Charters' Union.",
   alternates: {
@@ -94,7 +94,7 @@ export default function FacultiesPage() {
       <script
         id="faculties-schema-graph"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(facultiesSchemaGraph) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(facultiesSchemaGraph).replace(/</g, "\\u003c") }}
       />
 
       <ComprehensivePage />

@@ -50,7 +50,6 @@ function MasterclassSection() {
                 height={1054}
                 className="w-full h-auto object-cover block"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
-                priority
             />
         </div>
     );

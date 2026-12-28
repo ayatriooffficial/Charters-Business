@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { getApprovedBlogs } from "@/lib/api";
 import { withBlogSlugs } from "@/lib/blog-slugs";
+import { buildSiteUrl, generateStandardPageSchemas } from "@/lib/schema";
 import BlogsClient from "./BlogsClient";
 
-const title = "Blogs - Charters Union";
+const title = "Blogs";
+const socialTitle = "Blogs - Charters' Union";
 const description =
-  "Career insights, education guides, and industry updates from Charters Union of Business.";
+  "Read career insights, accounting and marketing guides, placement trends, and industry updates from Charters' Union.";
 const canonical = "https://chartersunion.com/blogs";
 const socialImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   openGraph: {
-    title,
+    title: socialTitle,
     description,
     url: canonical,
     type: "website",
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: socialTitle,
     description,
     images: [socialImage],
   },
@@ -56,6 +58,45 @@ async function fetchAllBlogs(): Promise<BlogCardData[]> {
 
 export default async function BlogsPage() {
   const blogs = await fetchAllBlogs();
+  const blogListSchema = generateStandardPageSchemas({
+    path: "/blogs",
+    name: socialTitle,
+    description,
+    type: "CollectionPage",
+    breadcrumbItems: [
+      { name: "Home", url: buildSiteUrl("/") },
+      { name: "Blogs", url: canonical },
+    ],
+    additionalSchemas:
+      blogs.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${canonical}#blog-list`,
+              name: "Blogs & Insights",
+              itemListOrder: "https://schema.org/ItemListUnordered",
+              numberOfItems: blogs.length,
+              itemListElement: blogs.map((blog, index) => ({
+                "@type": "ListItem",
+                position: index + 1,
+                url: buildSiteUrl(`/blogs/${blog.slug}`),
+                name: blog.title,
+              })),
+            },
+          ]
+        : [],
+  });
 
-  return <BlogsClient initialBlogs={blogs} />;
+  return (
+    <>
+      <script
+        id="blogs-page-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(blogListSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <BlogsClient initialBlogs={blogs} />
+    </>
+  );
 }

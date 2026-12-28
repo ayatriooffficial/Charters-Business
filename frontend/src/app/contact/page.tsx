@@ -4,9 +4,10 @@ import ContactForm from "@/components/contact/ContactForm";
 import { admissions, formatIndianPhone, formatOfficeAddress, officeEmail, offices } from "@/lib/contact";
 import { generateStandardPageSchemas } from "@/lib/schema";
 
-const title = "Contact Us - Charters' Union";
+const title = "Contact Us";
+const socialTitle = "Contact Us - Charters' Union";
 const description =
-  "Contact Charters' Union for help with programmes, admissions, and corporate partnerships.";
+  "Contact Charters' Union for programme details, admissions counselling, campus visits, and corporate partnerships in Kolkata.";
 const canonical = "https://chartersunion.com/contact";
 const socialImage =
   "https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1768578300/background_bvoits.webp";
@@ -16,17 +17,17 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical },
   openGraph: {
-    title,
+    title: socialTitle,
     description,
     url: canonical,
     siteName: "Charters' Union",
     type: "website",
-    images: [{ url: socialImage, width: 1200, height: 630, alt: title }],
+    images: [{ url: socialImage, width: 1200, height: 630, alt: socialTitle }],
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: socialTitle,
     description,
     images: [socialImage],
   },
@@ -37,7 +38,7 @@ const contactLink = "underline-offset-4 hover:underline focus-visible:outline-2 
 export default function ContactPage() {
   const schema = generateStandardPageSchemas({
     path: "/contact",
-    name: title,
+    name: socialTitle,
     description,
     type: "ContactPage",
     breadcrumbItems: [
@@ -51,7 +52,7 @@ export default function ContactPage() {
       <script
         id="contact-page-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
 
       <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
