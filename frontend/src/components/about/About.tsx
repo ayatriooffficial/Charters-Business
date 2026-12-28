@@ -254,11 +254,11 @@ const TetrLandingPage = () => {
           {/* Desktop Layout */}
           <div className="hidden md:block relative">
             <div className="absolute top-8 left-0 z-20">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[0.9] text-black">
+              <p className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[0.9] text-black">
                 Learn
                 <br />
                 to Build —————
-              </h2>
+              </p>
             </div>
 
             <div className="flex justify-center relative">
@@ -281,11 +281,11 @@ const TetrLandingPage = () => {
             </div>
 
             <div className="absolute top-20 right-0 z-20">
-              <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[0.9] text-black text-right">
+              <p className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[0.9] text-black text-right">
                 Build to
                 <br />
                 Learn.
-              </h2>
+              </p>
             </div>
 
             <div className="absolute bottom-8 left-1/4 transform -translate-x-1/2 bg-[#B30437] p-6 rounded-2xl shadow-xl max-w-xs sm:max-w-sm z-10">

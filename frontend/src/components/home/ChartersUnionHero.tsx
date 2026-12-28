@@ -84,9 +84,9 @@ function ChartersUnionHero() {
               <p className="font-serif text-[clamp(0.875rem,4.3cqw,1.25rem)] leading-tight font-bold italic">
                 Making Accountants &amp; Marketers
               </p>
-              <h2 className="mt-[1.8cqw] font-serif text-[clamp(1.5rem,7.5cqw,2.4rem)] leading-[1.02] font-bold italic">
+              <p className="mt-[1.8cqw] font-serif text-[clamp(1.5rem,7.5cqw,2.4rem)] leading-[1.02] font-bold italic">
                 AI-Powered Job-Ready
-              </h2>
+              </p>
               <p className="mx-auto mt-[1.6cqw] max-w-[86cqw] text-[clamp(0.6875rem,2.75cqw,0.85rem)] leading-[1.28]">
                 The process of planning, organizing, leading, and controlling an organization&apos;s resources to achieve its goals effectively.
               </p>
@@ -166,9 +166,9 @@ function ChartersUnionHero() {
                   <p className="font-serif text-[clamp(0.875rem,4cqw,1.5rem)] leading-tight font-bold italic md:text-[clamp(0.875rem,1.6cqw,2rem)]">
                     Making Accountants &amp; Marketers
                   </p>
-                  <h2 className="mt-[2.5cqw] font-serif text-[clamp(1.375rem,7.5cqw,2.75rem)] leading-none font-bold italic md:mt-[1.35cqw] md:text-[clamp(1.5rem,2.9cqw,3.75rem)]">
+                  <p className="mt-[2.5cqw] font-serif text-[clamp(1.375rem,7.5cqw,2.75rem)] leading-none font-bold italic md:mt-[1.35cqw] md:text-[clamp(1.5rem,2.9cqw,3.75rem)]">
                     AI-Powered Job-Ready
-                  </h2>
+                  </p>
                   <p className="mx-auto mt-[2.4cqw] max-w-[83cqw] text-[clamp(0.6875rem,2.55cqw,1rem)] leading-tight md:mt-[1.05cqw] md:text-[clamp(0.6875rem,1.2cqw,1.375rem)]">
                     The process of planning, organizing, leading, and controlling an organization&apos;s resources to achieve its goals effectively.
                   </p>
