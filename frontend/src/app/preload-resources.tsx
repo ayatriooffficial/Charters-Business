@@ -1,5 +1,11 @@
 import ReactDOM from "react-dom";
-import { desktopHeroImage, desktopHeroMedia, mobileHeroImage, mobileHeroSrcSet } from "@/components/home/hero-images";
+import {
+  desktopHeroImage,
+  desktopHeroMedia,
+  mobileHeroImage,
+  mobileHeroSizes,
+  mobileHeroSrcSet,
+} from "@/components/home/hero-images";
 
 export function PreloadResources() {
   ReactDOM.preload(mobileHeroImage, {
@@ -7,7 +13,7 @@ export function PreloadResources() {
     fetchPriority: "high",
     media: `not all and ${desktopHeroMedia}`,
     imageSrcSet: mobileHeroSrcSet,
-    imageSizes: "100vw",
+    imageSizes: mobileHeroSizes,
   });
   ReactDOM.preload(desktopHeroImage, {
     as: "image",

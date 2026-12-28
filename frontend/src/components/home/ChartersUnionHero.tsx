@@ -6,7 +6,13 @@ import { useFileDownload } from "@/hooks/useFileDownload";
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { desktopHeroImage, desktopHeroMedia, mobileHeroImage, mobileHeroSrcSet } from "./hero-images";
+import {
+  desktopHeroImage,
+  desktopHeroMedia,
+  mobileHeroImage,
+  mobileHeroSizes,
+  mobileHeroSrcSet,
+} from "./hero-images";
 
 const GlobalLoginModal = dynamic(() => import("@/components/shared/GlobalLoginModal"), { ssr: false, loading: () => <div /> });
 
@@ -44,9 +50,9 @@ function ChartersUnionHero() {
             <img
               src={mobileHeroImage}
               srcSet={mobileHeroSrcSet}
-              sizes="100vw"
+              sizes={mobileHeroSizes}
               width={515}
-              height={698}
+              height={648}
               alt="Job-Oriented Accounting & Digital Marketing Courses in Kolkata with a Paid Internship"
               fetchPriority="high"
               decoding="sync"
@@ -147,12 +153,10 @@ function ChartersUnionHero() {
                 <img
                   src={mobileHeroImage}
                   srcSet={mobileHeroSrcSet}
-                  sizes="100vw"
+                  sizes={mobileHeroSizes}
                   width={515}
                   height={698}
                   alt="Job-Oriented Accounting & Digital Marketing Courses in Kolkata with a Paid Internship"
-                  fetchPriority="high"
-                  decoding="sync"
                   className="absolute inset-0 h-full w-full"
                 />
               </picture>
