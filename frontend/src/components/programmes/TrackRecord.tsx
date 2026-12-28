@@ -282,6 +282,8 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
                 <img
                   src={config.hiredCompaniesBanner}
                   alt="Partner Companies Banner"
+                  width={948}
+                  height={116}
                   className="w-full sm:h-[50px] md:h-[70px] lg:h-[120px] object-contain"
                   loading="lazy"
                 />

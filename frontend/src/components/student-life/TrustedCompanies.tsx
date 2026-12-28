@@ -32,6 +32,8 @@ export default function TrustedCompanies() {
                             <img
                                 src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1789934971/CBA_Hired_Company_p22ehx.avif"
                                 alt="partner company"
+                                width={948}
+                                height={116}
                                 className="w-full sm:h-[50px] md:h-[70px] lg:h-[120px] object-contain"
                                 loading="lazy"
                             />

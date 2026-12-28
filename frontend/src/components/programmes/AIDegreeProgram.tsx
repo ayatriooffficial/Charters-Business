@@ -144,7 +144,6 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-contain object-left"
-                        quality={100}
                       />
                     )}
                   </div>
@@ -163,7 +162,6 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
                         fill
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-contain object-left"
-                        quality={100}
                       />
                     )}
                   </div>
