@@ -260,7 +260,7 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
 
                     {/* Course List */}
                     <div className="flex-1">
-                      <h4 className="sr-only">Available Courses</h4>
+                      <p className="sr-only">Available Courses</p>
                       <ul
                         className="space-y-2"
                         aria-label={`Courses available in ${courseSet.location}`}

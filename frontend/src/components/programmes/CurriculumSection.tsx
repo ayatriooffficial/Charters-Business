@@ -412,9 +412,9 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                                           (group, gi) => (
                                             <div key={gi}>
                                               {group.category && (
-                                                <h4 className="font-bold text-black text-base mt-4 mb-2 first:mt-0">
+                                                <p className="font-bold text-black text-base mt-4 mb-2 first:mt-0">
                                                   {group.category}
-                                                </h4>
+                                                </p>
                                               )}
                                               <div className="space-y-3">
                                                 {group.courses.map(
@@ -454,12 +454,12 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                                               (group, gi) => (
                                                 <div key={gi}>
                                                   {group.category && (
-                                                    <h4
+                                                    <p
                                                       className={`font-bold text-base mt-4 mb-2 first:mt-0 ${item.moreCoursesGray ? "text-[#5f6368]" : "text-black"
                                                         }`}
                                                     >
                                                       {group.category}
-                                                    </h4>
+                                                    </p>
                                                   )}
                                                   {group.courses.map(
                                                     (course: CurriculumCourse, i: number) => (
