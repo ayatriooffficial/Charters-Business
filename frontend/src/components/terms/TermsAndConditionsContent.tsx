@@ -22,7 +22,7 @@ export default function TermsAndConditionsContent() {
           <p className="text-sm text-gray-600">
             Welcome to{" "}
             <a
-              href="https://www.chartersunion.com"
+              href="https://chartersunion.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#B30437] hover:text-[#8B0329] underline font-medium"
@@ -39,7 +39,7 @@ export default function TermsAndConditionsContent() {
               These terms and conditions outline the rules and regulations for
               the use of Charters'Union&apos;s website, located at{" "}
               <a
-                href="https://www.chartersunion.com"
+                href="https://chartersunion.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#B30437] hover:text-[#8B0329] underline font-medium"

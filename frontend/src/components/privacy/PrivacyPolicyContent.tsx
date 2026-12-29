@@ -34,7 +34,7 @@ export default function PrivacyPolicyContent() {
               of Shanti Informatics) policy to respect your privacy regarding
               any information we may collect from you across our website{" "}
               <a
-                href="https://www.chartersunion.com"
+                href="https://chartersunion.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#B30437] hover:text-[#8B0329] underline font-medium"
