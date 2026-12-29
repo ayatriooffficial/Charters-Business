@@ -167,7 +167,7 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
               A Proven{" "}
               <HighlightText className="font-semibold hl-px-0">Internship & Placement</HighlightText> {" "} Outcomes
             </h2>
-            <h3 className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
+            <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
               {data.auditorText ? (
                 <span dangerouslySetInnerHTML={{ __html: boldText(data.auditorText) }} />
               ) : (
@@ -176,7 +176,7 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
                   transparent and consistent compensation data.
                 </>
               )}
-            </h3>
+            </p>
           </div>
 
           {/* Stats */}
@@ -207,50 +207,28 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
         <div ref={chartRef} aria-labelledby="diversity-heading">
           <h3 id="diversity-heading" className="sr-only">Student Diversity Statistics</h3>
 
-          <div className="lg:hidden">
-            <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 scrollbar-hide">
-              <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start">
-                <ChartCard
-                  title={config?.chartTitles?.card1 || ""}
-                  description="Experience distribution chart"
-                  data={data.experienceData}
-                  duration={1000}
-                  textSize="small"
-                  inView={inView}
-                />
-              </div>
-
-              <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start">
-                <ChartCard
-                  title={config?.chartTitles?.card2 || ""}
-                  description="Background distribution chart"
-                  data={data.backgroundData}
-                  duration={600}
-                  textSize="small"
-                  inView={inView}
-                />
-              </div>
+          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 scrollbar-hide lg:overflow-visible lg:snap-none lg:pb-0 lg:pt-[30px] lg:flex-row lg:divide-x lg:divide-gray-200 lg:items-stretch">
+            <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
+              <ChartCard
+                title={config?.chartTitles?.card1 || ""}
+                description="Experience distribution chart"
+                data={data.experienceData}
+                duration={1000}
+                textSize="small"
+                inView={inView}
+              />
             </div>
-          </div>
 
-          <div className="hidden lg:flex pt-[30px] lg:flex-row lg:divide-x lg:divide-gray-200 lg:items-stretch">
-            <ChartCard
-              title={config?.chartTitles?.card1 || ""}
-              description="Experience distribution chart"
-              data={data.experienceData}
-              duration={1000}
-              textSize="small"
-              inView={inView}
-            />
-
-            <ChartCard
-              title={config?.chartTitles?.card2 || ""}
-              description="Background distribution chart"
-              data={data.backgroundData}
-              duration={600}
-              textSize="small"
-              inView={inView}
-            />
+            <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
+              <ChartCard
+                title={config?.chartTitles?.card2 || ""}
+                description="Background distribution chart"
+                data={data.backgroundData}
+                duration={600}
+                textSize="small"
+                inView={inView}
+              />
+            </div>
           </div>
         </div>
 

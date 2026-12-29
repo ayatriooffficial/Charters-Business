@@ -262,7 +262,8 @@ export default function FloatSupportBot() {
           <div className="bg-[#ffffff] p-4">
             <div className="flex w-full rounded-full border border-gray-300 px-4 py-[6px] text-sm outline-none">
               <img loading="lazy" decoding="async" src="/Charters-icon/AI-icon.svg"
-                alt="AI icon"
+                alt=""
+                aria-hidden="true"
                 width={25}
                 height={25}
                 className="pt-[3px]"

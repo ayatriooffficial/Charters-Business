@@ -353,9 +353,9 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
                                   </div>
                                 ) : item.project ? (
                                   <div>
-                                    <h4 className="font-semibold text-gray-900 mb-2 text-sm">
+                                    <p className="font-semibold text-gray-900 mb-2 text-sm">
                                       Term Project:
-                                    </h4>
+                                    </p>
                                     <p className="text-[#5f6368] leading-relaxed text-sm">
                                       {item.project.description}
                                     </p>

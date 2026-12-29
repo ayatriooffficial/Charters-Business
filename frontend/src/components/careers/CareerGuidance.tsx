@@ -179,7 +179,8 @@ export default function CareerGuidance() {
                   >
                     <Image
                       src={SMALL_STAR_ICON}
-                      alt="small star"
+                      alt=""
+                      aria-hidden="true"
                       width={12}
                       height={12}
                       className="flex-shrink-0 mt-0.5 sm:mt-1 sm:w-4 sm:h-4"

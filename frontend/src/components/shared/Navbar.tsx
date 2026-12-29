@@ -377,7 +377,8 @@ function Navbar() {
                     <span>ACADEMICS</span>
 
                     <Image src="/Charters-icon/Dropdown.svg"
-                      alt="dropdown"
+                      alt=""
+                      aria-hidden="true"
                       width={12}
                       height={12}
                       className={`w-2 h-2 lg:w-3 lg:h-3 transition-transform duration-200 ${isAcademicsOpen ? "rotate-180" : ""
@@ -508,7 +509,8 @@ function Navbar() {
                   >
                     <span>ACADEMICS</span>
                     <Image src="/Charters-icon/Dropdown.svg"
-                      alt="dropdown"
+                      alt=""
+                      aria-hidden="true"
                       width={16}
                       height={16}
                       className={`w-3 h-3 lg:w-4 lg:h-4 transition-transform duration-200 ${isAcademicsOpen ? "rotate-180" : ""

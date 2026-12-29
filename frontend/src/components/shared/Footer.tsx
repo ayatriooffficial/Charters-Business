@@ -193,7 +193,7 @@ const Footer = () => {
                   const className = "w-7 h-7 sm:w-8 sm:h-8 bg-gray-200 rounded-full flex items-center justify-center";
                   const image = (
                     <div className="relative w-4 h-4">
-                      <Image src={icon} alt="" fill sizes="16px" className="object-contain" />
+                      <Image src={icon} alt="" aria-hidden="true" fill sizes="16px" className="object-contain" />
                     </div>
                   );
 

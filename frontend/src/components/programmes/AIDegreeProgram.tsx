@@ -46,7 +46,7 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
             {data.title.suffix}
           </h2>
           {data.auditorText && (
-            <h3
+            <p
               className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]"
               dangerouslySetInnerHTML={{
                 __html: boldText(data.auditorText)
@@ -91,9 +91,9 @@ const AIDegreeProgram: React.FC<AIDegreeComponentProps> = ({ data, assets }) => 
                   </span>
                   <div className="flex-shrink-0">
                     {openAccordion === accordion.id ? (
-                      <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="" width={20} height={20} className=" opacity-0.5 w-4 h-4 sm:w-4 sm:h-4" />
+                      <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="" aria-hidden="true" width={20} height={20} className=" opacity-0.5 w-4 h-4 sm:w-4 sm:h-4" />
                     ) : (
-                      <img loading="lazy" decoding="async" src="/Charters-icon/Dropdown.svg" alt="" width={20} height={20} className="w-4 h-4 sm:w-4 sm:h-4" />
+                      <img loading="lazy" decoding="async" src="/Charters-icon/Dropdown.svg" alt="" aria-hidden="true" width={20} height={20} className="w-4 h-4 sm:w-4 sm:h-4" />
                     )}
                   </div>
                 </button>

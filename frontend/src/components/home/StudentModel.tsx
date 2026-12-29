@@ -113,10 +113,10 @@ function StudentModel({ data }: StudentModelProps) {
             </ul>
           </div>
 
-          {/* Mobile: horizontal scroller with snap and 1:2 peek */}
-          <div className="sm:hidden overflow-x-auto scrollbar-hide flex snap-x snap-mandatory">
+          {/* Mobile horizontal scroller / Desktop grid */}
+          <div className="flex overflow-x-auto scrollbar-hide snap-x snap-mandatory sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:snap-none sm:border-l sm:border-gray-200">
             {filteredStudents.map((student) => (
-              <article key={student.id} className="snap-start w-[85vw] border-r border-b border-gray-200 hover:bg-[#F6F4F2] flex-shrink-0 flex flex-col">
+              <article key={student.id} className="snap-start w-[85vw] flex-shrink-0 sm:w-full sm:flex-shrink sm:overflow-hidden sm:snap-none border-r border-b border-gray-200 hover:bg-[#F6F4F2] flex flex-col">
                 <div className="w-full">
                   <Image src={student.imageSrc} alt={student.name} width={500} height={600} className="w-full h-auto object-contain" loading="lazy" />
                 </div>
@@ -125,48 +125,11 @@ function StudentModel({ data }: StudentModelProps) {
                   <div className="flex items-center gap-2 mb-0.5">
                     <h3 className="font-bold text-black text-base">{student.name}</h3>
                     <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={student.name + " LinkedIn"}>
-                      <svg className="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                      <svg className="sm:hidden w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
                       </svg>
-                    </a>
-                  </div>
-
-                  <p className="text-[#5f6368] text-xs mb-3">Batch - {student.batch} • {student.city}</p>
-                  <hr className="border-gray-200 mt-3 mb-3" />
-
-                  <div className="mb-2">
-                    <p className="text-[10px] font-bold text-[#5f6368] uppercase tracking-wider mb-0.5">Internship</p>
-                    <p className="text-xs text-[#5f6368] leading-relaxed line-clamp-2">{student.internship}</p>
-                  </div>
-
-                  <div className="mb-2">
-                    <p className="text-[10px] font-bold text-[#5f6368] uppercase tracking-wider mb-0.5">Research Paper</p>
-                    <p className="text-xs text-[#5f6368] leading-relaxed line-clamp-2">{student.researchPaper}</p>
-                  </div>
-
-                  <div>
-                    <p className="text-[10px] font-bold text-[#5f6368] uppercase tracking-wider mb-0.5">Case Studies</p>
-                    <p className="text-xs text-[#5f6368] leading-relaxed line-clamp-2">{student.caseStudies}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {/* Desktop: grid layout */}
-          <div className="hidden sm:grid grid-cols-2 lg:grid-cols-4 border-l border-gray-200">
-            {filteredStudents.map((student) => (
-              <article key={student.id} className="w-full overflow-hidden border-r border-b border-gray-200 hover:bg-[#F6F4F2] flex flex-col">
-                <div className="w-full">
-                  <Image src={student.imageSrc} alt={student.name} width={500} height={600} className="w-full h-auto object-contain" loading="lazy" />
-                </div>
-
-                <div className="p-4 ">
-                  <div className="flex items-center gap-2 mb-0.5">
-                    <h3 className="font-bold text-black text-base">{student.name}</h3>
-                    <a href={student.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label={student.name + " LinkedIn"}>
-                      <div className="relative w-5 h-5">
-                        <Image src="/Charters-icon/social-icon/linkedln.svg" alt="linkedln-icon" fill sizes="20px" className="object-contain" />
+                      <div className="hidden sm:block relative w-5 h-5">
+                        <Image src="/Charters-icon/social-icon/linkedln.svg" alt="" aria-hidden="true" fill sizes="20px" className="object-contain" />
                       </div>
                     </a>
                   </div>
