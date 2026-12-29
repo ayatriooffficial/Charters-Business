@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         canonical: "https://chartersunion.com/student-life",
     },
     openGraph: {
-        title: "Student Life | Charters' Union",
+        title: "Student Life - Charters' Union",
         description:
             "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
         url: "https://chartersunion.com/student-life",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "Student Life | Charters' Union",
+        title: "Student Life - Charters' Union",
         description:
             "Discover student life at Charters' Union. Join a vibrant community, participate in events, and build your professional network.",
         images: ["https://res.cloudinary.com/ducgcl4dg/image/upload/f_jpg,w_1200,h_630,c_fill/v1784458521/student-life-at-chartersUnion_yglfog.avif"],

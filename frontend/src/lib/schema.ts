@@ -37,7 +37,7 @@ const toIsoDuration = (value?: string) => {
     return normalized.toUpperCase();
   }
 
-  const match = normalized.match(/^(\d+)\s+(year|years|month|months|week|weeks)$/i);
+  const match = normalized.match(/^(\d+)\s+(year|years|month|months|week|weeks)(?:\s+full[-\s]?time)?$/i);
   if (!match) {
     return undefined;
   }
@@ -121,7 +121,7 @@ export const organizationSchema = {
   },
   image: DEFAULT_LOGO_URL,
   description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
+    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
   foundingDate: "2025",
   email: DEFAULT_EMAIL,
   telephone: DEFAULT_PHONE,
@@ -218,7 +218,7 @@ export const homePageSchema = {
   name: "Charters' Union: Job-Ready Training Institute Kolkata, AI Curriculum, 100% Paid Internship 7 Countries - BCom, BSc, BBA, BA, Freshers",
   url: SITE_URL,
   description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
+    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
   inLanguage: DEFAULT_LANGUAGE,
   isPartOf: {
     "@id": WEBSITE_ID,
@@ -390,7 +390,9 @@ export const generateStandardPageSchemas = ({
 export const generateCourseSchema = (programme: Programme) => {
   const courseUrl = buildSiteUrl(`/${programme.slug}`);
   const courseId = `${courseUrl}#course`;
-  const duration = toIsoDuration(programme.card.duration.type);
+  const duration =
+    toIsoDuration(programme.card.duration.type) ??
+    toIsoDuration(programme.dropdown?.duration);
   const aggregateRating = getValidAggregateRating(programme.card.rating);
 
   const title = programme.card.title;
@@ -406,7 +408,6 @@ export const generateCourseSchema = (programme: Programme) => {
     name: title,
     ...(courseCode ? { courseCode } : {}),
     description: normalizeText(programme.card.description),
-    financialAidEligible: "Paid Internship (4-6 Months)",
     url: courseUrl,
     provider: {
       "@id": ORGANIZATION_ID,

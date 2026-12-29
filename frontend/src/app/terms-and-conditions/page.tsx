@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://chartersunion.com/terms-and-conditions",
   },
   openGraph: {
-    title: "Terms and Conditions | Charters' Union",
+    title: "Terms and Conditions - Charters' Union",
     description:
       "Terms and conditions for using Charters' Union website. Learn about our policies, user agreements, and legal information.",
     url: "https://chartersunion.com/terms-and-conditions",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terms and Conditions | Charters' Union",
+    title: "Terms and Conditions - Charters' Union",
     description:
       "Terms and conditions for using Charters' Union website. Learn about our policies, user agreements, and legal information.",
     images: [

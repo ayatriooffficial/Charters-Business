@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { blog } = await resolveBlog(id);
 
   const pageTitle = blog ? `${blog.title} | Blog` : "Blog Article";
-  const socialTitle = blog ? `${blog.title} - Charters' Union Blog` : "Blog Article - Charters' Union Blog";
+  const socialTitle = `${pageTitle} - Charters' Union`;
   const description = describeBlog(blog);
   const canonicalUrl = buildSiteUrl(`/blogs/${id}`);
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://chartersunion.com/privacy-policy",
   },
   openGraph: {
-    title: "Privacy Policy | Charters' Union",
+    title: "Privacy Policy - Charters' Union",
     description:
       "Privacy policy for Charters' Union (A unit of Shanti Informatics). Learn how we collect, use, and protect your personal information.",
     url: "https://chartersunion.com/privacy-policy",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Privacy Policy | Charters' Union",
+    title: "Privacy Policy - Charters' Union",
     description:
       "Privacy policy for Charters' Union (A unit of Shanti Informatics). Learn how we collect, use, and protect your personal information.",
     images: [

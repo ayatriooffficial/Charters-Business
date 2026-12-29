@@ -18,13 +18,13 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
   const metadataConfig = {
     jobs: {
       title: "Jobs & Full-Time Opportunities",
-      socialTitle: "Jobs at Charters' Union - Full-Time Career Opportunities",
+      socialTitle: "Jobs & Full-Time Opportunities - Charters' Union",
       description: "Explore exciting full-time job openings at Charters' Union and build your career in a dynamic educational environment.",
       canonical: 'https://chartersunion.com/careers/jobs',
     },
     internships: {
       title: "Paid Internships",
-      socialTitle: "Internships at Charters' Union - Start Your Career Journey",
+      socialTitle: "Paid Internships - Charters' Union",
       description: "Launch your career with paid internships at Charters' Union and gain real-world industry experience.",
       canonical: 'https://chartersunion.com/careers/internships',
     },
