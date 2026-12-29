@@ -4,11 +4,11 @@ import { cbaStudentCategories, cbaStudents } from "@/data/students";
 import { facultyMembers } from "@/data/faculty";
 
 const cbaCurriculumSection: CurriculumSectionData = {
-  eyebrow: "WORLD-CLASS EDUCATION",
-  titleHighlight: "Curriculum:",
-  titleRest: "Finance, Tax Compliance & AI Automation",
+  eyebrow: "WORLD-CLASS EDUCATION IN 7 MONTHS",
+  titleHighlight: "CBA Syllabus: ",
+  titleRest: "Finance, Tax Compliance and AI Automation",
   subtitle:
-    "We trained to contribute in real business environments—earning recognition from managers",
+    "You will train to contribute in real business environments.—earning recognition from managers",
   tabOrder: ["courses", "collaboration", "cultural", "business"],
   tabLabels: { cultural: "Tools & Technology" },
   skillsData: {
@@ -691,7 +691,7 @@ export const cba: Programme = {
         label: "Roshni Agarwal",
         percentage: "97%",
         subLabel: "Average Salary",
-        ctcIncrease: "↗ 3.05x Salary Jump",
+        ctcIncrease: "↗ 2.35x Salary Jump",
       },
     },
   },
@@ -761,22 +761,22 @@ export const cba: Programme = {
 
   // Degree Program
   degreeProgram: {
-    badge: "DEGREE & ACCREDITATION",
+    badge: "CERTIFICATION & RECOGNITION",
     title: {
-      prefix: "Global Recognized",
-      highlight: "CBA™",
-      suffix: "(Certified Business Accountant)",
+      prefix: " CBA™ Certification:",
+      highlight: "",
+      suffix: "Accreditation, Recognition & Career help",
     },
-    auditorText: "Our placement reports are audited by <a href=\"https://zivanta-analytics.com/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Zivanta Analytics</strong></a>, auditor for IIM and follow the IPRS Revision 2.2 framework for transparent and consistent compensation data.",
+    auditorText: "What the CBA™ certificate is, the academic and curriculum partners it is aligned with, Intrainship and the career support included: resume workshops, mock interviews and 1:1 coaching.",
     accordions: [
       {
         id: "placement",
         title: "Outstanding Placement Record and Career Support",
         items: [
           "**93% placement** rate with top companies across consulting, finance, and technology sectors",
-          "**3.05x average salary** jump post-CBA™ with CTC ranging from 1-7LPA",
+          "**↗ 2.35x salary** jump post-CBA™ with CTC ranging from 1-7LPA",
           "Alumni at **Flipkart, TCS, Infosys, Wipro, Zomato, Ayatrio** in managerial roles",
-          "**250+ recruiting partners** including IT giants, consulting firms, and FMCG companies",
+          "**127+ recruiting partners** including IT giants, consulting firms, and FMCG companies",
           "Dedicated **career services team** with resume workshops, mock interviews, and 1:1 coaching",
         ],
       },
@@ -1996,7 +1996,7 @@ export const cba: Programme = {
         highlight2: "4",
         text2: "th month of Internship, with \nthe highest CTC being ",
         highlight3: " ₹12:3",
-        text3: "lakhs/month."
+        text3: "LPA"
       },
       subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
       buttonText: "Placement Report",

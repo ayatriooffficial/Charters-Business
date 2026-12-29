@@ -101,17 +101,16 @@ const ScheduleCard = ({
       data-schedule-card={`${day}-${index}`}
       onClick={onSelect}
       onKeyDown={onKey}
-      className={`relative flex flex-col min-w-0 gap-2.5 p-2.5 border border-b-[3px] border-t-[#E5E5E5] border-x-[#E5E5E5] text-[#111111] cursor-pointer hyphens-none transition-[transform,box-shadow,border-color,background-color] duration-[220ms] ease-[ease] motion-reduce:transition-none [&:hover]:border-[rgba(179,4,55,0.7)]! [&:hover]:bg-[#FFF4F6]! [&:hover]:[transform:translateY(-4px)] [&:hover]:shadow-[0_2px_10px_rgba(179,4,55,0.22)] [&:hover]:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] ${getColour(item, day)}${isLast ? " flex-auto" : ""}${active ? " border-t-[#B30437] border-x-[#B30437]" : ""}${day === "Sunday" ? " md:max-lg:h-[440px]" : ""}`}
+      className={`relative flex flex-col min-w-0 gap-2.5 p-1.5 border border-b-[3px] border-t-[#E5E5E5] border-x-[#E5E5E5] text-[#111111] cursor-pointer hyphens-none transition-[transform,box-shadow,border-color,background-color] duration-[220ms] ease-[ease] motion-reduce:transition-none [&:hover]:border-[rgba(179,4,55,0.7)]! [&:hover]:bg-[#FFF4F6]! [&:hover]:[transform:translateY(-4px)] [&:hover]:shadow-[0_2px_10px_rgba(179,4,55,0.22)] [&:hover]:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B30437] ${getColour(item, day)}${isLast ? " flex-auto" : ""}${active ? " border-t-[#B30437] border-x-[#B30437]" : ""}${day === "Sunday" ? " md:max-lg:h-[440px]" : ""}`}
     >
       {item.image &&
         (photoOnly ? (
           <div
             data-schedule-photo=""
-            className={`relative w-full flex-auto overflow-hidden ${
-              day === "Saturday"
-                ? "min-h-[200px] max-lg:aspect-[3/4] max-lg:min-h-[360px]"
-                : "min-h-[200px] max-lg:aspect-[4/4.3] max-lg:min-h-[220px]"
-            }`}
+            className={`relative w-full flex-auto overflow-hidden ${day === "Saturday"
+              ? "min-h-[200px] max-lg:aspect-[3/4] max-lg:min-h-[360px]"
+              : "min-h-[200px] max-lg:aspect-[4/4.3] max-lg:min-h-[220px]"
+              }`}
           >
             <Image
               src={getCloudinaryUrl(item.image, {
@@ -128,13 +127,12 @@ const ScheduleCard = ({
         ) : (
           <div
             data-schedule-photo=""
-            className={`relative overflow-hidden ${
-              day === "Saturday"
-                ? "flex-[1_1_0] min-h-[260px] w-[calc(100%+20px)] -mx-2.5"
-                : day === "Sunday"
-                  ? "flex-[1_1_0] min-h-[260px] w-full"
-                  : "shrink-0 w-full"
-            }`}
+            className={`relative overflow-hidden ${day === "Saturday"
+              ? "flex-[1_1_0] min-h-[260px] w-[calc(100%+20px)] -mx-2.5"
+              : day === "Sunday"
+                ? "flex-[1_1_0] min-h-[260px] w-full"
+                : "shrink-0 w-full"
+              }`}
           >
             <Image
               src={getCloudinaryUrl(item.image, {
@@ -277,7 +275,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
                     >
                       <div
                         data-schedule-header={d.day}
-                        className={`flex h-[46px] shrink-0 flex-col items-center justify-center border px-2.5 text-center hyphens-none ${d.optional ? "bg-[#F5F0F1] border-[#E3D6D9]" : "bg-[#B30437] border-[#B30437]"}`}
+                        className={`flex h-[46px] shrink-0 flex-col items-center justify-center border px-1.5 text-center hyphens-none ${d.optional ? "bg-[#F5F0F1] border-[#E3D6D9]" : "bg-[#B30437] border-[#B30437]"}`}
                       >
                         <h3 className={`text-[12px] font-semibold leading-none tracking-[0.06em] uppercase whitespace-nowrap ${d.optional ? "text-[#9E6B75]" : "text-white"}`}>{d.day}</h3>
                         {d.optional && (

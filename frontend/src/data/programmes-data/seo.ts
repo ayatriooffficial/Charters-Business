@@ -17,13 +17,12 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
     description:
       "Master GST, TDS, TallyPrime, SAP, Indian CA with US-CMA aligned accounting & AI tools with a 4-month paid internship & 93.7% placement. Free demo class.",
     keywords: [
-      "business accounting course",
-      "CBA certification",
-      "corporate accounting training",
-      "finance FP&A roles",
-      "US-CMA CPA training",
-      "ACCA training Kolkata",
-      "Charters' Union CBA",
+      "income tax return tds filing course",
+      "tally prime and gst practical training kolkata",
+      "SAP S/4HANA accounting training",
+      "ai-ready accounting course",
+      "ai tools in corporate accounting course",
+      "accounting course with monthly emi kolkata"
     ],
   },
   "digital-growth-and-marketing": {
@@ -50,7 +49,6 @@ export const courseSeoMetadata: Record<ProgramKey, CourseSeoData> = {
       "business technology training",
       "product management course",
       "IT leadership program",
-      "tech MBA training",
       "Charters' Union TBM",
     ],
   },

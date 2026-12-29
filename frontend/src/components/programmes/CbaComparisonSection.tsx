@@ -59,7 +59,7 @@ const COMPARISON_CARDS: ComparisonCard[] = [
   },
   {
     id: "cpa",
-    title: "CPM – Certified Management Accountant",
+    title: "CMA – Certified Management Accountant",
     subtitle: "U.S. accounting and financial management",
     points: [
       {
@@ -83,7 +83,7 @@ const COMPARISON_CARDS: ComparisonCard[] = [
   {
     id: "cba",
     title: "CBA™ – Certified Business Accountant",
-    subtitle: "The Integrated Accounting & Business Finance Programme",
+    subtitle: "AI Integrated Accounting & Business Finance Programme",
     featured: true,
     points: [
       {
@@ -95,7 +95,7 @@ const COMPARISON_CARDS: ComparisonCard[] = [
         text: "Integrates selected concepts from US-CMA management accounting and ICAI CA accounting, taxation and compliance subjects.",
       },
       {
-        label: "Real Client Data from 5 Countries:",
+        label: "Real Client Data from 7 Countries:",
         text: "Gain exposure to practical accounting workflows and international business environments.",
       },
       {
@@ -136,19 +136,18 @@ export default function CbaComparisonSection() {
         {/* Heading & Formula */}
         <div className="mb-8 lg:mb-12 text-center">
           <p className="text-sm font-semibold text-[#B30437] tracking-wider mb-4 lg:mb-6">
-            PROGRAMME FRAMEWORK
+            PROGRAMME FRAMEWORK COMPARES
           </p>
           <h2
             id="cba-comparison-heading"
             className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
           >
             <span>Indian Accounting + US-Accounting</span>
-
             <span className="mx-2 text-[#5f6368] font-semibold">=</span>
             <span className="text-[#B30437]">CBA™</span>
           </h2>
           <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
-            Two Accounting Systems. One Job-Ready global Business Accounting Programme. Covering Indian Accounting, GST, Income Tax, TDS, Audit, ROC Compliance, US Bookkeeping and US Income Tax Fundamentals.
+            Two accounting systems, one job-ready programme covering Indian accounting, GST, Income tax, TDS, Audit, ROC compliance, US bookkeeping and US income tax fundamentals.
           </p>
         </div>
 
@@ -184,7 +183,7 @@ export default function CbaComparisonSection() {
                     <div className="pb-2.5 mb-2.5 border-b border-gray-200">
                       {card.featured ? (
                         <span className="inline-block mb-1 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider bg-[#B30437] text-white">
-                          Integrated Programme
+                          Integrated Global Accounting Programme
                         </span>
                       ) : (
                         <span
