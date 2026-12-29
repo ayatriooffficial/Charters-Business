@@ -377,7 +377,7 @@ function Navbar() {
                     <span>ACADEMICS</span>
 
                     <Image src="/Charters-icon/Dropdown.svg"
-                      alt=""
+                      alt="Dropdown arrow"
                       aria-hidden="true"
                       width={12}
                       height={12}
@@ -509,7 +509,7 @@ function Navbar() {
                   >
                     <span>ACADEMICS</span>
                     <Image src="/Charters-icon/Dropdown.svg"
-                      alt=""
+                      alt="Dropdown arrow"
                       aria-hidden="true"
                       width={16}
                       height={16}

@@ -321,7 +321,7 @@ function FlagshipCard({ card }: FlagshipCardProps) {
                   /></button>
                 <button onClick={scrollRight} type="button" className="w-6 h-6 cursor-pointer flex items-center justify-center text-[#5f6368] bg-[#78BA9E] transition" aria-label="Scroll right">
                   <img src="/Charters-icon/rightarrow.svg"
-                    alt=""
+                    alt="Right arrow"
                     aria-hidden="true"
                     width={15}
                     height={15}

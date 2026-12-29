@@ -107,7 +107,7 @@ export default function SectionWrapper({
                     decoding="async"
                     width={ICON_SIZE}
                     height={ICON_SIZE}
-                    alt=""
+                    alt="Expand"
                     aria-hidden="true"
                     style={{
                         position: "absolute",

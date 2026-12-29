@@ -39,7 +39,7 @@ export default function BrochureDownloadButton({ programme }: BrochureDownloadBu
       >
         <span>Brochure</span>
         <img loading="lazy" decoding="async" src="/Charters-icon/download.svg"
-          alt=""
+          alt="Download"
           aria-hidden="true"
           width={15}
           height={15}

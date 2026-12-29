@@ -179,7 +179,7 @@ export default function CareerGuidance() {
                   >
                     <Image
                       src={SMALL_STAR_ICON}
-                      alt=""
+                      alt="Bullet"
                       aria-hidden="true"
                       width={12}
                       height={12}

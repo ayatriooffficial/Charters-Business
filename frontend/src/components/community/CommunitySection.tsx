@@ -237,17 +237,17 @@ export default function CommunitySection() {
                       aria-label="Visit Charters Union on Instagram"
                     >
                       <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">@CHARTERS UNION ON INSTAGRAM</span>
-                      <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      <img src="/Charters-icon/rightarrow.svg" alt="Right arrow" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </a>
 
                     <a href="#" className="flex items-center gap-2 sm:gap-3 text-[#B30437] font-medium hover:text-black transition-colors group" aria-label="Read Community Stories">
                       <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">COMMUNITY DIGEST</span>
-                      <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      <img src="/Charters-icon/rightarrow.svg" alt="Right arrow" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </a>
 
                     <a href="#" className="flex items-center gap-2 sm:gap-3 text-[#B30437] font-medium hover:text-black transition-colors group" aria-label="Join the program">
                       <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">JOIN THE PROGRAM</span>
-                      <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                      <img src="/Charters-icon/rightarrow.svg" alt="Right arrow" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </a>
                   </nav>
                 </div>
@@ -287,12 +287,12 @@ export default function CommunitySection() {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
               <Link href="/#programmes" className="inline-flex items-center gap-2 sm:gap-3 bg-white text-[#B30437] font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-gray-100 transition-colors group" aria-label="Learn about the program">
                 <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">ABOUT THE PROGRAM</span>
-                <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                <img src="/Charters-icon/rightarrow.svg" alt="Right arrow" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
 
               <Link href="/signup" className="inline-flex items-center gap-2 sm:gap-3 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-sm hover:bg-white hover:text-[#B30437] transition-colors group" aria-label="Apply now">
                 <span className="text-sm sm:text-base md:text-lg uppercase tracking-wide">APPLY NOW</span>
-                <img src="/Charters-icon/rightarrow.svg" alt="" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+                <img src="/Charters-icon/rightarrow.svg" alt="Right arrow" width={16} height={16} className="w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -128,7 +128,7 @@ const AcademicsDropdown = forwardRef<HTMLDivElement, AcademicsDropdownProps>(({
                             }`}
                           aria-hidden="true"
                         >
-                          <img loading="lazy" decoding="async" src="/Charters-icon/rightarrow.svg" alt="" aria-hidden="true" width={15} height={15} className="w-4 h-4" />
+                          <img loading="lazy" decoding="async" src="/Charters-icon/rightarrow.svg" alt="Right arrow" aria-hidden="true" width={15} height={15} className="w-4 h-4" />
                         </span>
                       </div>
                     </button>

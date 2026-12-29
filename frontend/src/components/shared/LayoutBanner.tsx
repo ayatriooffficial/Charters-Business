@@ -146,7 +146,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
                     src="/Charters-icon/download.svg"
                     width={16}
                     height={16}
-                    alt=""
+                    alt="Download"
                     aria-hidden="true"
                     className="w-4 h-4 object-contain"
                   />
@@ -162,7 +162,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
                     src="/Charters-icon/download.svg"
                     width={16}
                     height={16}
-                    alt=""
+                    alt="Download"
                     aria-hidden="true"
                     className="w-4 h-4 object-contain"
                   />
