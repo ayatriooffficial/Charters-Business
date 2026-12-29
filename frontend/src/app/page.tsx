@@ -25,15 +25,15 @@ const homeShareImage =
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Job-Oriented Courses in Kolkata - Charters' Union",
+    absolute: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
   },
   description:
-    "Job-ready accounting and digital marketing programs for graduates in Kolkata. 3-month training + 4-month paid internship. Book a free demo class.",
+    "Job-ready accounting and digital marketing programs for B.Com, BBA, BA and BSc students in Kolkata. 3-month training + 4-month paid internship.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Job-Oriented Courses in Kolkata - Charters' Union",
+    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
       "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
     url: "https://chartersunion.com",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Job-Oriented Courses in Kolkata - Charters' Union",
+    title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
       "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
     images: [homeShareImage],

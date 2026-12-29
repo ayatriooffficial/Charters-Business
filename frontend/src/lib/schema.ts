@@ -215,10 +215,10 @@ export const homePageSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "@id": HOME_PAGE_ID,
-  name: "Charters' Union: Job-Ready Training Institute Kolkata, AI Curriculum, 100% Paid Internship 7 Countries - BCom, BSc, BBA, BA, Freshers",
+  name: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
   url: SITE_URL,
   description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
+    "Job-ready accounting and digital marketing programs for B.Com, BBA, BA and BSc students in Kolkata. 3-month training + 4-month paid internship.",
   inLanguage: DEFAULT_LANGUAGE,
   isPartOf: {
     "@id": WEBSITE_ID,
@@ -533,12 +533,12 @@ export const generateJobPostingSchema = (job: {
   hiringOrganization: job.company?.trim()
     ? { "@type": "Organization", name: job.company.trim() }
     : {
-        "@id": ORGANIZATION_ID,
-        "@type": "EducationalOrganization",
-        name: SITE_NAME,
-        sameAs: SITE_URL,
-        logo: DEFAULT_LOGO_URL,
-      },
+      "@id": ORGANIZATION_ID,
+      "@type": "EducationalOrganization",
+      name: SITE_NAME,
+      sameAs: SITE_URL,
+      logo: DEFAULT_LOGO_URL,
+    },
   jobLocation: job.jobLocation,
   employmentType: job.employmentType,
   skills: job.skills,
