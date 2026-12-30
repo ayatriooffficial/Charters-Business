@@ -30,7 +30,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "dubai",
       term: "TERM 1",
       title: "Dubai",
-      termImage: "/images/curriculumsection/dubaicurriculum.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "Beginner", className: "bg-black text-white text-xs px-2 py-1 font-semibold ml-2" },
       ],
@@ -149,7 +149,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "india",
       term: "TERM 2",
       title: "India",
-      termImage: "/images/curriculumsection/indiacurriculum.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [],
       project: {
         description:
@@ -255,7 +255,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "singapore",
       term: "TERM 3",
       title: "Singapore & Malaysia",
-      termImage: "/images/curriculumsection/europe.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "Intermediate", className: "bg-black text-white text-xs px-2 py-1 font-semibold ml-2" },
       ],
@@ -355,7 +355,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "ghana",
       term: "TERM 4",
       title: "Ghana",
-      termImage: "/images/curriculumsection/ghana.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "Advanced", className: "bg-black text-white text-xs px-3 py-1 font-semibold" },
       ],
@@ -459,7 +459,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "usa",
       term: "TERM 5",
       title: "United States",
-      termImage: "/images/curriculumsection/us.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "In-Class Faculty-Guided Internship", className: "bg-black text-white text-xs px-2 py-1 font-semibold" },
         { text: "PRO", className: "bg-black text-white text-xs px-2 py-1 font-semibold ml-2" },
@@ -565,7 +565,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "argentina",
       term: "TERM 6",
       title: "Argentina",
-      termImage: "/images/curriculumsection/argentina.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "On Campus", className: "bg-black text-white text-xs px-2 py-1 font-semibold" },
         { text: "PRO", className: "bg-black text-white text-xs px-2 py-1 font-semibold ml-2" },
@@ -639,7 +639,7 @@ const tbmCurriculumSection: CurriculumSectionData = {
       id: "europe",
       term: "TERM 7",
       title: "Europe",
-      termImage: "/images/curriculumsection/europe.webp",
+      termImage: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784609214/Charters-classroom_g8znqy.avif",
       badges: [
         { text: "PRO", className: "bg-black text-white text-xs px-2 py-1 font-semibold ml-2" },
       ],
