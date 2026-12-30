@@ -121,7 +121,7 @@ export const organizationSchema = {
   },
   image: DEFAULT_LOGO_URL,
   description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
+    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
   foundingDate: "2025",
   email: DEFAULT_EMAIL,
   telephone: DEFAULT_PHONE,

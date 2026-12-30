@@ -247,7 +247,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
               )}
             </h2>
 
-            <p className="text-[15px] leading-normal text-[#4A4A4A]">{subtitle}</p>
+            <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">{subtitle}</p>
           </div>
 
           <section

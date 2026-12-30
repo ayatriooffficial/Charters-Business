@@ -138,7 +138,7 @@ function FacultyModel() {
           {/* Section Header */}
           <div className="relative text-center pb-[3.25rem] sm:pb-[3.25rem]">
             <p className="text-sm font-semibold text-[#B30437] tracking-wider mb-4 sm:mb-6">
-              INSTRUCTORS & MENTORS at CHARTERs’ UNION
+              INSTRUCTORS & MENTORS at CHARTERS’ UNION
             </p>
 
             <h2

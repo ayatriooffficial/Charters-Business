@@ -410,6 +410,7 @@ export interface LayoutBannerConfig {
     imageSrc: string;
     imageAlt: string;
     programName: string;
+    shortProgramname: string;
     subtext: string;
     buttonText: string;
     downloadUrl: string;

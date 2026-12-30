@@ -361,7 +361,7 @@ export const dgm: Programme = {
     stats: [
       { value: "24", label: "MONTHS" },
       { value: "200+", label: "CASE STUDIES" },
-      { value: "250+", label: "COMPANIES" },
+      { value: "127+", label: "COMPANIES" },
       { value: "93%", label: "SUCCESS RATE" },
     ],
     link: "/post-graduate-diploma-in-management",
@@ -506,7 +506,7 @@ export const dgm: Programme = {
       {
         title: "Strong industry network and placement support",
         description:
-          "Connect with 250+ recruiting companies, industry mentors, and successful alumni network for career opportunities.",
+          "Connect with 127+ recruiting companies, industry mentors, and successful alumni network for career opportunities.",
       },
     ],
     companyLogos: [
@@ -568,7 +568,7 @@ export const dgm: Programme = {
         ],
       },
     ],
-    academicPartners: [{ name: "ChartersUnion Business School" }],
+    academicPartners: [{ name: "Charters' Union" }],
     immersions: [{ name: "Industry Visits" }],
     campusImage: {
       src: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/Sanjana-recived-digital-growth-_-marketing-certification_z2hkzv.avif",
@@ -630,7 +630,7 @@ export const dgm: Programme = {
       prefix: "Learn. Apply. Reflect.",
       highlight: "Repeat.",
     },
-    subtitle: `Hands-on courses and workshops designed to build real businesses— because real learning <br class="hidden sm:block" /> comes from apply on real companys'.`,
+    subtitle: `Six tracks across three terms: corporate communication and English fluency (CCEF), executive presence (EPPC), MSME social contribution, research and journal publishing (RJP), career readiness (CRWP) and entrepreneurial thinking (ETVD).`,
     categories: [
       { id: "strategy", label: "AIDMF", title: "AI-integrated Marketing on Real Company" },
       { id: "finance", label: "AISAG", title: "AI-Fast SEO/AEO/GEO Strategy" },
@@ -1098,7 +1098,8 @@ export const dgm: Programme = {
   // FAQ
   faq: {
     subtitle: "FAQS",
-    title: "Have more Questions?",
+    title: "DGM™ Course FAQs?",
+    // faq_description:"Answers to what B.Com, BBA and other graduates ask before joining, grouped by Program, Curriculum, Teaching, Mentors, Internships, Placement Support, Tuition Fee and Admission.",
     categories: [
       {
         id: "program",
@@ -1347,7 +1348,7 @@ export const dgm: Programme = {
             id: "entrance-exams",
             question: "can i do digital marketing course after 12th?",
             answer:
-              "Yes, if you are currently pursuing your graduation (final year), you can apply for Chartersunion DGM™(Digital Growth & Marketing). The program is open to graduates from any discipline as well as final-year undergraduate students. No prior digital marketing experience is required. It is not available for students who have only completed Class 12 and are not enrolled in a graduation program.",
+              "Yes, if you are currently pursuing your graduation (final year), you can apply for Charters' Union DGM™(Digital Growth & Marketing). The program is open to graduates from any discipline as well as final-year undergraduate students. No prior digital marketing experience is required. It is not available for students who have only completed Class 12 and are not enrolled in a graduation program.",
           },
           {
             id: "entrance-exams",
@@ -1374,7 +1375,7 @@ export const dgm: Programme = {
     students: dgmStudents,
   },
   faculty: {
-    eyebrow: "INSTRUCTORS & MENTORS at CHARTERs’ UNION",
+    eyebrow: "INSTRUCTORS & MENTORS at CHARTERS’ UNION",
     title: { prefix: "Learn from", highlight: "Top 0.1% of Practitioners" },
     subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from Harvard IIMC to Flipkart, from Harvard MBA to Google. Our Mentors don't just teach the playbook. They help to build it.",
     categories: [
@@ -1429,7 +1430,7 @@ export const dgm: Programme = {
 
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
-      card1: "Paid Internship in 557+ Companies Across 7 Countries",
+      card1: "Paid Internship in 127+ Companies Across 7 Countries",
       card2: "93% of students received full-time job offers before the end of their internship"
     },
 
@@ -1798,20 +1799,21 @@ export const dgm: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/digital-growth-_-marketing-brochure_egxnfk.avif",
       imageAlt: "Charters'Union Brochure",
       programName: "Digital Growth & Marketing (DGM™)",
+      shortProgramname: "(DGM™)",
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986281/DGM_Digital_Growth_Marketing_efmume.pdf",
       downloadFilename: "charters-dgm-brochure.pdf"
     },
     advisor: {
-      heading: "Ready to join ChartersUnion and take your first step towards success?",
+      heading: "Ready to join Charters' Union and take your first step towards success?",
     }
   },
   certificateOverviewData: {
-    title: "What is the DGM™ (Digital Growth & Marketing) from ChartersUnion?",
+    title: "What is the DGM™ (Digital Growth & Marketing) from Charters' Union?",
     descriptionParagraphs: [
       "Today, brands use search engines, social media, paid advertising, email marketing, and content marketing to reach the right audience and drive business growth. Digital Marketing has changed the way businesses operate.",
-      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
+      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Charters' Union Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
       "3-month theory foundation + 4-month in-class faculty guided internship program teaches modern AI-ready marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
     ],
     whyChooseTitle: "Why Choose the Advanced Certificate in DGM™ (Digital Growth & Marketing)?",
@@ -1880,7 +1882,7 @@ export const dgm: Programme = {
         text: "Guidance for job applications, interview preparation, and skill improvement."
       },
       {
-        label: "Executive Alumni Status from ChartersUnion",
+        label: "Executive Alumni Status from Charters' Union",
         text: "Connect with a wide network of marketing professionals and industry leaders."
       }
     ],

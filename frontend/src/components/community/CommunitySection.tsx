@@ -15,7 +15,7 @@ export default function CommunitySection() {
       alt: "Community group photo with people raising hands",
       title: "Community Celebration",
       description: "Annual gathering of 1000+ ambitious learners",
-      members: "250+ attendees",
+      members: "127+ attendees",
       location: "Global Campus"
     },
     {

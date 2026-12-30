@@ -738,7 +738,7 @@ export const cba: Programme = {
     ],
     impactCards: [
       {
-        title: "US-CMA + ICAI (India CA)-Aligned Skills for Indian and Global Careers",
+        title: "US-CMA + Indian CA - Aligned Skills for Indian and Global Careers",
         description:
           "Indian Accounting & US CMA-Aligned Curriculum: GST, Income Tax, TDS/TCS, Auditing, Planning, Budgeting, Financial Statement Analysis & Internal Controls.with TallyPrime, SAP S/4HANA, Excel, Payroll, GST Portal & Financial Reporting.",
       },
@@ -748,7 +748,7 @@ export const cba: Programme = {
           "Explore paid accounting internship opportunities through a network of companies. Gain practical workplace exposure in accounting, auditing, taxation and finance.",
       },
       {
-        title: "High-Paying Corporate Careers in Accounting, Finance & Consulting",
+        title: "100% Job-Ready Corporate Careers in Accounting, Finance & Consulting",
         description:
           "Be Ready to work with real client data accross consulting, accounting, taxation, compliance, and finance.",
       },
@@ -816,8 +816,8 @@ export const cba: Programme = {
     ],
     academicPartners: [
       {
-        name: "Charter's Business College",
-        description: "UGC Approved & AICTE Recognized",
+        name: "Charters' Union",
+        description: "",
       },
       {
         name: "Harvard Business School",
@@ -827,7 +827,7 @@ export const cba: Programme = {
     immersions: [{ name: "Singapore Business Immersion" }],
     campusImage: {
       src: "/charter-partner/certified_business_accountant_internship_partner.avif",
-      alt: "ChartersUnion - Modern Campus with State-of-the-Art Facilities",
+      alt: "Charters' Union - Modern Campus with State-of-the-Art Facilities",
     },
   },
 
@@ -871,7 +871,7 @@ export const cba: Programme = {
       prefix: "Learn. Apply. Reflect.",
       highlight: "Repeat.",
     },
-    subtitle: `Hands-on courses and workshops designed to build real businesses— because real learning <br class="hidden sm:block" /> comes from apply on real company.`,
+    subtitle: `Six tracks across three terms: corporate communication and English fluency (CCEF), executive presence (EPPC), MSME social contribution, research and journal publishing (RJP), career readiness (CRWP) and entrepreneurial thinking (ETVD).`,
     categories: [
       { id: "strategy", label: "CCEF", title: "Corporate communication & English fluency" },
       { id: "finance", label: "EPPC", title: "Executive Presence & Personal Confidence" },
@@ -1324,7 +1324,8 @@ export const cba: Programme = {
   // FAQ
   faq: {
     subtitle: "FAQS",
-    title: "Have more Questions?",
+    title: "CBA™ Course FAQs?",
+    // faq_description:"Answers to what B.Com, BBA and other graduates ask before joining, grouped by Program, Curriculum, Teaching, Mentors, Internships, Placement Support, Tuition Fee and Admission.",
     categories: [
       {
         id: "program",
@@ -1580,16 +1581,16 @@ export const cba: Programme = {
     ],
   },
   students: {
-    eyebrow: "AI-READY TO INTERNSHIPS",
-    title: { prefix: "Our Students at", highlight: "Leading Companies" },
+    eyebrow: "AI-READY TO INTERNSHIPS, RESEARCH & JOB OFFERS",
+    title: { prefix: "Our CBA Students at", highlight: "Leading Companies" },
     subtitle: "From day one, our accountant students gain real client experience and build job-ready skills to lead, innovate, and excel in top Startup & MNCs.",
     categories: cbaStudentCategories,
     students: cbaStudents,
   },
   faculty: {
-    eyebrow: "INSTRUCTORS & MENTORS at CHARTERs’ UNION",
-    title: { prefix: "Learn from", highlight: "Top 0.1% of Practitioners(CAs/CMAs)" },
-    subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from  CA to Flipkart, from US-CMA to Google. Our Mentors don't just teach the playbook. They help to build it.",
+    eyebrow: "INSTRUCTORS & MENTORS at CHARTERS’ UNION",
+    title: { prefix: "Learn from", highlight: "Practising CAs, US-CPAs, US-CMAs" },
+    subtitle: "At Charters' Union, your classroom is powered by CA/CS Sudip Banerjee (audit and taxation), Sameer Shaikh, CMA (bookkeeping and SAP), Sushmita Chakraborty (audit and taxation) and CA Sanjay Giri (AI in accounting and tax). They don't just teach the playbook. They help to build it.",
     categories: [
       { id: "entrepreneurship", name: "Accounting" },
       { id: "auditing", name: "Auditing" },
@@ -1639,7 +1640,7 @@ export const cba: Programme = {
 
     // Renders as ChartCard headers in TrackRecord
     chartTitles: {
-      card1: "Paid Accounting Internship in 557+ Companies Across 7 Countries",
+      card1: "Paid Accounting Internship in 127+ Companies Across 7 Countries",
       card2: "93% of CBA™ Students Got Full-Time Offers Before Their Internship Ended"
     },
 
@@ -1694,7 +1695,7 @@ export const cba: Programme = {
   },
   weekAtUnion: {
     title: "What's a Week at Charters' Union Like?",
-    subtitle: "Start your day with ambition and end it with impact. At Charters' Union, every week pushes boundaries.",
+    subtitle: "About 9 hours a week in class: accounting fundamentals, AI tools practice in Excel, Power BI, Tally Prime and QuickBooks, CA/CPA/CEO guest sessions and personal development.",
     schedule: [
       {
         day: "Monday", items: [
@@ -1741,15 +1742,16 @@ export const cba: Programme = {
     sidebarSubtitle: "Navigate through our mastery areas",
 
     comparisonTable: {
-      title: "How CBA™ is Fundamentally Different",
+      title: "How CBA™ Different From a Traditional B.Com, M.Com",
+      // discription:"A side-by-side view of focus, learning method, mentors, career outcomes and risk cover versus other accounting courses.",
       subtitle: "CBA™ VS TRADITIONAL EDUCATION",
       headers: ["Parameter", "CBA™ (Certified Business Accountant)", "Other Accounting Courses"],
       rows: [
-        { icon: "/Charters-icon/fundamental.svg", parameter: "Core focus", column1: "✓ Computer Science + AI + Applied business", column2: "✕ Theoretical CS" },
-        { icon: "/Charters-icon/study.svg", parameter: "How students learn", column1: "✓ Build real tech products from day one", column2: "✕ Lectures & exams" },
-        { icon: "/Charters-icon/real world project.svg", parameter: "Entrepreneurship", column1: "✓ Learn by building a tech startup", column2: "✕ Optional club" },
-        { icon: "/Charters-icon/profile.svg", parameter: "Who teaches", column1: "✓ Meta, Google, OpenAI founders", column2: "✕ Academics" },
-        { icon: "/Charters-icon/careerroadmap.svg", parameter: "Career outcomes", column1: "✓ Forward Deployed Eng, Product Eng, AI PMs", column2: "✕ Junior SDE" },
+        { icon: "/Charters-icon/fundamental.svg", parameter: "Core focus", column1: "✓ AI in GST, Income Tax, Audit, US-Bookkeeping with real client data", column2: "✕ Theoretical " },
+        { icon: "/Charters-icon/study.svg", parameter: "How students learn", column1: "✓ Build AI-agent in accounting from day one", column2: "✕ Lectures & exams" },
+        { icon: "/Charters-icon/real world project.svg", parameter: "Live Corporate Experience", column1: "✓ Learn by doing with real companies data", column2: "✕ None" },
+        { icon: "/Charters-icon/profile.svg", parameter: "Who teaches", column1: "✓ CA, US-CMA, CEO founders", column2: "✕ Academics" },
+        { icon: "/Charters-icon/careerroadmap.svg", parameter: "Career outcomes", column1: "✓ Accounting Associate, US Accounting Associate, Financial Analyst", column2: "✕ Fresher" },
         { icon: "/Charters-icon/jobs.svg", parameter: "Risk & safety net", column1: "✓ Placements + deferred support", column2: "✕ Limited flexibility" }
       ]
     },
@@ -1758,7 +1760,7 @@ export const cba: Programme = {
       highlight: "7",
       suffix: "learning outcomes"
     },
-    description: "We interviewed 100+ founders, CEO, CXOs,COO with one question: What makes someone genuinely useful in a top company globally within 5–7 months?",
+    description: "The skills employers hire for, plus entry-, mid- and senior-level salary ranges for Accounting Consultant, Finance Specialist, SAP Specialist and US Accounting and Taxation roles.",
     items: [
       {
         title: 'Data-driven decision making',
@@ -1793,32 +1795,6 @@ export const cba: Programme = {
             { role: "US accounting & taxation", entry: "~₹7 L – ₹10 L per year", mid: "~₹7 L – ₹15 L per year", senior: "₹12 L – ₹25 L+ per year" }
           ]
         },
-      },
-      {
-        title: 'Customer Obsession',
-        description: "One of Amazon's key leadership principles is deeply understanding your customer—their pain points, motivations, and alternatives—as the foundation for building effective solutions.",
-        highlight: 'deeply understanding your customer',
-        subtitle: 'At Charters, by the end of the program, you will:',
-        outcomes: [
-          'Define and communicate clear customer personas for a product or service',
-          'Conduct thorough user research, interpret insights, and understand customer messaging',
-          'Use frameworks like JTBD (Job-To-Be-Done), User Stories, and User Quotes to define user requirements',
-        ],
-        images: [
-          {
-            src: '',
-            caption: 'Learn marketing and user research from top professors',
-          },
-          {
-            src: '',
-            caption: 'Interact with real customers while building a business',
-          },
-          {
-            src: '',
-            caption: 'Conduct customer discovery with early-stage startups',
-          },
-        ],
-        mainImage: "/images/dgm-tools/1.jpg",
       },
       {
         title: 'Effective Communication',
@@ -2007,20 +1983,21 @@ export const cba: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/certified-business-accountant-brochure_r2gsyn.avif",
       imageAlt: "Charters Union Brochure",
       programName: "Certified Business Accountant (CBA™)",
-      subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
+      shortProgramname: "(CBA™)",
+      subtext: "AI-First Curriculums • 4 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986289/CBA_Certified_Business_Accountant_xibtwf.pdf",
       downloadFilename: "charters-cba-brochure.pdf"
     },
     advisor: {
-      heading: "Ready to join ChartersUnion and take your first step towards success?",
+      heading: "Ready to join Charters' Union and take your first step towards success?",
     }
   },
   certificateOverviewData: {
-    title: "What is the CBA™ (Certified Business Accountant) from ChartersUnion?",
+    title: "What Is the CBA™ (Certified Business Accountant) Course at Charters’ Union?",
     descriptionParagraphs: [
       "Kolkata's premier AI-first corporate accounting, offers a 100% Job Guarantee to help you succeed! Designed specifically for B.Com, BBA, BA, and BSc",
-      "The Job-Ready AI-Powered Certificate in  CBA™ (Certified Business Accountant) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led Corporate Accounting classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
+      "The Job-Ready AI-Powered Certificate in  CBA™ (Certified Business Accountant) at the Charters' Union Learning Support Centre helps learners build Job-ready skills through instructor-led Corporate Accounting classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
       "3-month theory foundation + 4-month in-class faculty guided internship program teaches modern AI-ready marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
     ],
     whyChooseTitle: "Why Choose the Advanced Certificate in CBA™ (Certified Business Accountant)?",
@@ -2095,7 +2072,7 @@ export const cba: Programme = {
         text: "Guidance for job applications, interview preparation, and skill improvement."
       },
       {
-        label: "Executive Alumni Status from ChartersUnion",
+        label: "Executive Alumni Status from Charters' Union",
         text: "Connect with a wide network of marketing professionals and industry leaders."
       }
     ],

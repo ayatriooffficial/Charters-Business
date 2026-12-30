@@ -102,10 +102,10 @@ const LearnApplyReflectRepeat: React.FC<LearnApplyReflectRepeatProps> = ({
               id="main-heading"
               className="text-lg sm:text-2xl md:text-3xl lg:text-4xl font-semibold mb-3 sm:mb-4 md:mb-6 leading-tight text-center px-2"
             >
-
+              English Fluency,
               <HighlightText className="font-semibold hl-px-2.5">
-                Learn. Apply. Repeat. Reflect.
-              </HighlightText>
+                Executive Presence
+              </HighlightText> & Interview Skills
             </h2>
             {data.subtitle && (
               <p className="text-black text-sm sm:text-base md:text-lg text-center max-w-4xl mx-auto leading-relaxed px-4 md:px-0"

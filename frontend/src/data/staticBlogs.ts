@@ -81,7 +81,7 @@ To master SQL today, you should follow this structured roadmap:
 * **Performance Tuning**: Indexes, execution plans, and query optimization.
 
 ## Relevant Roles for SQL Experts
-SQL is a core requirement for several high-paying roles:
+SQL is a core requirement for several roles:
 1. **Data Analyst**: Querying relational databases to build business reports.
 2. **Backend Engineer**: Managing system databases and database migrations.
 3. **Data Engineer**: Constructing data pipelines and managing data warehouses (e.g., Snowflake, BigQuery).`,
@@ -149,7 +149,7 @@ export const STATIC_BLOGS: DisplayBlog[] = [
         { role: "Brand Manager", salary: "INR 19.3L" },
       ],
       highlights: [
-        "Globally recognized certificate from ChartersUnion",
+        "Globally recognized certificate from Charters' Union",
         "Learn 70+ digital marketing tools",
         "Real brand case studies and live campaign practice",
         "Career mentorship with 1:1 guidance",
@@ -175,7 +175,7 @@ export const STATIC_BLOGS: DisplayBlog[] = [
         { role: "Brand Manager", salary: "INR 19.3L" },
       ],
       highlights: [
-        "Globally recognized certificate from ChartersUnion",
+        "Globally recognized certificate from Charters' Union",
         "Learn 70+ digital marketing tools",
         "Real brand case studies and live campaign practice",
         "Career mentorship with 1:1 guidance",
@@ -201,7 +201,7 @@ export const STATIC_BLOGS: DisplayBlog[] = [
         { role: "Brand Manager", salary: "INR 19.3L" },
       ],
       highlights: [
-        "Globally recognized certificate from ChartersUnion",
+        "Globally recognized certificate from Charters' Union",
         "Learn 70+ digital marketing tools",
         "Real brand case studies and live campaign practice",
         "Career mentorship with 1:1 guidance",
@@ -227,7 +227,7 @@ export const STATIC_BLOGS: DisplayBlog[] = [
         { role: "Brand Manager", salary: "INR 19.3L" },
       ],
       highlights: [
-        "Globally recognized certificate from ChartersUnion",
+        "Globally recognized certificate from Charters' Union",
         "Learn 70+ digital marketing tools",
         "Real brand case studies and live campaign practice",
         "Career mentorship with 1:1 guidance",
@@ -253,7 +253,7 @@ export const STATIC_BLOGS: DisplayBlog[] = [
         { role: "Brand Manager", salary: "INR 19.3L" },
       ],
       highlights: [
-        "Globally recognized certificate from ChartersUnion",
+        "Globally recognized certificate from Charters' Union",
         "Learn 70+ digital marketing tools",
         "Real brand case studies and live campaign practice",
         "Career mentorship with 1:1 guidance",

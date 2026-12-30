@@ -113,7 +113,7 @@ const COMPARISON_CARDS: ComparisonCard[] = [
     ],
     highlights: [
       "Indian Accounting + US Management Accounting Concepts",
-      "Real Client Projects Across 5 Countries",
+      "Real Client Projects Across 7 Countries",
       "AI-Integrated Accounting & Finance",
       "4-Month Internship Component",
       "Practical Corporate Accounting Skills",

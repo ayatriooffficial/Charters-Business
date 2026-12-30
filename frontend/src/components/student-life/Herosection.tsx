@@ -58,7 +58,7 @@ export default function Hersection() {
                             </h1>
 
                             <p className="mt-3 sm:mt-4 max-w-2xl text-xs sm:text-sm text-gray-600 md:text-base">
-                                Chartersunion’s innovation with <strong>hands-on, networking, and industry internship</strong> ethos extends across our campus — and beyond. On the <strong>stage or field</strong>, Chartersunion is where <strong>brilliant, committed, creative people</strong> come together to <strong>learn, work, live, and play</strong>.
+                                Charters' Union innovation with <strong>hands-on, networking, and industry internship</strong> ethos extends across our campus — and beyond. On the <strong>stage or field</strong>, Chartersunion is where <strong>brilliant, committed, creative people</strong> come together to <strong>learn, work, live, and play</strong>.
                             </p>
                             {/* Stats */}
                             <div

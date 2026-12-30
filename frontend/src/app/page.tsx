@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
-      "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
+      "Kolkata's AI-first 100% Job Guarantee training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. USCMA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
     url: "https://chartersunion.com",
     type: "website",
     siteName: "Charters' Union",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Job-Oriented Courses in Kolkata with Paid Internship - Charters' Union",
     description:
-      "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
+      "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
     images: [homeShareImage],
   },
 };
@@ -62,7 +62,7 @@ export default function Home() {
     {
       name: "Home",
       url: "https://chartersunion.com/",
-      description: "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
+      description: "Kolkata's AI-first job-ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free demo class.",
     },
     {
       name: "Programmes",

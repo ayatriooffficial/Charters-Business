@@ -50,7 +50,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
     imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784656491/charters-placement-report_yj1uj9.avif",
     imageAlt: "Charters Union Career Report 2025",
     programName: "Charters' Union Curriculum",
-    subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
+    subtext: "AI-First Curriculums • 4 Month Paid Internships • Global Placements",
     buttonText: "Download Brochure",
     downloadUrl: "",
     downloadFilename: "charters-union-general-brochure.avif"
@@ -65,7 +65,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
       highlight2: "4",
       text2: "th month of Internship, with \nthe highest CTC being ",
       highlight3: " ₹12.3",
-      text3: "lakhs/month."
+      text3: "LPA"
     },
     subtext: "100% Internship Rate • Average Salary Jump 2.35x • Proven track record verified by Zivanta Analytics.",
     buttonText: "Placement Report",
@@ -74,7 +74,7 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
   };
 
   const fallbackAdvisor = {
-    heading: "Ready to join ChartersUnion and take your first step towards success?",
+    heading: "Ready to join Charters' Union and take your first step towards success?",
   };
 
   const currentBanner = type === "placement"
@@ -127,8 +127,8 @@ export default function LayoutBanner({ type, bannerConfig }: LayoutBannerProps) 
                 </>
               ) : type === "advisor" && "heading" in currentBanner && typeof currentBanner.heading === "string" ? (
                 currentBanner.heading
-              ) : "programName" in currentBanner ? (
-                `Download ${currentBanner.programName} Brochure`
+              ) : "shortProgramname" in currentBanner ? (
+                `Download the ${currentBanner.shortProgramname} Brochure: Syllabus, Fees and Internship Details`
               ) : null
             }
             subtitle={

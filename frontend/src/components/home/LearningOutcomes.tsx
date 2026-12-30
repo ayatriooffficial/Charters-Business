@@ -127,15 +127,15 @@ function LearningOutcomes({ data }: LearningOutcomesProps) {
 
             Top {" "}
             <HighlightText className="font-semibold hl-px-0">
-              {" "} 7 Outcome {" "}
+              {" "} Skills you will Master{" "}
             </HighlightText>{" "}
-            at Charters' Union
+            in the CBA™
 
 
 
           </h2>
           {data?.description && (
-            <p className="text-sm sm:text-base md:text-lg text-black max-w-3xl mx-auto leading-relaxed whitespace-pre-line">
+            <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
               {data.description}
             </p>
           )}

@@ -1019,7 +1019,7 @@ export const tbm: Programme = {
       prefix: "Learn. Apply. Reflect.",
       highlight: "Repeat.",
     },
-    subtitle: `Hands-on courses and workshops designed to build real businesses— because real learning <br class="hidden sm:block" /> comes from apply on real companys'.`,
+    subtitle: `Six tracks across three terms: corporate communication and English fluency (CCEF), executive presence (EPPC), MSME social contribution, research and journal publishing (RJP), career readiness (CRWP) and entrepreneurial thinking (ETVD).`,
     categories: [
       { id: "tech", label: "TECH", title: "Technology Leadership" },
       { id: "strategic", label: "STRAT", title: "Strategic Leadership" },
@@ -1091,7 +1091,8 @@ export const tbm: Programme = {
   // FAQ
   faq: {
     subtitle: "FAQS",
-    title: "Have more Questions?",
+    title: "TMP™ Course FAQs?",
+    // faq_description:"Answers to what B.Com, BBA and other graduates ask before joining, grouped by Program, Curriculum, Teaching, Mentors, Internships, Placement Support, Tuition Fee and Admission.",
     categories: [
       {
         id: "program",
@@ -1180,7 +1181,7 @@ export const tbm: Programme = {
     students: tbmStudents,
   },
   faculty: {
-    eyebrow: "INSTRUCTORS & MENTORS at CHARTERs’ UNION",
+    eyebrow: "INSTRUCTORS & MENTORS at CHARTERS’ UNION",
     title: { prefix: "Learn from", highlight: "Top 0.1% of Practitioners" },
     subtitle: "At Charters' Union, your classroom is powered by top 1% business leaders, from Harvard IIMC to Flipkart, from Harvard MBA to Google. Our Mentors don't just teach the playbook. They help to build it.",
     categories: [
@@ -1629,20 +1630,21 @@ export const tbm: Programme = {
       imageSrc: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1784840455/charters-union-brochure_z98wkq.avif",
       imageAlt: "Charters Union Brochure",
       programName: "Technology & Business Management (TBM™)",
+      shortProgramname: "(TBM™)",
       subtext: "AI-First Curriculums • 4-6 Month Paid Internships • Global Placements",
       buttonText: "Download Brochure",
       downloadUrl: "https://res.cloudinary.com/ducgcl4dg/image/upload/v1789986281/DGM_Digital_Growth_Marketing_efmume.pdf",
       downloadFilename: "charters-dgm-brochure.pdf"
     },
     advisor: {
-      heading: "Ready to join ChartersUnion and take your first step towards success?",
+      heading: "Ready to join Charters' Union and take your first step towards success?",
     }
   }
   , certificateOverviewData: {
-    title: "What is the TBM™ (Technology & Business Management) from ChartersUnion?",
+    title: "What is the TBM™ (Technology & Business Management) from Charters' Union?",
     descriptionParagraphs: [
       "Today, brands use search engines, social media, paid advertising, email marketing, and content marketing to reach the right audience and drive business growth. Digital Marketing has changed the way businesses operate.",
-      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Chartersunion Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
+      "The Job-Ready AI-Powered Certificate in  DGM™ (Digital Growth & Marketing) at the Charters' Union Learning Support Centre helps learners build Job-ready skills through instructor-led digital marketing classes, Harvard Level Case Study, Live projects, in-class faculty Guided internship and CareerPathx™ AI-Powered English Communication, Personal Branding, Corporate Body Language and AI-Powered Mock-interview, AI-ready Profile Base Jobs Search Engine.",
       "3-month theory foundation + 4-month in-class faculty guided internship program teaches modern AI-ready marketing strategies using real brand projects, marketing tools, and live campaign experience.. so that learners can confidently apply their knowledge in professional roles."
     ],
     whyChooseTitle: "Why Choose the Advanced Certificate in TBM™ (Technology & Business Management)?",
@@ -1717,7 +1719,7 @@ export const tbm: Programme = {
         text: "Guidance for job applications, interview preparation, and skill improvement."
       },
       {
-        label: "Executive Alumni Status from ChartersUnion",
+        label: "Executive Alumni Status from Charters' Union",
         text: "Connect with a wide network of marketing professionals and industry leaders."
       }
     ],

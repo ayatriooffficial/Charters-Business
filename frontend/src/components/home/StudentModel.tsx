@@ -87,7 +87,7 @@ function StudentModel({ data }: StudentModelProps) {
               {titleData?.suffix ? " " + titleData.suffix : ""}
             </h2>
             {subtitleText && (
-              <p className="text-black px-[20px] md:px-[50px] lg:px-[70px] text-sm sm:text-base md:text-lg max-w-4xl mx-auto leading-relaxed">
+              <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
                 {subtitleText}
               </p>
             )}

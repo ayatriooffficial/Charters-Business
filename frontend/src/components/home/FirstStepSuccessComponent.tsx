@@ -29,7 +29,7 @@ const videoCardsByCompany: Record<string, Array<{
   google: [
     {
       id: 'g1',
-      title: 'Meet the ChartersUnion Tribe: Class of 2028',
+      title: "Meet the Charters' Union Tribe: Class of 2028",
       speaker: 'Srividya Pranavi',
       role: 'Machine Learning Scientist',
       company: 'Apple',
@@ -47,7 +47,7 @@ const videoCardsByCompany: Record<string, Array<{
     },
     {
       id: 'g3',
-      title: 'Cracking the ChartersUnion Admissions Code',
+      title: "Cracking the Charters' Union Admissions Code",
       speaker: 'Srividya Pranavi',
       role: 'Machine Learning Scientist',
       company: 'Apple',

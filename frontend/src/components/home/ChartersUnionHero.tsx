@@ -21,7 +21,7 @@ const heroData = {
   availableBadge: "Available Now",
   title: "Job-Oriented Accounting & Digital Marketing Courses with Paid Internship in kolkata",
   description:
-    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4–6 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
+    "Kolkata's AI-first Job Ready training institute. 3 programs: Certified Business Accountant, Digital Growth & Marketing, Technology & Business Management. AICPA/ACCA/HBS/Google aligned. 4 month paid internship in 7 countries. Corporate English. AI interview coaching. Placement support. Book free democlass.",
   cta: {
     buttonText: "Placement Report",
     buttonAriaLabel: "2025 Placement Report",

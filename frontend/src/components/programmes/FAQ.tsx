@@ -44,7 +44,7 @@ const FAQ: React.FC<FAQProps> = ({ data }) => {
         {/* Header */}
         <div className="text-center border-b border-gray-200">
           <p className="text-xs sm:text-sm font-semibold text-[#5f6368] tracking-wider mb-2 sm:mb-3">{data.subtitle}</p>
-          <h2 id="faq-heading" className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-light text-black mb-4 sm:mb-6">
+          <h2 id="faq-heading" className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]">
             {data.title}
           </h2>
 

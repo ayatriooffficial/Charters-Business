@@ -24,7 +24,7 @@ export const sharedPricingCard = {
       {
         label: "Total Programme fee",
         value: "₹49,000",
-        note: "(on selection, books your slot)",
+        note: "(included Laptop, books your slot)",
       },
       {
         label: "Laptop fee",

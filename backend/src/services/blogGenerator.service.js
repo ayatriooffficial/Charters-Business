@@ -112,7 +112,7 @@ To master SQL today, you should follow this structured roadmap:
 * **Performance Tuning**: Indexes, execution plans, and query optimization.
 
 ## Relevant Roles for SQL Experts
-SQL is a core requirement for several high-paying roles:
+SQL is a core requirement for several roles:
 1. **Data Analyst**: Querying relational databases to build business reports.
 2. **Backend Engineer**: Managing system databases and database migrations.
 3. **Data Engineer**: Constructing data pipelines and managing data warehouses (e.g., Snowflake, BigQuery).
