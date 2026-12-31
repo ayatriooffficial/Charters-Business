@@ -64,7 +64,7 @@ type SeriesDataMap = Record<
 
 // Charters' Union burgundy/maroon palette with gold dashed Part-Time line and neutral greys
 const BRAND = {
-  deepBurgundy: '#6E0222',
+  deepBurgundy: '#770224',
   primary: '#B30437',
   gold: '#B08916',
   goldText: '#8A6B11',
@@ -80,7 +80,7 @@ const BRAND = {
 const SERIES: SeriesConfig[] = [
   {
     id: 'partTime',
-    label: 'Part-Time Internship',
+    label: 'Corporate Roles',
     color: BRAND.gold,
     textColor: BRAND.goldText,
     strokeWidth: 2.25,
@@ -89,7 +89,7 @@ const SERIES: SeriesConfig[] = [
   },
   {
     id: 'fullTime',
-    label: 'Full-Time Internship',
+    label: 'Full-Time Jobs',
     color: BRAND.deepBurgundy,
     textColor: BRAND.deepBurgundy,
     strokeWidth: 2.5,
@@ -97,7 +97,7 @@ const SERIES: SeriesConfig[] = [
   },
   {
     id: 'internship',
-    label: 'Internship',
+    label: 'Internships',
     color: BRAND.primary,
     textColor: BRAND.primary,
     strokeWidth: 2.5,
@@ -116,13 +116,13 @@ const COUNTRY_CONFIG: Array<{
   internship: number;
   fullTime: number;
 }> = [
-  { matchKeys: ['QATAR'], display: 'Qatar', partTime: 12, internship: 26, fullTime: 40 },
-  { matchKeys: ['INDIA'], display: 'India', partTime: 18, internship: 34, fullTime: 49 },
-  { matchKeys: ['DUBAI', 'UAE'], display: 'Dubai', partTime: 16, internship: 31, fullTime: 46 },
-  { matchKeys: ['SAUDI', 'SAUDI ARABIA'], display: 'Saudi Arabia', partTime: 22, internship: 39, fullTime: 56 },
-  { matchKeys: ['SINGAPOR', 'SINGAPORE'], display: 'Singapore', partTime: 26, internship: 44, fullTime: 63 },
-  { matchKeys: ['CANADA'], display: 'Canada', partTime: 29, internship: 48, fullTime: 67 },
-];
+    { matchKeys: ['QATAR'], display: 'Qatar', partTime: 12, internship: 26, fullTime: 40 },
+    { matchKeys: ['INDIA'], display: 'India', partTime: 18, internship: 34, fullTime: 49 },
+    { matchKeys: ['DUBAI', 'UAE'], display: 'Dubai', partTime: 16, internship: 31, fullTime: 46 },
+    { matchKeys: ['SAUDI', 'SAUDI ARABIA'], display: 'Saudi Arabia', partTime: 22, internship: 39, fullTime: 56 },
+    { matchKeys: ['SINGAPOR', 'SINGAPORE'], display: 'Singapore', partTime: 26, internship: 44, fullTime: 63 },
+    { matchKeys: ['CANADA'], display: 'Canada', partTime: 29, internship: 48, fullTime: 67 },
+  ];
 
 const INDUSTRY_CONFIG: Array<{ matchKeys: string[]; display: string }> = [
   { matchKeys: ['CONSULTANCY'], display: 'Consultancy' },
@@ -487,7 +487,7 @@ const ChartStaticLayer = memo(function ChartStaticLayer({
           fontWeight="700"
           fill={BRAND.goldText}
         >
-          {endpointLabels ? endpointLabels.partTime : `Part-Time ${lastPart.value}%`}
+          {endpointLabels ? endpointLabels.partTime : `Corporate Roles ${lastPart.value}%`}
         </text>
         <text
           x={PLOT_RIGHT + 14}
@@ -649,7 +649,7 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
   return (
     <div
       ref={chartRef}
-      className="w-full bg-white border-t border-gray-200 px-4 sm:px-6 lg:px-8 pt-6 pb-6 mt-4 sm:mt-6 lg:mt-[30px]"
+      className="w-full bg-white border-t border-gray-200 p-4 sm:p-6 lg:p-8 "
     >
       <style>{CHART_KEYFRAMES}</style>
 
@@ -666,8 +666,8 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
                   <span className="w-2 border-t-2 border-dashed border-[#B08916] inline-block" aria-hidden="true" />
                   {activeZone.partTime}%
                 </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#6E0222] tabular-nums whitespace-nowrap">
-                  <span className="w-2 h-0.5 bg-[#6E0222] inline-block" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 font-semibold text-[#AAC7EB] tabular-nums whitespace-nowrap">
+                  <span className="w-2 h-0.5 bg-[#AAC7EB] inline-block" aria-hidden="true" />
                   {activeZone.fullTime}%
                 </span>
                 <span className="inline-flex items-center gap-1 font-semibold text-[#B30437] tabular-nums whitespace-nowrap">
@@ -682,7 +682,7 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
                     {activeZone.industry} &middot; {activeZone.country}
                   </span>
                   {activeZone.originalExperience && (
-                    <span className="font-semibold text-[#6E0222] tabular-nums whitespace-nowrap">
+                    <span className="font-semibold text-[#AAC7EB] tabular-nums whitespace-nowrap">
                       Exp ({formatDatasetLabel(activeZone.originalExperience.label)}): {activeZone.originalExperience.percentage}
                     </span>
                   )}
@@ -720,9 +720,8 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
       {/* Independent Horizontal Scroll Container (smooth native touch scrolling) */}
       <div className="cba-scroll-area relative w-full overflow-x-auto overscroll-x-contain scrollbar-none">
         <div
-          className={`min-w-[880px] lg:min-w-0 relative ${
-            inView ? 'cba-chart-inview' : 'cba-chart-pending'
-          }`}
+          className={`min-w-[880px] lg:min-w-0 relative ${inView ? 'cba-chart-inview' : 'cba-chart-pending'
+            }`}
         >
           <svg
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
@@ -861,10 +860,10 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 text-[#5F6368]">
-                      <span className="w-2.5 h-0.5 bg-[#6E0222] inline-block" />
+                      <span className="w-2.5 h-0.5 bg-[#AAC7EB] inline-block" />
                       Full-Time
                     </span>
-                    <span className="font-bold text-[#6E0222]">{activeZone.fullTime}%</span>
+                    <span className="font-bold text-[#AAC7EB]">{activeZone.fullTime}%</span>
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <span className="inline-flex items-center gap-1.5 text-[#5F6368]">
@@ -889,7 +888,7 @@ const CbaPlacementChart: React.FC<CbaPlacementChartProps> = ({
                           <span className="text-[#5F6368] truncate">
                             Exp. ({formatDatasetLabel(activeZone.originalExperience.label)})
                           </span>
-                          <span className="font-bold text-[#6E0222] tabular-nums shrink-0">
+                          <span className="font-bold text-[#AAC7EB] tabular-nums shrink-0">
                             {activeZone.originalExperience.percentage}
                           </span>
                         </div>

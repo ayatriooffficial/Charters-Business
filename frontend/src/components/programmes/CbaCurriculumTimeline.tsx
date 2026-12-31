@@ -142,7 +142,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
     activeItem.culturalImage.startsWith("https://");
 
   return (
-    <div className="px-3 sm:px-6 lg:px-8 pb-7 sm:pb-10 lg:pb-12">
+    <div className="spb-7 sm:pb-10 lg:pb-12">
       {/* Subtle swipe hint on mobile & tablet */}
       <p className="xl:hidden text-[10px] sm:text-[11px] font-medium text-[#5F6368]/75 leading-tight mb-1 sm:mb-2">
         Swipe to browse all {items.length} {unitLower}s &rarr;
@@ -152,7 +152,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
       <div
         role="tablist"
         aria-label={ariaLabel}
-        className="flex overflow-x-auto snap-x snap-mandatory gap-2 sm:gap-2.5 pb-1.5 sm:pb-2 scrollbar-none xl:grid xl:grid-cols-7 xl:overflow-visible xl:snap-none xl:pb-0"
+        className="flex overflow-x-auto snap-x snap-mandatory pb-1.5 sm:pb-2 scrollbar-none xl:grid xl:grid-cols-7 xl:overflow-visible xl:snap-none xl:pb-0"
       >
         {items.map((item, idx) => {
           const isSelected = item.id === activeItem.id;
@@ -188,23 +188,21 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
               tabIndex={isSelected ? 0 : -1}
               onClick={() => selectMonth(item.id)}
               onKeyDown={(e) => handleKeyDown(e, idx)}
-              className={`group text-left flex flex-col justify-between shrink-0 snap-start w-[176px] sm:w-[210px] xl:w-auto xl:shrink min-h-[144px] sm:min-h-[168px] p-3 sm:p-3.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B30437] focus-visible:ring-offset-1 ${
-                isSelected
-                  ? "bg-white border-2 border-[#111827]"
-                  : "bg-white border border-gray-200 hover:border-[#B30437]/50 hover:bg-[#F6F4F2]"
-              }`}
+              className={`group text-left flex flex-col justify-between shrink-0 snap-start w-[176px] sm:w-[210px] xl:w-auto xl:shrink min-h-[144px] sm:min-h-[168px] p-3 sm:p-3.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#77B99E] focus-visible:ring-offset-1 ${isSelected
+                ? "bg-white border-2 border-[#111827]"
+                : "bg-white border border-gray-200 hover:border-[#77B99E]/50 hover:bg-[#F6F4F2]"
+                }`}
             >
               <div>
                 <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2">
                   <span
-                    className={`text-[10.5px] font-bold uppercase tracking-[0.08em] whitespace-nowrap ${
-                      isSelected ? "text-[#B30437]" : "text-[#5F6368]"
-                    }`}
+                    className={`text-[10.5px] font-bold uppercase tracking-[0.08em] whitespace-nowrap ${isSelected ? "text-[#77B99E]" : "text-[#5F6368]"
+                      }`}
                   >
                     {item.term}
                   </span>
                   {isInternshipMonth && (
-                    <span className="text-[9px] font-bold uppercase tracking-wider bg-[#B30437]/[0.08] text-[#B30437] px-1.5 py-0.5 leading-none">
+                    <span className="text-[9px] font-bold uppercase tracking-wider bg-[#77B99E]/[0.08] text-[#77B99E] px-1.5 py-0.5 leading-none">
                       Intern
                     </span>
                   )}
@@ -223,23 +221,22 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
 
               {/* Compact proportional bar strip anchored to real module counts */}
               <div className="pt-2.5 sm:pt-4 mt-auto space-y-1 sm:space-y-1.5">
-                <div className="w-full h-[5px] bg-gray-100 overflow-hidden">
+                <div className="w-full h-[5px] bg-[#f2f2f2] overflow-hidden">
                   <div
-                    className="h-full bg-[#6E0222] transition-all duration-300"
+                    className="h-full bg-[#AAC7EB] transition-all duration-300"
                     style={{ width: `${coreWidthPct}%` }}
                   />
                 </div>
-                <div className="w-full h-[5px] bg-gray-100 overflow-hidden">
+                <div className="w-full h-[5px] bg-[#f2f2f2] overflow-hidden">
                   <div
-                    className="h-full bg-[#B30437] transition-all duration-300"
+                    className="h-full bg-[#77B99E] transition-all duration-300"
                     style={{ width: `${appliedWidthPct}%` }}
                   />
                 </div>
-                <div className="w-full h-[5px] bg-gray-100 overflow-hidden">
+                <div className="w-full h-[5px] bg-[#f2f2f2] overflow-hidden">
                   <div
-                    className={`h-full transition-all duration-300 ${
-                      isInternshipMonth ? "bg-[#B30437]/50" : "bg-[#111827]"
-                    }`}
+                    className={`h-full transition-all duration-300 ${isInternshipMonth ? "bg-[#77B99E]/50" : "bg-[#F79F85]"
+                      }`}
                     style={{
                       width: `${isInternshipMonth ? 100 : overallRatioPct}%`,
                     }}
@@ -255,13 +252,13 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
       </div>
 
       {/* Compact Data Legend for Card Bars */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5 sm:gap-y-1.5 mt-1.5 sm:mt-3 mb-2.5 sm:mb-4 text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.05em] sm:tracking-[0.07em] text-[#5F6368]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5 sm:gap-y-1.5 px-8 py-1.5 sm:py-3 text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.05em] sm:tracking-[0.07em] text-[#5F6368]">
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#6E0222] shrink-0 inline-block" aria-hidden="true" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#AAC7EB] shrink-0 inline-block" aria-hidden="true" />
           Core Modules
         </span>
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#B30437] shrink-0 inline-block" aria-hidden="true" />
+          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#77B99E] shrink-0 inline-block" aria-hidden="true" />
           Applied &amp; AI Topics
         </span>
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -309,7 +306,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {activeItem.highlight?.trim() && (
-              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.07em] sm:tracking-[0.08em] text-[#B30437] bg-[#B30437]/[0.06] border border-[#B30437]/20 px-2 py-0.5">
+              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.07em] sm:tracking-[0.08em] text-[#77B99E] bg-[#77B99E]/[0.06] border border-[#77B99E]/20 px-2 py-0.5">
                 {activeItem.highlight.trim()}
               </span>
             )}
@@ -324,7 +321,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
           {/* Column A: In-class / Core Modules */}
           <div className="px-4 py-3.5 sm:p-5 lg:p-6 flex flex-col border-b lg:border-b-0 md:border-r border-gray-200 min-w-0">
             <div className="flex items-center gap-2 mb-2 sm:mb-3 lg:mb-4">
-              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#6E0222] shrink-0" aria-hidden="true" />
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#AAC7EB] shrink-0" aria-hidden="true" />
               <h4 className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.1em] text-[#5F6368]">
                 Core Modules
               </h4>
@@ -367,7 +364,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
           {/* Column B: Out-class / Applied & AI Topics */}
           <div className="px-4 py-3.5 sm:p-5 lg:p-6 flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 min-w-0">
             <div className="flex items-center gap-2 mb-2 sm:mb-3 lg:mb-4">
-              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#B30437] shrink-0" aria-hidden="true" />
+              <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 bg-[#77B99E] shrink-0" aria-hidden="true" />
               <h4 className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.1em] text-[#5F6368]">
                 Applied &amp; AI Topics
               </h4>
@@ -406,7 +403,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowAllApplied((prev) => !prev)}
-                    className="mt-2.5 sm:mt-4 self-start inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#B30437] hover:text-[#6E0222] border border-[#B30437]/25 hover:border-[#B30437] px-3 py-1.5 transition-colors cursor-pointer"
+                    className="mt-2.5 sm:mt-4 self-start inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#77B99E] hover:text-[#AAC7EB] border border-[#77B99E]/25 hover:border-[#77B99E] px-3 py-1.5 transition-colors cursor-pointer"
                   >
                     <span>{showAllApplied ? "−" : "+"}</span>
                     <span>
@@ -467,8 +464,8 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
             )}
 
             {activeItem.highlight?.trim() && (
-              <div className="mt-2 sm:mt-0 mb-2 sm:mb-3 p-2.5 sm:p-3 bg-[#B30437]/[0.05] border border-[#B30437]/20">
-                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#B30437] mb-0.5 sm:mb-1">
+              <div className="mt-2 sm:mt-0 mb-2 sm:mb-3 p-2.5 sm:p-3 bg-[#77B99E]/[0.05] border border-[#77B99E]/20">
+                <p className="text-[10px] font-bold uppercase tracking-[0.09em] text-[#77B99E] mb-0.5 sm:mb-1">
                   Milestone
                 </p>
                 <p className="text-[13.5px] lg:text-[13px] font-semibold text-[#4F0118] leading-snug">
@@ -506,9 +503,9 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
           </div>
 
           {/* Column D: Main Deliverable / Key Outcome (subtle burgundy tint) */}
-          <div className="px-4 py-3.5 sm:p-5 lg:p-6 flex flex-col justify-between bg-[#B30437]/[0.04] min-w-0">
+          <div className="px-4 py-3.5 sm:p-5 lg:p-6 flex flex-col justify-between bg-[#77B99E]/[0.04] min-w-0">
             <div>
-              <h4 className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.1em] text-[#B30437] mb-1.5 sm:mb-3 lg:mb-4">
+              <h4 className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.09em] sm:tracking-[0.1em] text-[#77B99E] mb-1.5 sm:mb-3 lg:mb-4">
                 {activeItem.outcome ? "Key Outcome" : activeItem.project?.description ? "Term Project" : "Key Outcome"}
               </h4>
               <p className="text-[16px] sm:text-lg lg:text-[20px] font-extrabold text-[#111827] leading-snug lg:leading-tight mb-1.5 sm:mb-2.5 lg:mb-3">
@@ -521,7 +518,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
               )}
             </div>
 
-            <div className="mt-3 sm:mt-5 lg:mt-6 pt-2.5 sm:pt-3.5 border-t border-[#B30437]/15 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[11px] font-semibold text-[#5F6368] tabular-nums">
+            <div className="mt-3 sm:mt-5 lg:mt-6 pt-2.5 sm:pt-3.5 border-t border-[#77B99E]/15 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[11px] font-semibold text-[#5F6368] tabular-nums">
               <span>
                 <strong className="text-[#111827]">{initialCourses.length}</strong>{" "}
                 Core
@@ -534,7 +531,7 @@ const CbaCurriculumTimeline: React.FC<CbaCurriculumTimelineProps> = ({
               {activeItem.badges?.[0]?.text && (
                 <>
                   <span aria-hidden="true">&middot;</span>
-                  <span className="text-[#B30437]">
+                  <span className="text-[#77B99E]">
                     {activeItem.badges[0].text}
                   </span>
                 </>

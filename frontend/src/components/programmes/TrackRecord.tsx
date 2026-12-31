@@ -283,7 +283,7 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets, slug }) => {
               {highlightCards.map((card, index) => (
                 <article
                   key={index}
-                  className="flex flex-col w-[85vw] min-w-[85vw] shrink-0 snap-start md:w-auto md:min-w-0 md:shrink p-5 sm:p-6 lg:p-8 hover:bg-[#F6F4F2] transition-colors"
+                  className="flex flex-col w-[85vw] min-w-[85vw] shrink-0 snap-start md:w-auto md:min-w-0 md:shrink p-4 sm:p-4 lg:p-6 hover:bg-[#F6F4F2] transition-colors"
                 >
                   <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#B30437] mb-2.5 text-left">
                     {card.tag}
