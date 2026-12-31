@@ -4,6 +4,8 @@ import React from "react";
 import { TrackRecordData, ProgrammeAssetConfig } from "@/data/programmes";
 import HighlightText from "../shared/HighlightObserver";
 import { boldText } from "@/lib/boldText";
+import CbaPlacementChart from "./CbaPlacementChart";
+import { PLACEMENT_CONFIG_BY_SLUG } from "./placementChartConfigs";
 
 // when 20% of element scrolls into view
 function useInView(ref: React.RefObject<Element | null>) {
@@ -99,6 +101,7 @@ function VerticalBar({ item, index, maxValue, inView, duration = 600, textSize =
 interface TrackRecordProps {
   data: Omit<TrackRecordData, "companyLogos">;
   assets?: Pick<ProgrammeAssetConfig, "chartTitles" | "hiredCompaniesBanner">;
+  slug?: string;
 }
 
 interface ChartCardProps {
@@ -136,10 +139,24 @@ function ChartCard({ title, description, data, duration, textSize, inView }: Cha
   );
 }
 
-const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
+const CBA_CARD_META = [
+  { tag: "1 · CURRICULUM ALIGNMENT" },
+  { tag: "2 · PAID INTERNSHIP" },
+  { tag: "3 · CAREER OUTCOMES" },
+];
+
+const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets, slug }) => {
   const config = assets;
   const chartRef = useRef<HTMLDivElement>(null);
   const inView = useInView(chartRef);
+  const isCba = slug === "certified-business-accountant";
+  const coursePlacementConfig = slug ? PLACEMENT_CONFIG_BY_SLUG[slug] : undefined;
+  const usesModernPlacementReport = isCba || Boolean(coursePlacementConfig);
+  const highlightCards = coursePlacementConfig?.highlightCards ?? data.impactCards.map((card, index) => ({
+    tag: (CBA_CARD_META[index] ?? { tag: `${index + 1} · HIGHLIGHT` }).tag,
+    title: card.title,
+    description: card.description,
+  }));
 
   return (
     <div className="bg-white pt-16 pb-6 sm:pb-6 md:py-8">
@@ -159,13 +176,19 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
         {/*Track Record Header*/}
         <div aria-labelledby="track-record-heading">
           <div className="text-center mb-8 sm:mb-12">
-            <p className="text-xs sm:text-sm font-semibold text-[#B30437] tracking-wider mb-2 sm:mb-3" role="text">PLACEMENT REPORT</p>
+            <p
+              className="text-xs sm:text-sm font-semibold tracking-wider mb-2 sm:mb-3 text-[#B30437]"
+              role="text"
+            >
+              PLACEMENT REPORT
+            </p>
             <h2
               id="track-record-heading"
               className="leading-none text-black text-2xl sm:text-3xl md:text-[35px] font-semibold pb-[17px]"
             >
               Proven{" "}
-              <HighlightText className="font-semibold hl-px-0">Internship & Placement</HighlightText> {" "} Outcomes
+              <HighlightText className="font-semibold hl-px-0">Internship & Placement</HighlightText>{" "}
+              Outcomes
             </h2>
             <p className="text-base px-[20px] md:px-[50px] lg:px-[70px] sm:text-lg text-[#5f6368]">
               {data.auditorText ? (
@@ -203,53 +226,97 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets }) => {
           </div>
         </div>
 
-        {/* ── Diversity Charts ── */}
-        <div ref={chartRef} aria-labelledby="diversity-heading">
-          <h3 id="diversity-heading" className="sr-only">Student Diversity Statistics</h3>
+        {/* ── Diversity Charts / Placement Percentage Graph ── */}
+        {usesModernPlacementReport ? (
+          <div ref={chartRef} aria-labelledby="placement-chart-heading">
+            <h3 id="placement-chart-heading" className="sr-only">
+              {coursePlacementConfig
+                ? coursePlacementConfig.chartHeading
+                : "Country-Wise Internship Distribution and Industry Offer Shares"}
+            </h3>
+            <CbaPlacementChart
+              experienceData={data.experienceData}
+              backgroundData={data.backgroundData}
+              inView={inView}
+              config={coursePlacementConfig}
+            />
+          </div>
+        ) : (
+          <div ref={chartRef} aria-labelledby="diversity-heading">
+            <h3 id="diversity-heading" className="sr-only">Student Diversity Statistics</h3>
 
-          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 scrollbar-hide lg:overflow-visible lg:snap-none lg:pb-0 lg:pt-[30px] lg:flex-row lg:divide-x lg:divide-gray-200 lg:items-stretch">
-            <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
-              <ChartCard
-                title={config?.chartTitles?.card1 || ""}
-                description="Experience distribution chart"
-                data={data.experienceData}
-                duration={1000}
-                textSize="small"
-                inView={inView}
-              />
-            </div>
+            <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 scrollbar-hide lg:overflow-visible lg:snap-none lg:pb-0 lg:pt-[30px] lg:flex-row lg:divide-x lg:divide-gray-200 lg:items-stretch">
+              <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
+                <ChartCard
+                  title={config?.chartTitles?.card1 || ""}
+                  description="Experience distribution chart"
+                  data={data.experienceData}
+                  duration={1000}
+                  textSize="small"
+                  inView={inView}
+                />
+              </div>
 
-            <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
-              <ChartCard
-                title={config?.chartTitles?.card2 || ""}
-                description="Background distribution chart"
-                data={data.backgroundData}
-                duration={600}
-                textSize="small"
-                inView={inView}
-              />
+              <div className="w-[85vw] min-w-[85vw] flex-shrink-0 snap-start lg:flex lg:w-auto lg:min-w-0 lg:flex-1 lg:shrink">
+                <ChartCard
+                  title={config?.chartTitles?.card2 || ""}
+                  description="Background distribution chart"
+                  data={data.backgroundData}
+                  duration={600}
+                  textSize="small"
+                  inView={inView}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* ── Career Impact Cards ── */}
-        <div className="mb-4 sm:mb-6 text-center" aria-labelledby="career-impact-heading">
-          <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scrollbar-hide sm:flex-row sm:flex-wrap sm:overflow-visible sm:snap-none">
-            {data.impactCards.map((card, index) => (
-              <div
-                key={index}
-                className="bg-[#EFEEEA] p-4 sm:p-6 lg:p-8 transition-all duration-300 w-[85vw] min-w-[85vw] shrink-0 snap-start sm:flex-1 sm:min-w-[260px] md:min-w-[300px] border-r border-b border-t border-gray-200"
-              >
-                <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-black mb-2 sm:mb-4 text-left">
-                  {card.title}
-                </h3>
-                <p className="text-sm sm:text-base text-[#5f6368] leading-relaxed line-clamp-3 text-left">
-                  {card.description}
-                </p>
-              </div>
-            ))}
+        {usesModernPlacementReport ? (
+          <div className="mb-6 sm:mb-8" aria-labelledby="career-impact-heading">
+            <h3 id="career-impact-heading" className="sr-only">
+              {coursePlacementConfig
+                ? coursePlacementConfig.srOnlyHighlightsHeading
+                : "Programme Placement Highlights"}
+            </h3>
+            <div className="flex flex-nowrap overflow-x-auto overscroll-x-contain scroll-smooth snap-x snap-mandatory scrollbar-none md:grid md:grid-cols-3 md:overflow-visible md:snap-none border-t border-b border-gray-200 divide-x divide-gray-200 bg-white">
+              {highlightCards.map((card, index) => (
+                <article
+                  key={index}
+                  className="flex flex-col w-[85vw] min-w-[85vw] shrink-0 snap-start md:w-auto md:min-w-0 md:shrink p-5 sm:p-6 lg:p-8 hover:bg-[#F6F4F2] transition-colors"
+                >
+                  <span className="text-[11px] font-bold tracking-[0.08em] uppercase text-[#B30437] mb-2.5 text-left">
+                    {card.tag}
+                  </span>
+                  <h4 className="text-[16px] sm:text-[17px] lg:text-[18px] font-semibold text-[#0F1419] leading-snug mb-2.5 text-left">
+                    {card.title}
+                  </h4>
+                  <p className="text-[13.5px] sm:text-sm text-[#5F6368] leading-relaxed text-left">
+                    {card.description}
+                  </p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="mb-4 sm:mb-6 text-center" aria-labelledby="career-impact-heading">
+            <div className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory scrollbar-hide sm:flex-row sm:flex-wrap sm:overflow-visible sm:snap-none">
+              {data.impactCards.map((card, index) => (
+                <div
+                  key={index}
+                  className="bg-[#EFEEEA] p-4 sm:p-6 lg:p-8 transition-all duration-300 w-[85vw] min-w-[85vw] shrink-0 snap-start sm:flex-1 sm:min-w-[260px] md:min-w-[300px] border-r border-b border-t border-gray-200"
+                >
+                  <h3 className="text-base sm:text-lg lg:text-xl font-semibold text-black mb-2 sm:mb-4 text-left">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#5f6368] leading-relaxed line-clamp-3 text-left">
+                    {card.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ── Company Logos ── */}
         <div className="text-center" aria-labelledby="companies-heading">

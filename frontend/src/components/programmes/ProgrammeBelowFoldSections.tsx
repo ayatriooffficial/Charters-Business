@@ -52,7 +52,7 @@ export default function ProgrammeBelowFoldSections({ programme }: { programme: B
   return (
     <div className="md:border-x border-gray-200 max-w-[85rem] w-full md:w-[90%] mx-auto overflow-x-clip">
       <SectionWrapper hideCorners={"all"}>
-        <TrackRecord data={programme.trackRecord} assets={programme.assets} />
+        <TrackRecord data={programme.trackRecord} assets={programme.assets} slug={programme.slug} />
       </SectionWrapper>
 
       {/* Banner 1: Placement Report */}

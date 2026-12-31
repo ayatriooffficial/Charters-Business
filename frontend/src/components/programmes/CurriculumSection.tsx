@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import HighlightText from "../shared/HighlightObserver";
 import CurriculumSkills from "./CurriculumSkills";
+import CbaCurriculumTimeline from "./CbaCurriculumTimeline";
 import {
   ProgrammeAssetConfig,
   CurriculumSectionData,
@@ -84,11 +85,23 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
 
   const curriculumItems = data.items;
 
-  const isCbaOrDgm =
+  const isCba =
     slug === "certified-business-accountant" ||
+    pathname.includes("certified-business-accountant");
+
+  const isDgm =
     slug === "digital-growth-and-marketing" ||
-    pathname.includes("certified-business-accountant") ||
-    pathname.includes("digital-growth-and-marketing") ||
+    pathname.includes("digital-growth-and-marketing");
+
+  const isTbm =
+    slug === "technology-and-business-management" ||
+    pathname.includes("technology-and-business-management");
+
+  const usesTimeline = isCba || isDgm || isTbm;
+
+  const isCbaOrDgm =
+    isCba ||
+    isDgm ||
     (data?.items?.[0]?.title !== "Dubai");
 
   const tabOrder = data.tabOrder ?? DEFAULT_TAB_ORDER;
@@ -161,6 +174,19 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
           {data.skillsData && <CurriculumSkills data={data.skillsData} />}
         </div>
 
+        {usesTimeline ? (
+          <CbaCurriculumTimeline
+            items={curriculumItems}
+            unitLabel={isTbm ? "Term" : "Month"}
+            ariaLabel={
+              isDgm
+                ? "DGM 7-month curriculum timeline"
+                : isTbm
+                ? "TBM 7-term curriculum timeline"
+                : "CBA 7-month curriculum timeline"
+            }
+          />
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-2 items-start border-t border-gray-200">
           {/* Left side - Image */}
           <aside
@@ -655,6 +681,7 @@ const CurriculumSection = ({ data, assets, slug }: CurriculumSectionProps) => {
             </div>
           </section>
         </div>
+        )}
       </div>
     </section>
   );
