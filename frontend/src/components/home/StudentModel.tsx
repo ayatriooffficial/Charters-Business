@@ -95,7 +95,7 @@ function StudentModel({ data }: StudentModelProps) {
 
           {/* Tabs */}
           <div aria-label="Student batch categories">
-            <ul className="flex overflow-scroll scrollbar-hide sm:justify-center gap-1 sm:gap-3 md:gap-6 border-b border-gray-300">
+            <ul className="flex overflow-x-auto lg:overflow-visible scrollbar-hide lg:justify-center gap-1 sm:gap-3 md:gap-6 border-b border-gray-300 px-2 lg:px-0">
               {dynamicCategories.map((category: StudentCategory) => (
                 <li key={category.id}>
                   <button

@@ -233,9 +233,9 @@ function Navbar() {
           }}
         >
           <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="py-1 w-full flex items-center relative">
+            <div className="py-1 w-full flex items-center justify-between gap-4 relative">
               {/* Left nav */}
-              <nav aria-label="Secondary navigation">
+              <nav aria-label="Secondary navigation" className="hidden xl:block">
                 <ul className="flex text-[13px] text-[#0F1419] font-semibold items-center space-x-3 sm:space-x-4 lg:space-x-6">
                   <li>
                     <Link href="/contact"
@@ -257,25 +257,27 @@ function Navbar() {
                   setShowInterviewAI(true);
                   document.body.style.overflow = 'hidden';
                 }}
-                className="absolute left-1/2 -translate-x-1/2 flex text-[13px] text-[#0F1419] font-semibold items-center whitespace-nowrap cursor-pointer"
+                className="flex text-[12px] xl:text-[13px] text-[#0F1419] font-semibold items-center whitespace-nowrap cursor-pointer min-w-0 absolute left-1/2 -translate-x-1/2"
               >
                 <NavbarCountdown enabled={isMounted} />
-                <span className="mx-1.5 text-black text-[13px] font-medium">|</span>
-                <span>Talk to Us:</span>
-                <a
-                  href="tel:+918910204292"
-                  onClick={(e) => e.stopPropagation()}
-                  className="font-bold text-[14px] text-[#222222] hover:text-black transition-colors"
-                  aria-label="Call us at +91 8910204292"
-                >
-                  +91 8910204292
-                </a>
+                <span className="hidden xl:inline-flex items-center">
+                  <span className="mx-1.5 text-black text-[13px] font-medium">|</span>
+                  <span>Talk to Us:</span>
+                  <a
+                    href="tel:+918910204292"
+                    onClick={(e) => e.stopPropagation()}
+                    className="font-bold text-[14px] text-[#222222] hover:text-black transition-colors"
+                    aria-label="Call us at +91 8910204292"
+                  >
+                    +91 8910204292
+                  </a>
+                </span>
               </div>
 
               {/* Right nav */}
-              <nav aria-label="Quick links" className="ml-auto">
+              <nav aria-label="Quick links" className="ml-auto shrink-0">
                 <ul className="flex text-[13px] font-semibold text-[#000] items-center space-x-1 sm:space-x-2 lg:space-x-2">
-                  <li>
+                  <li className="hidden xl:block">
                     <a
                       href="/careers/internships"
                       target="_blank"
@@ -289,8 +291,8 @@ function Navbar() {
                       Find Internship
                     </a>
                   </li>
-                  <li className="flex items-center"><span className="mx-1.5 text-black opacity-[0.5] font-normal text-[13px]">|</span></li>
-                  <li>
+                  <li className="hidden xl:flex items-center"><span className="mx-1.5 text-black opacity-[0.5] font-normal text-[13px]">|</span></li>
+                  <li className="hidden xl:block">
                     <a
                       href="/careers/jobs"
                       target="_blank"
@@ -304,7 +306,7 @@ function Navbar() {
                       Find Jobs
                     </a>
                   </li>
-                  <li className="flex items-center"><span className="mx-1.5 font-normal text-black text-[13px]">|</span></li>
+                  <li className="hidden xl:flex items-center"><span className="mx-1.5 font-normal text-black text-[13px]">|</span></li>
                   {isMounted && user ? (
                     <li><UserDropdown /></li>
                   ) : (

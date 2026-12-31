@@ -247,18 +247,18 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
             className="w-full h-full bg-white flex flex-col"
         >
 
-            <div className="w-full flex-1 flex flex-col sm:flex-row overflow-hidden min-h-0">
+            <div className="w-full flex-1 flex flex-col md:flex-row md:items-stretch overflow-hidden min-h-0">
 
                 {/* LEFT image */}
-                <div className="hidden sm:flex sm:w-1/2 h-full flex-col bg-gradient-to-b from-[#00142B] to-[#6F7BD6] overflow-hidden">
-                    <div className="w-full aspect-[612/628] relative shrink-0">
-                        <Image src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539837/ai-reday_marketing_and_accounting_course_login_djkluu.avif" alt="AI Interview" fill className="object-cover object-top" sizes="50vw" />
+                <div className="hidden md:flex md:w-1/2 flex-col bg-gradient-to-b from-[#00142B] to-[#6F7BD6] overflow-hidden shrink-0">
+                    <div className="w-full md:h-full md:aspect-[612/628] lg:aspect-auto lg:min-h-[460px] relative">
+                        <Image src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539837/ai-reday_marketing_and_accounting_course_login_djkluu.avif" alt="AI Interview" fill className="object-contain object-center lg:object-cover lg:object-top" sizes="(max-width: 1023px) 48vw, 50vw" />
                     </div>
                 </div>
 
                 {/* RIGHT panel */}
-                <div className="w-full sm:w-1/2 flex flex-col overflow-y-auto px-4 sm:px-6 lg:px-12 py-6 sm:py-8">
-                    <div className="mx-auto w-full max-w-[450px]">
+                <div className="w-full md:w-1/2 flex flex-col justify-center overflow-y-auto px-5 sm:px-6 md:px-6 lg:px-10 pt-12 pb-6 md:pt-12 md:pb-6 lg:py-8 min-w-0">
+                    <div className="mx-auto w-full max-w-[420px]">
 
                         {isQuickLoggingIn ? (
                             /* ── QUICK LOGIN IN PROGRESS ── */
@@ -282,22 +282,22 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
                         ) : authStep === 'phone' ? (
                             /* ── STEP 1: PHONE ── */
                             <>
-                                <div className="flex flex-col overflow-y-auto items-center justify-center mb-2 sm:mb-2 lg:mb-2 mx-auto">
-                                    <h2 className="text-2xl sm:text-2xl font-bold text-black text-center px-4 pt-6">Start, switch, or advance your Job-Guarantee career now!</h2>
-                                    <p className="pb-10 pt-2 px-8 text-[12px] sm:text-[12px] text-black text-center">Discover more on Accunting & Marketing course and gain essential skills for today's job market!</p>
+                                <div className="flex flex-col items-center justify-center mb-5 md:mb-4 lg:mb-6 mx-auto">
+                                    <h2 className="text-xl md:text-[20px] lg:text-2xl font-bold text-black text-center leading-snug px-6 md:px-2 lg:px-4">Start, switch, or advance your Job-Guarantee career now!</h2>
+                                    <p className="mt-2 text-[12px] sm:text-[13px] text-black text-center leading-relaxed max-w-[34ch]">Discover more on Accunting & Marketing course and gain essential skills for today's job market!</p>
                                 </div>
-                                <div className="pt-8 space-y-4">
+                                <div className="space-y-3.5">
                                     <div>
-                                        <label className="block text-sm sm:text-base font-medium text-black mb-1.5">
+                                        <label className="block text-sm font-medium text-black mb-1.5">
                                             Phone Number*
                                         </label>
-                                        <div className="flex">
-                                            <div className="bg-white border border-gray-300 px-3 sm:px-4 py-2 sm:py-2 flex items-center gap-1.5 text-sm sm:text-base text-gray-600 shrink-0 border-r-0">
+                                        <div className="flex w-full min-w-0">
+                                            <div className="bg-white border border-gray-300 px-3 py-2.5 flex items-center gap-1.5 text-sm text-gray-600 shrink-0 border-r-0">
                                                 <span>+91</span>
                                                 <img loading="lazy" decoding="async" src="/Charters-icon/uparrow.svg" alt="Up arrow" aria-hidden="true" width={14} height={14} className="opacity-55" />
                                             </div>
                                             <input
-                                                className="bg-white flex-1 border border-gray-300 px-4 py-2.5 sm:py-3 text-sm sm:text-base text-[#5f6368] placeholder-gray-400 focus:outline-none focus:border-[#6D6DCE] transition-colors"
+                                                className="bg-white flex-1 min-w-0 border border-gray-300 px-3.5 py-2.5 text-sm text-[#5f6368] placeholder-gray-400 focus:outline-none focus:border-[#6D6DCE] transition-colors"
                                                 placeholder="Enter phone number"
                                                 type="tel"
                                                 value={loginPhone}
@@ -308,7 +308,7 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
                                                 title="Please enter a valid 10-digit phone number"
                                             />
                                         </div>
-                                        <p className="text-[#5f6368] text-[12px] sm:text-[12px] mb-2 text-left">
+                                        <p className="text-[#5f6368] text-[12px] mt-1 text-left">
                                             Whatsapp linked phone number only
                                         </p>
                                     </div>
@@ -316,11 +316,11 @@ export default function ChartersInterviewAi({ stayOnPage = false }: { stayOnPage
                                     <button
                                         onClick={handleSendOtp}
                                         disabled={isLoading || loginPhone.replace(/\D/g, '').length !== 10}
-                                        className="w-full bg-[#222222] hover:bg-[#000000] cursor-pointer text-white font-bold text-sm sm:text-base tracking-widest py-2 sm:py-3 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="w-full bg-[#222222] hover:bg-[#000000] cursor-pointer text-white font-bold text-sm sm:text-base tracking-widest py-2.5 sm:py-3 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isLoading ? 'VERIFYING...' : 'REQUEST A CALL →'}
                                     </button>
-                                    <p className="pt-2 px-8 text-[10px] sm:text-[10px] text-black text-center">By submitting this form, you agree to our Terms of Service & Privacy Policy and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
+                                    <p className="pt-1 text-[10px] text-black text-center leading-relaxed">By submitting this form, you agree to our Terms of Service & Privacy Policy and to be contacted by us via Call/Email/WhatsApp/SMS.</p>
                                 </div>
                             </>
 

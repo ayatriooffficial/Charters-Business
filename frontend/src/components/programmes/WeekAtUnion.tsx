@@ -259,7 +259,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
             {schedule && schedule.length > 0 ? (
               <div
                 data-schedule-grid=""
-                className="grid w-full min-w-0 items-stretch gap-[7px] grid-cols-7 max-lg:grid-cols-1 max-md:grid-cols-none max-md:grid-flow-col max-md:auto-cols-[calc((100%-8px)/2)] max-md:gap-2 max-md:overflow-x-auto max-md:overscroll-x-contain max-md:snap-x max-md:snap-mandatory max-md:pt-[5px] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
+                className="grid w-full min-w-0 items-stretch gap-[7px] grid-cols-7 max-lg:grid-cols-none max-lg:grid-flow-col max-lg:auto-cols-[calc((100%-8px)/2)] md:max-lg:auto-cols-[200px] max-lg:gap-2 max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:snap-x max-lg:snap-mandatory max-lg:pt-[5px] max-lg:[scrollbar-width:none] max-lg:[&::-webkit-scrollbar]:hidden"
                 onKeyDown={(e) =>
                   e.key === "Escape" && setActiveKey(null)
                 }
@@ -271,7 +271,7 @@ const WeekAtTetr = ({ data, assets }: WeekAtTetrProps) => {
                     <div
                       key={d.day}
                       data-schedule-col={d.day}
-                      className="flex h-full min-w-0 flex-col max-md:snap-start"
+                      className="flex h-full min-w-0 flex-col max-lg:snap-start"
                     >
                       <div
                         data-schedule-header={d.day}

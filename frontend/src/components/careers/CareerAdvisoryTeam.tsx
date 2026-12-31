@@ -22,12 +22,12 @@ export default function CareerAdvisoryTeam() {
         </div>
 
         {/* Team - Revert to 5 cards: xl:grid-cols-5 */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-l border-t border-gray-300">
+        <div className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:overflow-visible lg:snap-none border-l border-t border-gray-300">
           {/* Revert to 5 cards: {ADVISORY_TEAM.map((member, index) => ( */}
           {ADVISORY_TEAM.slice(0, 4).map((member, index) => (
             <article
               key={index}
-              className="flex-shrink-0 w-full hover:bg-[#F6F4F2] border-r border-b border-gray-300 flex flex-col"
+              className="flex-shrink-0 snap-start w-[85vw] sm:w-[44vw] md:w-[36vw] md:max-w-[300px] lg:w-auto lg:flex-shrink hover:bg-[#F6F4F2] border-r border-b border-gray-300 flex flex-col"
             >
               {/* Image */}
               <div className="relative w-full aspect-[651/905] overflow-hidden bg-[#F6F4F2]">

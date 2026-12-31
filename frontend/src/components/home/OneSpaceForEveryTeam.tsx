@@ -181,12 +181,12 @@ const OneSpaceForEveryTeam = () => {
             <h2 id="testimonials-grid" className="sr-only">
               Company Testimonials
             </h2>
-            <div className="flex overflow-x-auto scrollbar-none sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-3 divide-x divide-gray-200 sm:divide-x-0 mx-auto snap-x snap-mandatory pb-2">
+            <div className="flex overflow-x-auto scrollbar-none lg:grid lg:grid-cols-3 gap-0 lg:gap-3 divide-x divide-gray-200 lg:divide-x-0 mx-auto snap-x snap-mandatory pb-2">
               {filteredTestimonials.slice(0, 3).map((testimonial) => (
                 <button
                   key={testimonial.id}
                   onClick={() => setActiveTestimonial(testimonial.id)}
-                  className={`text-left space-y-3 py-2 px-3 transition-all hover:shadow-md relative flex-shrink-0 w-[85vw] sm:w-full snap-center ${activeTestimonial === testimonial.id
+                  className={`text-left space-y-3 py-2 px-3 transition-all hover:shadow-md relative flex-shrink-0 w-[85vw] sm:w-[48vw] lg:w-full snap-start lg:snap-none ${activeTestimonial === testimonial.id
                     ? "bg-[#ffffff] border-l-2 border-[#B30437]"
                     : "hover:bg-[#ffffff]"
                     }`}

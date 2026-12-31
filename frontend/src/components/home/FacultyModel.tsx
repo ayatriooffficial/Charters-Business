@@ -95,7 +95,7 @@ function FacultyModel({ data }: FacultyModelProps) {
 
           {/* Category Tabs */}
           <div aria-label="Faculty categories">
-            <ul className="flex overflow-x-auto sm:overflow-visible scrollbar-hide sm:justify-center gap-1 sm:gap-3 md:gap-6 border-b border-gray-300">
+            <ul className="flex overflow-x-auto lg:overflow-visible scrollbar-hide lg:justify-center gap-1 sm:gap-3 md:gap-6 border-b border-gray-300 px-2 lg:px-0">
               {dynamicCategories.map((category) => (
                 <li key={category.id}>
                   <button
@@ -114,12 +114,12 @@ function FacultyModel({ data }: FacultyModelProps) {
             </ul>
           </div>
 
-          {/* Faculty Members Section - Grid on desktop, horizontal scroller on mobile (1:2 peek) */}
+          {/* Faculty Members Section - Horizontal scroller on mobile/tablet, 4-col grid on desktop */}
           <div className="relative">
             <div
               className={
                 /* Revert to 5 cards: lg:grid-cols-5 */
-                `flex overflow-x-auto scrollbar-none sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 border-l border-gray-300 transition-all duration-300 ease-out ` +
+                `flex overflow-x-auto scrollbar-none snap-x snap-mandatory lg:grid lg:grid-cols-4 lg:overflow-visible lg:snap-none border-l border-gray-300 transition-all duration-300 ease-out ` +
                 `${isTabSwitching ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'}`
               }
               style={{ transition: 'opacity 200ms ease-out, transform 200ms ease-out' }}
@@ -130,7 +130,7 @@ function FacultyModel({ data }: FacultyModelProps) {
               {filteredFaculty.slice(0, 4).map((faculty) => (
                 <article
                   key={faculty.name}
-                  className="flex-shrink-0 w-[85vw] sm:w-auto hover:bg-[#F6F4F2] border-r border-b border-gray-300 flex flex-col"
+                  className="flex-shrink-0 snap-start w-[85vw] sm:w-[44vw] md:w-[36vw] md:max-w-[300px] lg:w-auto lg:flex-shrink hover:bg-[#F6F4F2] border-r border-b border-gray-300 flex flex-col"
                 >
                   {/* Image */}
                   <div className="relative w-full aspect-[651/905] overflow-hidden bg-[#F6F4F2]">

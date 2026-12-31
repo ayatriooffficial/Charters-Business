@@ -82,14 +82,13 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
                 Placement Statistics Overview
               </h3>
 
-              {/* ── MOBILE: horizontal scroll ── */}
-              <div className="md:hidden w-full overflow-x-auto scrollbar-none pb-4">
-                <div className="flex border-y border-gray-200 divide-x divide-gray-200 bg-white" style={{ width: "max-content" }}>
+              {/* ── MOBILE & TABLET: horizontal scroll ── */}
+              <div className="lg:hidden w-full overflow-x-auto scrollbar-none snap-x snap-mandatory pb-4">
+                <div className="flex border-y border-gray-200 divide-x divide-gray-200 bg-white w-max">
 
                   {/* Card 1 */}
                   <article
-                    className="p-4 flex flex-col"
-                    style={{ width: "85vw", minHeight: "340px" }}
+                    className="p-4 flex flex-col shrink-0 snap-start w-[85vw] md:w-[46vw] md:min-w-[340px] md:max-w-[420px] min-h-[340px]"
                   >
                     {shouldMount ? (
                       <SalaryGrowthChart isHovered={isVisible} value={stats.salaryJump} />
@@ -100,8 +99,7 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
 
                   {/* Card 2 */}
                   <article
-                    className="p-4 flex flex-col"
-                    style={{ width: "85vw", minHeight: "340px" }}
+                    className="p-4 flex flex-col shrink-0 snap-start w-[85vw] md:w-[46vw] md:min-w-[340px] md:max-w-[420px] min-h-[340px]"
                   >
                     {shouldMount ? (
                       <SalaryBarsChart isHovered={isVisible} value={stats.highestSalary} />
@@ -112,8 +110,7 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
 
                   {/* Card 3 — intentionally slightly cut off to hint scrollability */}
                   <article
-                    className="p-4 flex flex-col"
-                    style={{ width: "85vw", minHeight: "340px" }}
+                    className="p-4 flex flex-col shrink-0 snap-start w-[85vw] md:w-[46vw] md:min-w-[340px] md:max-w-[420px] min-h-[340px]"
                   >
                     {shouldMount ? (
                       <RecruiterProgressBars isHovered={isVisible} value={stats.recruiters} />
@@ -125,9 +122,9 @@ const PlacementReportClient: React.FC<PlacementReportClientProps> = ({
                 </div>
               </div>
 
-              {/* ── DESKTOP: original grid ── */}
-              <div className="hidden md:block w-full">
-                <div className="w-full h-full border-b border-gray-200 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-200 bg-gray-200">
+              {/* ── DESKTOP: original 3-column grid ── */}
+              <div className="hidden lg:block w-full">
+                <div className="w-full h-full border-b border-gray-200 grid grid-cols-3 divide-x divide-gray-200 bg-gray-200">
                   <article className="bg-white px-3 sm:px-4 pt-3 sm:pt-4 pb-1 sm:pb-2 flex flex-col min-h-[280px] sm:min-h-[320px] rounded-t-xl hover:shadow-sm transition-shadow">
                     {shouldMount ? (
                       <SalaryGrowthChart isHovered={isVisible} value={stats.salaryJump} />

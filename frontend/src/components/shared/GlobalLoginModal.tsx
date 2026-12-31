@@ -33,9 +33,9 @@ export default function GlobalLoginModal({ isOpen, onClose, stayOnPage }: Global
   };
 
   const modalContent = (
-    <div className="fixed inset-0 flex items-center justify-center z-[9999] bg-[rgba(0,0,0,0.2)] overflow-y-auto">
+    <div className="fixed inset-0 flex items-center justify-center p-4 z-[9999] bg-[rgba(0,0,0,0.2)] overflow-y-auto">
       <ModalBackdrop onClick={handleClose} />
-      <div className="w-[90%] md:w-[80%] max-w-[1200px] h-auto max-h-[90vh] relative z-[99999] my-auto">
+      <div className="w-full max-w-[440px] md:w-[95%] md:max-w-[780px] lg:w-[85%] lg:max-w-[1000px] h-auto max-h-[90dvh] flex flex-col relative z-[99999] my-auto">
         <button
           onClick={handleClose}
           aria-label="Close login modal"
@@ -43,7 +43,7 @@ export default function GlobalLoginModal({ isOpen, onClose, stayOnPage }: Global
         >
           <Image src="/Charters-icon/Cancel.svg" alt="Close" width={24} height={24} className="opacity-70 hover:opacity-100 transition-opacity" />
         </button>
-        <div className="w-full h-full overflow-hidden rounded-xl shadow-2xl bg-white">
+        <div className="w-full max-h-[90dvh] overflow-y-auto rounded-xl shadow-2xl bg-white">
           <ChartersInterviewAi stayOnPage={stayOnPage} />
         </div>
       </div>

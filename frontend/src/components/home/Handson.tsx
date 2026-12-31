@@ -270,12 +270,12 @@ function FlagshipCard({ card }: FlagshipCardProps) {
 
   return (
     <section className="flex flex-col w-full bg-[#C5E2CF] overflow-hidden h-auto">
-      <div className="relative block aspect-square w-full flex-shrink-0 overflow-hidden lg:hidden">
+      <div className="relative block aspect-square md:aspect-[709/660] w-full flex-shrink-0 overflow-hidden lg:hidden">
         <Image
           src="https://res.cloudinary.com/ducgcl4dg/image/upload/v1784539837/chartersunion-careerpathx_n8ntnl.avif"
           alt={`${card.title} visual`}
           fill
-          className="w-full h-full object-contain"
+          className="w-full h-full object-contain md:object-cover md:object-top"
           quality={50}
           sizes={CARD_MOBILE_BANNER_SIZES}
         />
@@ -284,8 +284,8 @@ function FlagshipCard({ card }: FlagshipCardProps) {
       <div
         className="grid grid-cols-1 lg:grid-cols-12 gap-x-0 h-auto"
       >
-        <div className="lg:col-span-6 flex flex-col pt-[20px] sm:pt-[20px] md:pt-[30px] lg:pt-[50px] xl:pt-[50px] 2xl:pt-[50px] pb-[10px] sm:pb-[10px] md:pb-[15px] lg:pb-[20px] xl:pb-[20px] px-3 sm:px-6 lg:px-8 handson-slider-left-col">
-          <div className="flex items-center mb-2 sm:mb-3">
+        <div className="lg:col-span-6 flex flex-col pt-[20px] sm:pt-[20px] md:pt-4 lg:pt-[50px] xl:pt-[50px] 2xl:pt-[50px] pb-[10px] sm:pb-[10px] md:pb-3 lg:pb-[20px] xl:pb-[20px] px-3 sm:px-6 lg:px-8 handson-slider-left-col">
+          <div className="flex items-center mb-2 sm:mb-3 md:mb-1.5 lg:mb-3">
             <div className="flex -space-x-2">
               <div className="rounded-full border border-[#1E8E3E]">
                 <p className="inline-flex items-center text-[12px] sm:text-[12px] lg:text-[14px] py-[3px] px-[20px] font-semibold text-[#1E8E3E]">
@@ -302,12 +302,12 @@ function FlagshipCard({ card }: FlagshipCardProps) {
             Persona Development
           </h2>
 
-          <p className="text-[12px] sm:text-[14px] text-[#5f6368] leading-[1.6] sm:leading-[1.7] max-w-[52ch] mb-2 sm:mb-6">
+          <p className="text-[12px] sm:text-[14px] text-[#5f6368] leading-[1.6] sm:leading-[1.7] md:leading-[1.4] lg:leading-[1.7] max-w-[52ch] mb-2 sm:mb-6 md:mb-2 lg:mb-6">
             <strong>Month 1 to Final Month</strong>: <strong> AI-Powered Corporate English, Mock Interviews, Leadership Training, LinkedIn Profile, Resume, and 1:1 Mentorship</strong> — All Included
           </p>
 
           <div className="overflow-hidden">
-            <div className="h-[40px] flex items-center justify-between">
+            <div className="h-[40px] md:h-[32px] lg:h-[40px] flex items-center justify-between">
               <span className="text-[11px] font-semibold text-[#5f6368] uppercase tracking-wide">
                 A 7-Month Career Identity Transformation
               </span>
@@ -331,11 +331,11 @@ function FlagshipCard({ card }: FlagshipCardProps) {
             </div>
 
             <div className="mx-0 sm:mx-0">
-              <div ref={sliderRef} className="flex overflow-x-auto scrollbar-hide h-[160px] sm:h-[180px] items-stretch scroll-smooth divide-x divide-[#016833] border-[#016833]">
+              <div ref={sliderRef} className="flex overflow-x-auto scrollbar-hide h-[160px] sm:h-[180px] md:h-[138px] lg:h-[180px] items-stretch scroll-smooth divide-x divide-[#016833] border-[#016833]">
                 {card.programs?.map((p: { name: string; duration: string }) => (
-                  <div key={p.name} className="w-[150px] sm:w-[150px] flex-shrink-0 h-full bg-[#78BA9E] px-4 sm:px-5 py-4 sm:py-5 flex flex-col justify-between">
+                  <div key={p.name} className="w-[150px] sm:w-[150px] flex-shrink-0 h-full bg-[#78BA9E] px-4 sm:px-5 py-4 sm:py-5 md:py-2.5 lg:py-5 flex flex-col justify-between">
                     <span className="text-[10px] bg-[#202124] text-white px-2 py-[2px] w-fit">PROGRAM</span>
-                    <h3 className="mt-3 text-[15px] sm:text-[14px] font-semibold text-black leading-snug">{p.name}</h3>
+                    <h3 className="mt-3 md:mt-1.5 lg:mt-3 text-[15px] sm:text-[14px] font-semibold text-black leading-snug">{p.name}</h3>
                     <p className="text-[12px] text-gray-700">{p.duration}</p>
                   </div>
                 ))}
