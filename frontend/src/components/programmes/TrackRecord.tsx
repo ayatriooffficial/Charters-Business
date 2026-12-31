@@ -203,7 +203,7 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets, slug }) => {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 gap-0 pb-0 border border-gray-200 sm:border-0 md:flex md:flex-nowrap md:justify-between md:items-center md:gap-x-4 md:gap-y-2">
+          <div className="grid grid-cols-2 gap-0  border-b-0 border-gray-200 border-t md:flex md:flex-nowrap md:justify-between md:items-center md:gap-x-4 md:gap-y-2">
             {data.stats.map((stat, index) => {
               const isLeft = index % 2 === 0;
               const isTop = index < 2;
@@ -211,9 +211,9 @@ const TrackRecord: React.FC<TrackRecordProps> = ({ data, assets, slug }) => {
               return (
                 <div
                   key={index}
-                  className={`text-center px-4 sm:px-6 py-3 md:py-0 md:flex-1 md:min-w-0 ${edgeClasses}`}
+                  className={`text-center px-4 py-4 sm:px-6 h-full md:flex-1 md:min-w-0 ${edgeClasses}`}
                 >
-                  <div className="text-lg sm:text-3xl lg:text-3xl font-bold text-black mb-1 sm:mb-2 whitespace-nowrap">
+                  <div className="text-lg sm:text-3xl lg:text-3xl font-bold text-black whitespace-nowrap">
                     {stat.value}
                     <span className="text-lg sm:text-3xl lg:text-3xl">{stat.unit}</span>
                   </div>
