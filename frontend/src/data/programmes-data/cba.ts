@@ -700,15 +700,15 @@ export const cba: Programme = {
   programInfo: {
     duration: "7 Month",
     details: [
-      { label: "DURATION", value: "7 Month (~3 Months Foundation + 4 Months Internship)", dotColor: "bg-cyan-500" },
-      { label: "FORMAT", value: "~9 hrs/week, In-Class Training", dotColor: "bg-yellow-500" },
+      { label: "DURATION", value: "7 Month (~3 Months Practical Training + 4 Months Internship)", dotColor: "bg-cyan-500" },
+      { label: "FORMAT", value: "Levels I and II (~9 hrs/week)", dotColor: "bg-yellow-500" },
       {
         label: "ELIGIBILITY",
         value: "12th/Undergraduate(B.Tech, B.Sc, B.Com, B.A., BBA, BCA). No age limit",
         dotColor: "bg-pink-500",
       },
       { label: "INTERNSHIP", value: "Paid internship (Rs 5,000-Rs 75,000/month stipend)", dotColor: "bg-yellow-500" },
-      { label: "PROGRAM FEES", value: sharedPricingCard.total, dotColor: "bg-green-500" },
+      { label: "PROGRAM FEES", value: "₹3,200/Months", dotColor: "bg-green-500" },
     ],
   },
 
